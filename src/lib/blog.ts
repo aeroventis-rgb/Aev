@@ -45,7 +45,7 @@ export function markdownToPlain(markdown: string): string {
 
 export function splitArticle(markdown: string): { body: string; faqs: BlogFaq[] } {
   const withoutH1 = markdown.replace(/^\uFEFF?/, "").replace(/^#\s+[^\n]+\n+/, "");
-  const parts = withoutH1.split(/\n## FAQ\s*\n/i);
+  const parts = withoutH1.split(/\n## FAQ\b[^\n]*\n/i);
   const body = (parts[0] ?? "").trim();
   const faqBlock = parts.slice(1).join("\n").trim();
   if (!faqBlock) return { body, faqs: [] };

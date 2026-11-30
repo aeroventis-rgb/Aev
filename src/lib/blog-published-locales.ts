@@ -20,6 +20,7 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "fuite-eau-maison-casablanca": ["fr"],
   "guide-plomberie-villa": ["fr"],
   "maitrisez-votre-climat": ["fr", "ar", "en"],
+  "renovation-plomberie-appartement-rabat": ["fr"],
   "ventilation-riad-marrakech": ["fr"],
   "ventilation-vmc-villa-rabat": ["fr"],
 };
