@@ -32,7 +32,7 @@ import {
 import { FrenchHomeTop } from "@/components/FrenchHomeTop";
 import { SiteNav } from "@/components/SiteNav";
 import { PartnerLogos } from "@/components/PartnerLogos";
-import { BRAND_LOGO_SRC, HOME_ILLUSTRATIONS, IMAGES, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
+import { BRAND_LOGO_SRC, CONTACT_EMAIL, HOME_ILLUSTRATIONS, IMAGES, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
 import type { Locale } from "@/i18n/routing";
 import { localesForPath } from "@/lib/routes";
 
@@ -607,6 +607,11 @@ export function LandingPage({ contactQrDataUrl }: Props) {
                 <li>
                   <a href={`tel:${PHONE_E164}`} className="inline-flex min-h-11 items-center hover:text-white" dir="ltr">
                     +212 6 60 98 96 98
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center break-all hover:text-white" dir="ltr">
+                    {CONTACT_EMAIL}
                   </a>
                 </li>
                 <li>

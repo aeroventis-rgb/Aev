@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
-import { PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
+import { CONTACT_EMAIL, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
 
 type Props = {
   contactQrDataUrl: string;
@@ -32,7 +32,7 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
 
         <QuoteForm />
 
-        <section className="grid gap-6 border-t border-brand-silver py-12 md:grid-cols-2 md:py-16">
+        <section className="grid gap-6 border-t border-brand-silver py-12 md:grid-cols-2 md:py-16 xl:grid-cols-3">
           <a
             href={`tel:${PHONE_E164}`}
             className="rounded-md border border-brand-silver p-8 transition hover:border-brand-blue/40"
@@ -43,6 +43,17 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
               {tc("phone")}
             </p>
             <p className="mt-2 text-sm text-brand-blue">{tc("callNow")}</p>
+          </a>
+
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="rounded-md border border-brand-silver p-8 transition hover:border-brand-blue/40"
+          >
+            <Mail className="h-6 w-6 text-brand-blue" aria-hidden />
+            <p className="mt-4 text-sm text-brand-navy/70">{t("emailLabel")}</p>
+            <p className="mt-1 break-all text-lg font-semibold tracking-tight text-brand-ink sm:text-xl" dir="ltr">
+              {CONTACT_EMAIL}
+            </p>
           </a>
 
           <a

@@ -1,5 +1,5 @@
 import { areaSchemaType, SERVICE_AREA_NAMES } from "@/lib/areas";
-import { PHONE_E164 } from "@/lib/constants";
+import { CONTACT_EMAIL, PHONE_E164 } from "@/lib/constants";
 import { absoluteAsset, absoluteUrl, getSiteUrl } from "@/lib/site";
 import {
   BUSINESS_ADDRESS,
@@ -54,6 +54,7 @@ export function hvacBusinessJsonLd(description: string): Record<string, unknown>
     name: "AEROVENTIS",
     url: absoluteUrl("fr", "/"),
     telephone: PHONE_E164,
+    email: CONTACT_EMAIL,
     image: [absoluteAsset("/aeroventis-logo.png"), absoluteAsset("/hero-background.webp")],
     logo: absoluteAsset("/aeroventis-logo.png"),
     description,
@@ -109,6 +110,7 @@ export function areaBusinessJsonLd(input: {
     name: "AEROVENTIS",
     url: input.url,
     telephone: PHONE_E164,
+    email: CONTACT_EMAIL,
     image: absoluteAsset("/aeroventis-logo.png"),
     description: input.description,
     areaServed: input.areaServed.map((name) => placeArea(name)),
