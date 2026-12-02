@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ContactPageView } from "@/components/ContactPageView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/routing";
-import { PHONE_E164 } from "@/lib/constants";
+import { CONTACT_EMAIL, PHONE_E164 } from "@/lib/constants";
 import { localePageMetadata } from "@/lib/locale-page-metadata";
 import { generateContactQrDataUrl } from "@/lib/qr";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
@@ -43,12 +43,14 @@ export default async function ContactPage({ params }: Props) {
       "@type": "HVACBusiness",
       name: "AEROVENTIS",
       telephone: PHONE_E164,
+      email: CONTACT_EMAIL,
       url: absoluteUrl(loc, "/"),
       areaServed: ["Casablanca", "Rabat", "Marrakech"],
       contactPoint: [
         {
           "@type": "ContactPoint",
           telephone: PHONE_E164,
+          email: CONTACT_EMAIL,
           contactType: "customer service",
           availableLanguage: ["French", "Arabic", "English"],
           areaServed: "MA",
