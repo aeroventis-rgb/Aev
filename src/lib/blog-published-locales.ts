@@ -13,6 +13,7 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "climatiseur-ne-refroidit-plus": ["fr"],
   "contrat-maintenance-climatisation-marrakech": ["fr"],
   "depannage-climatisation-rabat": ["fr"],
+  "desenfumage-hotel-commerce-marrakech": ["fr"],
   "desenfumage-immeuble-parking-mohammedia": ["fr"],
   "etude-cvc-bureaux-casablanca": ["fr"],
   "etude-cvc-villa-neuve-tamaris": ["fr"],
