@@ -2,10 +2,12 @@ import { Phone, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { BrandSlide } from "@/components/BrandSlide";
+import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Link } from "@/i18n/navigation";
 import { PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
+import { quoteServiceFor } from "@/lib/quote";
 import { COMPARISON_ROWS } from "@/lib/landings/shared";
 import type { LandingPage, LandingSection } from "@/lib/landings/types";
 
@@ -332,13 +334,15 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
                 </a>
               )}
             </div>
-            <Link
-              href="/contact#devis"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-blue underline-offset-4 hover:underline"
+            <a
+              href="#devis"
+              className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-brand-navy px-5 text-center text-sm font-semibold text-white sm:w-auto"
             >
               {tn("quote")}
-            </Link>
+            </a>
           </section>
+
+          <QuoteForm heading={tn("quote")} defaultService={quoteServiceFor(page.serviceId)} />
         </article>
       </div>
     </div>

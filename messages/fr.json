@@ -182,6 +182,9 @@
     "whatsapp": "Écrire sur WhatsApp",
     "scanQr": "Scannez pour nous écrire"
   },
+  "Quote": {
+    "thanks": "Merci, votre demande est bien reçue. AEROVENTIS vous recontacte au plus vite, du lundi au dimanche de 8h à 19h. Pour une réponse immédiate, écrivez-nous sur WhatsApp au +212 660 98 96 98."
+  },
   "serviceLanding": {
     "services": "Services",
     "onSite": "Ce qui se décide sur place",
@@ -330,6 +333,7 @@
     "phoneLabel": "Téléphone",
     "emailLabel": "E-mail",
     "whatsappLabel": "WhatsApp",
+    "addressLabel": "Adresse",
     "quoteBadge": "Visite sur rendez-vous",
     "guaranteeBadge": "Mise en service suivie",
     "coverageBadge": "Littoral, Rabat et Marrakech",
