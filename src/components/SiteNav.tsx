@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ArrowRight, ChevronDown, FileText, MapPin, Menu, Phone, X } from "lucide-react";
@@ -128,6 +128,20 @@ export function SiteNav() {
     { key: "contact", label: tn("contact"), href: "/contact", active: pathname === "/contact" },
   ];
 
+  function goToQuote(event: MouseEvent<HTMLAnchorElement>) {
+    setOpen(false);
+    if (pathname !== "/contact") return;
+    const target = document.getElementById("devis");
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.focus({ preventScroll: true });
+    const next = `${window.location.pathname}${window.location.search}#devis`;
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== next) {
+      window.history.pushState(null, "", next);
+    }
+  }
+
   const itemClass = (active: boolean) =>
     active
       ? "rounded-full bg-[#e7f1fb] px-3 py-1.5 text-sm font-semibold text-brand-navy"
@@ -225,7 +239,8 @@ export function SiteNav() {
 
           <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
             <Link
-              href="/contact"
+              href="/contact#devis"
+              onClick={goToQuote}
               className="hidden min-h-11 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-semibold text-white transition hover:bg-brand-blue sm:inline-flex"
             >
               <FileText className="h-4 w-4" aria-hidden />
@@ -296,9 +311,9 @@ export function SiteNav() {
               ))}
             </ul>
             <Link
-              href="/contact"
+              href="/contact#devis"
               className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-semibold text-white sm:hidden"
-              onClick={() => setOpen(false)}
+              onClick={goToQuote}
             >
               <FileText className="h-4 w-4" aria-hidden />
               {tn("quote")}

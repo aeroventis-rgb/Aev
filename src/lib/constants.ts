@@ -1,6 +1,7 @@
 export const PHONE_DISPLAY = "06 60 98 96 98";
 export const PHONE_E164 = "+212660989698";
 export const WHATSAPP_URL = "https://wa.me/212660989698";
+export const WHATSAPP_DEVIS_URL = `${WHATSAPP_URL}?text=${encodeURIComponent("Bonjour AEROVENTIS, je souhaite un devis.")}`;
 export const QR_CONTACT_URL = WHATSAPP_URL;
 
 /** Official lockup: AV monogram, wordmark, motto, and the four highlighted trades. */

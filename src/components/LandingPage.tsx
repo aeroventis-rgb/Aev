@@ -279,7 +279,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-navy/70 sm:mt-2 sm:text-[15px]">{t("heroSubtitle")}</p>
               <div className="mt-5 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:flex-wrap sm:gap-3">
                 <Link
-                  href="/contact"
+                  href="/contact#devis"
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-navy px-5 text-sm font-semibold text-white transition hover:bg-brand-blue sm:w-auto"
                 >
                   <FileText className="h-4 w-4" aria-hidden />

@@ -1,0 +1,159 @@
+import { WHATSAPP_URL } from "@/lib/constants";
+
+/** Cities published on the contact page, plus Autre. */
+export const QUOTE_CITIES = [
+  "Casablanca",
+  "Mohammedia",
+  "Bouskoura",
+  "Tamaris",
+  "Zenata",
+  "Rabat",
+  "Marrakech",
+  "Autre",
+] as const;
+
+export const QUOTE_PROJECTS = [
+  "Villa",
+  "Appartement",
+  "Bureau",
+  "Commerce",
+  "Immeuble / Projet neuf",
+  "Autre",
+] as const;
+
+/** Services the site actually publishes. The multi-split system is labeled VRF / DRV, as in the navigation. */
+export const QUOTE_SERVICES = [
+  "Climatisation",
+  "VRF / DRV",
+  "Ventilation",
+  "Extraction d'air",
+  "Désenfumage",
+  "Traitement d'air",
+  "Pompe à chaleur air-eau",
+  "Chauffage au sol",
+  "Plomberie",
+  "Hammam beldi",
+  "Maintenance & SAV",
+] as const;
+
+export const QUOTE_THANKS =
+  "Merci, votre demande est bien reçue. AEROVENTIS vous recontacte au plus vite, du lundi au dimanche de 8h à 19h. Pour une réponse immédiate, écrivez-nous sur WhatsApp au +212 660 98 96 98.";
+
+export const QUOTE_PLAN_NOTE = "Le plan peut être envoyé dans la conversation WhatsApp.";
+
+export const MAX_PLAN_BYTES = 4 * 1024 * 1024;
+
+const PLAN_EXT = /\.(pdf|jpe?g|png|webp|gif|heic|heif)$/i;
+const PLAN_MIME = new Set([
+  "application/pdf",
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "image/heic",
+  "image/heif",
+]);
+
+export type QuoteField = "name" | "phone" | "city" | "project" | "service" | "surface" | "message" | "plan";
+
+export type QuoteInput = {
+  name: string;
+  phone: string;
+  city: string;
+  project: string;
+  service: string;
+  surface: string;
+  message: string;
+};
+
+export const QUOTE_FIELD_ERROR: Record<QuoteField, string> = {
+  name: "Indiquez votre nom et prénom.",
+  phone: "Indiquez un numéro de téléphone ou WhatsApp.",
+  city: "Choisissez une ville.",
+  project: "Choisissez un type de projet.",
+  service: "Choisissez un service.",
+  surface: "Ce texte est trop long.",
+  message: "Ce message est trop long.",
+  plan: "Le fichier doit être un PDF ou une image de 4 Mo maximum.",
+};
+
+function oneLine(value: string): string {
+  return value.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function asChoice<T extends readonly string[]>(value: string, choices: T): T[number] | "" {
+  return (choices as readonly string[]).includes(value) ? value : "";
+}
+
+export function quoteFromFormData(form: FormData): QuoteInput {
+  return {
+    name: oneLine(String(form.get("name") ?? "")),
+    phone: oneLine(String(form.get("phone") ?? "")),
+    city: asChoice(String(form.get("city") ?? ""), QUOTE_CITIES),
+    project: asChoice(String(form.get("project") ?? ""), QUOTE_PROJECTS),
+    service: asChoice(String(form.get("service") ?? ""), QUOTE_SERVICES),
+    surface: oneLine(String(form.get("surface") ?? "")),
+    message: String(form.get("message") ?? "").replace(/\0/g, "").trim(),
+  };
+}
+
+export function validateQuote(input: QuoteInput): QuoteField[] {
+  const errors: QuoteField[] = [];
+  if (input.name.length < 2 || input.name.length > 120) errors.push("name");
+  const digits = input.phone.replace(/\D/g, "");
+  if (digits.length < 8 || digits.length > 15 || input.phone.length > 30) errors.push("phone");
+  if (!input.city) errors.push("city");
+  if (!input.project) errors.push("project");
+  if (!input.service) errors.push("service");
+  if (input.surface.length > 120) errors.push("surface");
+  if (input.message.length > 2000) errors.push("message");
+  return errors;
+}
+
+export function isAllowedPlan(file: { name: string; type: string; size: number }): boolean {
+  if (file.size <= 0 || file.size > MAX_PLAN_BYTES) return false;
+  const type = file.type.toLowerCase();
+  if (PLAN_MIME.has(type)) return true;
+  if ((type === "" || type === "application/octet-stream") && PLAN_EXT.test(file.name)) return true;
+  return false;
+}
+
+function quoteLines(input: QuoteInput): string[] {
+  return [
+    `Nom et prénom : ${input.name}`,
+    `Téléphone / WhatsApp : ${input.phone}`,
+    `Ville : ${input.city}`,
+    `Type de projet : ${input.project}`,
+    `Service souhaité : ${input.service}`,
+    `Surface ou nombre de pièces : ${input.surface || "—"}`,
+    `Message : ${input.message || "—"}`,
+  ];
+}
+
+export function quoteEmailText(input: QuoteInput, planName: string | null): string {
+  return [
+    "Nouvelle demande de devis — site AEROVENTIS",
+    "",
+    ...quoteLines(input),
+    `Plan joint : ${planName ?? "non"}`,
+  ].join("\n");
+}
+
+/** wa.me link whose text contains every field. The plan itself cannot travel in the URL. */
+export function quoteWhatsappUrl(input: QuoteInput): string {
+  const lines = [
+    "Bonjour AEROVENTIS, je souhaite un devis.",
+    "",
+    ...quoteLines(input),
+    "",
+    QUOTE_PLAN_NOTE,
+  ];
+  let text = lines.join("\n");
+  let url = `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
+  if (url.length > 1800) {
+    text = `${text.slice(0, 500)}\n…\n${QUOTE_PLAN_NOTE}`;
+    url = `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
+  }
+  return url;
+}

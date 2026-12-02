@@ -130,6 +130,7 @@ function ExtraSections({ sections }: { sections: readonly LandingSection[] }) {
 
 export async function ServiceLandingView({ page }: { page: LandingPage }) {
   const tc = await getTranslations("cta");
+  const tn = await getTranslations("nav");
   const t = await getTranslations("serviceLanding");
   const servicesHeading = page.headings?.services ?? t("services");
   const comparisonHeading =
@@ -331,6 +332,12 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
                 </a>
               )}
             </div>
+            <Link
+              href="/contact#devis"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-blue underline-offset-4 hover:underline"
+            >
+              {tn("quote")}
+            </Link>
           </section>
         </article>
       </div>

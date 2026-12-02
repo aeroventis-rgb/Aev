@@ -158,7 +158,7 @@ function leadEventParams(method: LeadMethod, href: string, linkText?: string) {
  * Records one real lead action.
  * Always sends GA4 `click_call` or `click_whatsapp`, plus `generate_lead`.
  * Sends a Google Ads conversion only when that action has its own label.
- * There is no contact form on the site, so nothing here listens for submits.
+ * A quote form does not emit a purchase conversion. WhatsApp links it opens are ordinary wa.me anchors.
  */
 export function trackLeadClick(method: LeadMethod, href: string, linkText?: string) {
   if (typeof window === "undefined") return;

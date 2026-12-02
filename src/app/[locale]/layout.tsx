@@ -9,6 +9,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { getSiteUrl } from "@/lib/site";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { LeadClickTracking } from "@/components/LeadClickTracking";
+import { StickyWhatsapp } from "@/components/StickyWhatsapp";
 import { GOOGLE_CONSENT_BOOTSTRAP } from "@/lib/analytics";
 import "../globals.css";
 
@@ -108,6 +109,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>
+        <StickyWhatsapp />
       </body>
     </html>
   );
