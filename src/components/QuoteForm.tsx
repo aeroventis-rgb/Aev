@@ -1,18 +1,19 @@
 "use client";
 
 import { FormEvent, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import {
   QUOTE_CITIES,
   QUOTE_FIELD_ERROR,
   QUOTE_PLAN_NOTE,
   QUOTE_PROJECTS,
   QUOTE_SERVICES,
-  QUOTE_THANKS,
   isAllowedPlan,
   quoteFromFormData,
   quoteWhatsappUrl,
   validateQuote,
   type QuoteField,
+  type QuoteService,
 } from "@/lib/quote";
 import { WHATSAPP_URL } from "@/lib/constants";
 
@@ -42,7 +43,17 @@ function openInNewTab(url: string) {
   anchor.remove();
 }
 
-export function QuoteForm() {
+const THANKS_PHONE = "+212 660 98 96 98";
+
+type QuoteFormProps = {
+  /** Replaces the default title. Service pages use « Demander un Devis ». */
+  heading?: string;
+  /** Preselects « Service souhaité ». The visitor can still change it. */
+  defaultService?: QuoteService;
+};
+
+export function QuoteForm({ heading = "Formulaire de devis", defaultService }: QuoteFormProps) {
+  const tQuote = useTranslations("Quote");
   const statusId = useId();
   const statusRef = useRef<HTMLParagraphElement>(null);
   const [errors, setErrors] = useState<QuoteField[]>([]);
@@ -160,7 +171,7 @@ export function QuoteForm() {
   return (
     <section id="devis" tabIndex={-1} className="scroll-mt-36 border-t border-brand-silver py-12 outline-none md:py-16">
       <div className="max-w-3xl">
-        <h2 className="text-2xl font-semibold tracking-tight text-brand-ink">Formulaire de devis</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-brand-ink">{heading}</h2>
         <p className="mt-3 text-sm leading-relaxed text-brand-navy/75">
           Les champs marqués d&apos;une étoile sont obligatoires.
         </p>
@@ -168,11 +179,7 @@ export function QuoteForm() {
         {result ? (
           <div className="mt-8 rounded-md border border-brand-blue/30 bg-[#f4f8fc] p-6">
             <p ref={statusRef} tabIndex={-1} id={statusId} role="status" className="text-base leading-relaxed text-brand-navy outline-none">
-              {QUOTE_THANKS.split("+212 660 98 96 98")[0]}
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-blue underline-offset-4 hover:underline" dir="ltr">
-                +212 660 98 96 98
-              </a>
-              {QUOTE_THANKS.split("+212 660 98 96 98")[1]}
+              <ThanksMessage text={tQuote("thanks")} />
             </p>
             {result.delivery === "whatsapp" ? (
               <div className="mt-4">
@@ -274,7 +281,7 @@ export function QuoteForm() {
                 id={FIELD_ID.service}
                 name="service"
                 required
-                defaultValue=""
+                defaultValue={defaultService ?? ""}
                 aria-invalid={invalid("service") || undefined}
                 aria-describedby={invalid("service") ? `${FIELD_ID.service}-error` : undefined}
                 className={inputClass}
@@ -348,6 +355,20 @@ export function QuoteForm() {
         </noscript>
       </div>
     </section>
+  );
+}
+
+function ThanksMessage({ text }: { text: string }) {
+  const [before, after] = text.split(THANKS_PHONE);
+  if (after === undefined) return text;
+  return (
+    <>
+      {before}
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-blue underline-offset-4 hover:underline" dir="ltr">
+        {THANKS_PHONE}
+      </a>
+      {after}
+    </>
   );
 }
 

@@ -1,4 +1,5 @@
 import { WHATSAPP_URL } from "@/lib/constants";
+import type { ServiceId } from "@/lib/landings/slugs";
 
 /** Cities published on the contact page, plus Autre. */
 export const QUOTE_CITIES = [
@@ -36,8 +37,29 @@ export const QUOTE_SERVICES = [
   "Maintenance & SAV",
 ] as const;
 
-export const QUOTE_THANKS =
-  "Merci, votre demande est bien reçue. AEROVENTIS vous recontacte au plus vite, du lundi au dimanche de 8h à 19h. Pour une réponse immédiate, écrivez-nous sur WhatsApp au +212 660 98 96 98.";
+export type QuoteService = (typeof QUOTE_SERVICES)[number];
+
+/** Maps every published trade, including city pages, onto the quote form's service list. */
+const QUOTE_SERVICE_BY_ID: Record<ServiceId, QuoteService> = {
+  climatisation: "Climatisation",
+  "climatisation-gainable": "Climatisation",
+  "climatisation-vrf": "VRF / DRV",
+  "entretien-climatisation": "Maintenance & SAV",
+  "contrat-entretien": "Maintenance & SAV",
+  ventilation: "Ventilation",
+  extraction: "Extraction d'air",
+  desenfumage: "Désenfumage",
+  "froid-commercial": "Climatisation",
+  plomberie: "Plomberie",
+  "pompe-a-chaleur": "Pompe à chaleur air-eau",
+  "chauffage-au-sol": "Chauffage au sol",
+  "hammam-beldi": "Hammam beldi",
+  "traitement-air": "Traitement d'air",
+};
+
+export function quoteServiceFor(serviceId: ServiceId): QuoteService {
+  return QUOTE_SERVICE_BY_ID[serviceId];
+}
 
 export const QUOTE_PLAN_NOTE = "Le plan peut être envoyé dans la conversation WhatsApp.";
 

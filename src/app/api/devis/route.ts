@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { CONTACT_EMAIL } from "@/lib/constants";
 import {
   isAllowedPlan,
   quoteEmailText,
@@ -9,7 +10,7 @@ import {
 
 export const runtime = "nodejs";
 
-const RECIPIENT = "aeroventis@gmail.com";
+const DEFAULT_FROM = "AEROVENTIS <devis@aeroventis.ma>";
 
 function emailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY?.trim());
@@ -43,11 +44,18 @@ async function readPlan(entry: FormDataEntryValue | null): Promise<{ ok: true; f
   };
 }
 
+function quoteRecipient(): string {
+  return process.env.QUOTE_TO_EMAIL?.trim() || CONTACT_EMAIL;
+}
+
+function quoteSender(): string {
+  return process.env.QUOTE_FROM_EMAIL?.trim() || DEFAULT_FROM;
+}
+
 async function sendWithResend(apiKey: string, quote: QuoteInput, plan: PlanFile | null): Promise<boolean> {
-  const from = process.env.QUOTE_FROM_EMAIL?.trim() || "AEROVENTIS <onboarding@resend.dev>";
   const payload: Record<string, unknown> = {
-    from,
-    to: [RECIPIENT],
+    from: quoteSender(),
+    to: [quoteRecipient()],
     subject: `Demande de devis — ${quote.name} — ${quote.city}`,
     text: quoteEmailText(quote, plan?.filename ?? null),
   };

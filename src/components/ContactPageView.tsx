@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
 import { CONTACT_EMAIL, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
+import { BUSINESS_ADDRESS_LINE } from "@/lib/seo/profile";
 
 type Props = {
   contactQrDataUrl: string;
@@ -32,7 +33,7 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
 
         <QuoteForm />
 
-        <section className="grid gap-6 border-t border-brand-silver py-12 md:grid-cols-2 md:py-16 xl:grid-cols-3">
+        <section className="grid gap-6 border-t border-brand-silver py-12 md:grid-cols-2 md:py-16">
           <a
             href={`tel:${PHONE_E164}`}
             className="rounded-md border border-brand-silver p-8 transition hover:border-brand-blue/40"
@@ -67,6 +68,14 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
             <p className="mt-1 text-2xl font-semibold tracking-tight text-brand-ink">{tc("whatsapp")}</p>
             <p className="mt-2 text-sm text-brand-navy/70">{tc("quote")}</p>
           </a>
+
+          <address className="rounded-md border border-brand-silver p-8 not-italic">
+            <MapPin className="h-6 w-6 text-brand-blue" aria-hidden />
+            <p className="mt-4 text-sm text-brand-navy/70">{t("addressLabel")}</p>
+            <p className="mt-1 text-lg font-semibold leading-snug tracking-tight text-brand-ink" dir="ltr">
+              {BUSINESS_ADDRESS_LINE}
+            </p>
+          </address>
         </section>
 
         <section className="border-t border-brand-silver py-12 md:py-16">

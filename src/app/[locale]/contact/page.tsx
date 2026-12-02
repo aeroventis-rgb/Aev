@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { CONTACT_EMAIL, PHONE_E164 } from "@/lib/constants";
 import { localePageMetadata } from "@/lib/locale-page-metadata";
 import { generateContactQrDataUrl } from "@/lib/qr";
+import { BUSINESS_ADDRESS, filledAddress } from "@/lib/seo/profile";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/site";
 
@@ -30,6 +31,7 @@ export default async function ContactPage({ params }: Props) {
   ]);
 
   const url = absoluteUrl(loc, "/contact");
+  const postal = filledAddress(BUSINESS_ADDRESS);
 
   const schema = {
     "@context": "https://schema.org",
@@ -40,11 +42,12 @@ export default async function ContactPage({ params }: Props) {
     url,
     inLanguage: loc === "ar" ? "ar" : loc === "en" ? "en" : "fr",
     mainEntity: {
-      "@type": "HVACBusiness",
+      "@type": ["LocalBusiness", "HVACBusiness"],
       name: "AEROVENTIS",
       telephone: PHONE_E164,
       email: CONTACT_EMAIL,
       url: absoluteUrl(loc, "/"),
+      ...(postal ? { address: { "@type": "PostalAddress", ...postal } } : {}),
       areaServed: ["Casablanca", "Rabat", "Marrakech"],
       contactPoint: [
         {

@@ -45,6 +45,9 @@ export const BUSINESS_ADDRESS: PostalAddress | null = {
   addressCountry: "MA",
 };
 
+/** Visible line. The city stays in addressLocality for JSON-LD, not repeated inside streetAddress. */
+export const BUSINESS_ADDRESS_LINE = "10 rue Liberté, 3e étage, appt 5, Casablanca";
+
 /** TODO(owner): latitude and longitude. Not rendered until both are finite numbers. */
 export const BUSINESS_GEO: GeoCoordinates | null = null;
 
