@@ -111,9 +111,9 @@ export function FrenchHomeTop() {
         <Link href="/qui-sommes-nous" className={hitClass("light")} style={areaStyle(BOX.about)} aria-label={tn("about")} />
         <Link href="/blog" className={hitClass("light")} style={areaStyle(BOX.news)} aria-label={tn("news")} />
         <Link href="/contact" className={hitClass("light")} style={areaStyle(BOX.contact)} aria-label={tn("contact")} />
-        <Link href="/contact" className={hitClass("dark")} style={areaStyle(BOX.quoteNav)} aria-label={tn("quote")} />
+        <Link href="/contact#devis" className={hitClass("dark")} style={areaStyle(BOX.quoteNav)} aria-label={tn("quote")} />
 
-        <Link href="/contact" className={hitClass("dark")} style={areaStyle(BOX.quoteHero)} aria-label={tn("quote")} />
+        <Link href="/contact#devis" className={hitClass("dark")} style={areaStyle(BOX.quoteHero)} aria-label={tn("quote")} />
         <Link
           href={{ pathname: "/", hash: "solutions" } satisfies HashHref}
           className={hitClass("light")}

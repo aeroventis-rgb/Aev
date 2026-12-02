@@ -21,6 +21,17 @@
     @apply bg-white text-brand-ink antialiased;
     overflow-x: clip;
   }
+
+  /* Clearance for the mobile WhatsApp bar so it does not cover the last content. */
+  @media (max-width: 639px) {
+    html {
+      scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body {
+      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
 }
 
 @layer utilities {

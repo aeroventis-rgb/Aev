@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
 import { PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
 
@@ -28,6 +29,8 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
             {t("quoteBadge")} · {t("guaranteeBadge")} · {t("coverageBadge")}
           </p>
         </header>
+
+        <QuoteForm />
 
         <section className="grid gap-6 border-t border-brand-silver py-12 md:grid-cols-2 md:py-16">
           <a
