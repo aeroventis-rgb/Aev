@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import {
   isAllowedPlan,
+  quoteEmailSubject,
   quoteEmailText,
   quoteFromFormData,
   validateQuote,
@@ -56,7 +57,7 @@ async function sendWithResend(apiKey: string, quote: QuoteInput, plan: PlanFile 
   const payload: Record<string, unknown> = {
     from: quoteSender(),
     to: [quoteRecipient()],
-    subject: `Demande de devis — ${quote.name} — ${quote.city}`,
+    subject: quoteEmailSubject(quote),
     text: quoteEmailText(quote, plan?.filename ?? null),
   };
   if (plan) {

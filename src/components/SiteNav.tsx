@@ -238,6 +238,15 @@ export function SiteNav() {
           </nav>
 
           <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
+            {locale === "fr" ? (
+              <Link
+                href="/estimateur"
+                aria-current={pathname === "/estimateur" ? "page" : undefined}
+                className="hidden min-h-11 items-center rounded-full border border-brand-navy bg-white px-4 text-sm font-semibold text-brand-navy transition hover:border-brand-blue hover:text-brand-blue sm:inline-flex"
+              >
+                Votre projet
+              </Link>
+            ) : null}
             <Link
               href="/contact#devis"
               onClick={goToQuote}
@@ -310,6 +319,16 @@ export function SiteNav() {
                 </li>
               ))}
             </ul>
+            {locale === "fr" ? (
+              <Link
+                href="/estimateur"
+                className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-brand-navy px-4 text-sm font-semibold text-brand-navy sm:hidden"
+                aria-current={pathname === "/estimateur" ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                Votre projet
+              </Link>
+            ) : null}
             <Link
               href="/contact#devis"
               className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-semibold text-white sm:hidden"

@@ -1,4 +1,12 @@
 import { WHATSAPP_URL } from "@/lib/constants";
+import {
+  ESTIMATOR_BESOIN_MAX,
+  ESTIMATOR_CITIES,
+  ESTIMATOR_PROPERTIES,
+  ESTIMATOR_SYSTEM_VALUES,
+  estimatorRequestLines,
+  estimatorServiceName,
+} from "@/lib/estimator";
 import type { ServiceId } from "@/lib/landings/slugs";
 
 /** Cities published on the contact page, plus Autre. */
@@ -77,7 +85,17 @@ const PLAN_MIME = new Set([
   "image/heif",
 ]);
 
-export type QuoteField = "name" | "phone" | "city" | "project" | "service" | "surface" | "message" | "plan";
+export type QuoteField =
+  | "name"
+  | "phone"
+  | "city"
+  | "project"
+  | "service"
+  | "surface"
+  | "message"
+  | "plan"
+  | "system"
+  | "rooms";
 
 export type QuoteInput = {
   name: string;
@@ -87,6 +105,10 @@ export type QuoteInput = {
   service: string;
   surface: string;
   message: string;
+  /** "estimateur" for the 3-step page. Empty for the contact form. */
+  source: string;
+  system: string;
+  rooms: string;
 };
 
 export const QUOTE_FIELD_ERROR: Record<QuoteField, string> = {
@@ -98,6 +120,8 @@ export const QUOTE_FIELD_ERROR: Record<QuoteField, string> = {
   surface: "Ce texte est trop long.",
   message: "Ce message est trop long.",
   plan: "Le fichier doit être un PDF ou une image de 4 Mo maximum.",
+  system: "Choisissez un système.",
+  rooms: "Indiquez un nombre de pièces, ou laissez le champ vide.",
 };
 
 function oneLine(value: string): string {
@@ -109,18 +133,28 @@ function asChoice<T extends readonly string[]>(value: string, choices: T): T[num
 }
 
 export function quoteFromFormData(form: FormData): QuoteInput {
+  const source = oneLine(String(form.get("source") ?? "")) === "estimateur" ? "estimateur" : "";
+  const system = source ? asChoice(oneLine(String(form.get("system") ?? "")), ESTIMATOR_SYSTEM_VALUES) : "";
+  const rooms = source ? oneLine(String(form.get("rooms") ?? "")) : "";
+  const cityRaw = oneLine(String(form.get("city") ?? ""));
+  const projectRaw = oneLine(String(form.get("project") ?? ""));
   return {
     name: oneLine(String(form.get("name") ?? "")),
     phone: oneLine(String(form.get("phone") ?? "")),
-    city: asChoice(String(form.get("city") ?? ""), QUOTE_CITIES),
-    project: asChoice(String(form.get("project") ?? ""), QUOTE_PROJECTS),
-    service: asChoice(String(form.get("service") ?? ""), QUOTE_SERVICES),
+    city: source ? asChoice(cityRaw, ESTIMATOR_CITIES) : asChoice(cityRaw, QUOTE_CITIES),
+    project: source ? asChoice(projectRaw, ESTIMATOR_PROPERTIES) : asChoice(projectRaw, QUOTE_PROJECTS),
+    service: source
+      ? asChoice(estimatorServiceName(system), QUOTE_SERVICES)
+      : asChoice(oneLine(String(form.get("service") ?? "")), QUOTE_SERVICES),
     surface: oneLine(String(form.get("surface") ?? "")),
     message: String(form.get("message") ?? "").replace(/\0/g, "").trim(),
+    source,
+    system,
+    rooms,
   };
 }
 
-export function validateQuote(input: QuoteInput): QuoteField[] {
+function validateContactQuote(input: QuoteInput): QuoteField[] {
   const errors: QuoteField[] = [];
   if (input.name.length < 2 || input.name.length > 120) errors.push("name");
   const digits = input.phone.replace(/\D/g, "");
@@ -131,6 +165,24 @@ export function validateQuote(input: QuoteInput): QuoteField[] {
   if (input.surface.length > 120) errors.push("surface");
   if (input.message.length > 2000) errors.push("message");
   return errors;
+}
+
+function validateEstimatorQuote(input: QuoteInput): QuoteField[] {
+  const errors: QuoteField[] = [];
+  if (input.name.length < 2 || input.name.length > 120) errors.push("name");
+  const digits = input.phone.replace(/\D/g, "");
+  if (digits.length < 8 || digits.length > 15 || input.phone.length > 30) errors.push("phone");
+  if (!input.city) errors.push("city");
+  if (!input.project) errors.push("project");
+  if (!input.system || !input.service) errors.push("system");
+  if (input.surface.length > 120) errors.push("surface");
+  if (input.message.length > ESTIMATOR_BESOIN_MAX) errors.push("message");
+  return errors;
+}
+
+export function validateQuote(input: QuoteInput): QuoteField[] {
+  if (input.source === "estimateur") return validateEstimatorQuote(input);
+  return validateContactQuote(input);
 }
 
 export function isAllowedPlan(file: { name: string; type: string; size: number }): boolean {
@@ -153,7 +205,32 @@ function quoteLines(input: QuoteInput): string[] {
   ];
 }
 
+export function quoteEmailSubject(input: QuoteInput): string {
+  if (input.source === "estimateur") {
+    return `Demande de devis - ${input.system} à ${input.city}`;
+  }
+  return `Demande de devis — ${input.name} — ${input.city}`;
+}
+
 export function quoteEmailText(input: QuoteInput, planName: string | null): string {
+  if (input.source === "estimateur") {
+    return [
+      "Demande de devis via le site AEROVENTIS",
+      "",
+      "Bonjour AEROVENTIS, je demande un devis via votre site.",
+      ...estimatorRequestLines({
+        project: input.project,
+        city: input.city,
+        system: input.system,
+        surface: input.surface,
+        besoin: input.message,
+        name: input.name,
+        phone: input.phone,
+      }),
+      "Merci de me recontacter - www.aeroventis.ma",
+      `Plan joint : ${planName ?? "non"}`,
+    ].join("\n");
+  }
   return [
     "Nouvelle demande de devis — site AEROVENTIS",
     "",

@@ -98,6 +98,29 @@ function CitySkyline() {
   );
 }
 
+function ProjectEstimateCta({ className, headingId }: { className?: string; headingId: string }) {
+  return (
+    <section className={className} aria-labelledby={headingId}>
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-5 lg:px-8">
+        <div className="min-w-0">
+          <h2 id={headingId} className="text-lg font-semibold text-brand-navy sm:text-xl">
+            Estimez votre projet
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-brand-navy/80">
+            Votre projet en 30 secondes. Le bien, la ville, le besoin.
+          </p>
+        </div>
+        <Link
+          href="/estimateur"
+          className="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-brand-navy px-6 text-base font-semibold text-white transition hover:bg-brand-blue"
+        >
+          Commencer
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function PlanIllustration({ alt }: { alt: string }) {
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-[#e6eef6] bg-[#f4f8fc]">
@@ -130,6 +153,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
     { href: "/contact", label: t("linkContact") },
     ...(locale === "fr"
       ? [
+          { href: "/estimateur", label: "Estimez votre projet" },
           { href: "/entretien-climatisation-casablanca", label: t("maintenanceLink") },
           { href: "/contrat-entretien", label: tf("contract") },
         ]
@@ -212,6 +236,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
     { label: tn("about"), href: serviceHref(locale, "/qui-sommes-nous") ?? ({ pathname: "/", hash: "a-propos" } as const) },
     { label: tn("coverage"), href: serviceHref(locale, "/zone-intervention") ?? ({ pathname: "/", hash: "zone" } as const) },
     { label: tn("contact"), href: "/contact" as const },
+    ...(locale === "fr" ? [{ label: "Estimez votre projet", href: "/estimateur" as const }] : []),
     { label: tf("blog"), href: "/blog" as const },
   ];
 
@@ -257,6 +282,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
 
       <main id="main-content">
         {locale === "fr" ? <FrenchHomeTop /> : null}
+        {locale === "fr" ? <ProjectEstimateCta className="hidden border-b border-brand-navy/10 md:block" headingId="estimez-projet-desktop" /> : null}
         <div className={locale === "fr" ? "md:hidden" : undefined}>
         <section className="relative overflow-hidden bg-white">
           <div className="relative z-10 mx-auto max-w-7xl px-4 pb-1 pt-4 sm:px-5 sm:pb-2 sm:pt-5 lg:px-8 lg:pb-16 lg:pt-6">
@@ -328,6 +354,8 @@ export function LandingPage({ contactQrDataUrl }: Props) {
             </ul>
           </figure>
         </section>
+
+        {locale === "fr" ? <ProjectEstimateCta className="border-b border-brand-navy/10" headingId="estimez-projet-mobile" /> : null}
 
         <section id="expertises" className="scroll-mt-36 relative z-20 mx-auto mt-4 max-w-7xl px-4 sm:-mt-4 sm:px-5 lg:-mt-12 lg:px-8">
           <h2 className="sr-only">{tn("expertises")}</h2>
