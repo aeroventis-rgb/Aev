@@ -29,6 +29,13 @@ export const STATIC_ROUTES: readonly SiteRoute[] = [
     changeFrequency: "monthly",
   },
   {
+    pathname: "/estimateur",
+    locales: ["fr"],
+    label: "Votre projet en 30 secondes",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
     pathname: "/blog",
     locales: ["fr", "en", "ar"],
     label: "Blog",

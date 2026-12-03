@@ -1,12 +1,14 @@
 import { Phone, MessageCircle } from "lucide-react";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { BrandSlide } from "@/components/BrandSlide";
+import { QuoteEstimator } from "@/components/QuoteEstimator";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Link } from "@/i18n/navigation";
 import { PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
+import { estimatorSystemFor } from "@/lib/estimator";
 import { quoteServiceFor } from "@/lib/quote";
 import { COMPARISON_ROWS } from "@/lib/landings/shared";
 import type { LandingPage, LandingSection } from "@/lib/landings/types";
@@ -131,6 +133,7 @@ function ExtraSections({ sections }: { sections: readonly LandingSection[] }) {
 }
 
 export async function ServiceLandingView({ page }: { page: LandingPage }) {
+  const locale = await getLocale();
   const tc = await getTranslations("cta");
   const tn = await getTranslations("nav");
   const t = await getTranslations("serviceLanding");
@@ -342,7 +345,28 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
             </a>
           </section>
 
-          <QuoteForm heading={tn("quote")} defaultService={quoteServiceFor(page.serviceId)} />
+          {locale === "fr" ? (
+            <>
+              <QuoteEstimator
+                embedded
+                headingLevel="h2"
+                anchorId="devis"
+                defaultSystem={estimatorSystemFor(page.serviceId)}
+              />
+              <p className="text-sm leading-relaxed text-brand-navy/75">
+                Pour joindre un plan, utilisez le{" "}
+                <a href="#devis-detail" className="font-semibold text-brand-blue underline-offset-4 hover:underline">
+                  formulaire détaillé
+                </a>
+                . Le plan reste facultatif.
+              </p>
+            </>
+          ) : null}
+          <QuoteForm
+            id={locale === "fr" ? "devis-detail" : "devis"}
+            heading={tn("quote")}
+            defaultService={quoteServiceFor(page.serviceId)}
+          />
         </article>
       </div>
     </div>

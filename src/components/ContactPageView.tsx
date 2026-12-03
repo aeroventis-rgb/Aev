@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { QuoteEstimator } from "@/components/QuoteEstimator";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
 import { CONTACT_EMAIL, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
@@ -13,6 +14,7 @@ type Props = {
 const CITY_KEYS = ["casa", "mohammedia", "bouskoura", "tamaris", "zenata", "rabat", "marrakech"] as const;
 
 export async function ContactPageView({ contactQrDataUrl }: Props) {
+  const locale = await getLocale();
   const t = await getTranslations("ContactPage");
   const tc = await getTranslations("cta");
 
@@ -31,7 +33,20 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
           </p>
         </header>
 
-        <QuoteForm />
+        {locale === "fr" ? (
+          <>
+            <QuoteEstimator embedded headingLevel="h2" anchorId="devis" />
+            <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">
+              Pour joindre un plan, utilisez le{" "}
+              <a href="#devis-detail" className="font-semibold text-brand-blue underline-offset-4 hover:underline">
+                formulaire détaillé
+              </a>
+              . Le plan reste facultatif.
+            </p>
+          </>
+        ) : null}
+
+        <QuoteForm id={locale === "fr" ? "devis-detail" : "devis"} />
 
         <section className="grid gap-6 border-t border-brand-silver py-12 md:grid-cols-2 md:py-16">
           <a

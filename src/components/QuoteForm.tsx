@@ -28,6 +28,8 @@ const FIELD_ID: Record<QuoteField, string> = {
   surface: "quote-surface",
   message: "quote-message",
   plan: "quote-plan",
+  system: "quote-system",
+  rooms: "quote-rooms",
 };
 
 const inputClass =
@@ -50,9 +52,11 @@ type QuoteFormProps = {
   heading?: string;
   /** Preselects « Service souhaité ». The visitor can still change it. */
   defaultService?: QuoteService;
+  /** Defaults to the #devis anchor used by the header. */
+  id?: string;
 };
 
-export function QuoteForm({ heading = "Formulaire de devis", defaultService }: QuoteFormProps) {
+export function QuoteForm({ heading = "Formulaire de devis", defaultService, id = "devis" }: QuoteFormProps) {
   const tQuote = useTranslations("Quote");
   const statusId = useId();
   const statusRef = useRef<HTMLParagraphElement>(null);
@@ -169,7 +173,7 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService }: Q
   const invalid = (field: QuoteField) => errors.includes(field);
 
   return (
-    <section id="devis" tabIndex={-1} className="scroll-mt-36 border-t border-brand-silver py-12 outline-none md:py-16">
+    <section id={id} tabIndex={-1} className="scroll-mt-36 border-t border-brand-silver py-12 outline-none md:py-16">
       <div className="max-w-3xl">
         <h2 className="text-2xl font-semibold tracking-tight text-brand-ink">{heading}</h2>
         <p className="mt-3 text-sm leading-relaxed text-brand-navy/75">
