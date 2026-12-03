@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
  * so a French-only article does not advertise missing translations.
  */
 export const publishedBlogLocales: Record<string, readonly Locale[]> = {
+  "climatisation-gainable-appartement-casablanca": ["fr"],
   "climatisation-gainable-villa-bouskoura": ["fr"],
   "climatisation-gainable-villa-marrakech": ["fr"],
   "climatisation-mohammedia-appartement-villa": ["fr"],
