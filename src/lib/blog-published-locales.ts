@@ -16,6 +16,7 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "depannage-climatisation-rabat": ["fr"],
   "desenfumage-hotel-commerce-marrakech": ["fr"],
   "desenfumage-immeuble-parking-mohammedia": ["fr"],
+  "entretien-climatisation-hiver-bouskoura": ["fr"],
   "etude-cvc-bureaux-casablanca": ["fr"],
   "etude-cvc-villa-neuve-tamaris": ["fr"],
   "extraction-cuisine-restaurant-zenata": ["fr"],
