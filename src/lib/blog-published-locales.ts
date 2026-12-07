@@ -19,6 +19,7 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "entretien-climatisation-hiver-bouskoura": ["fr"],
   "etude-cvc-bureaux-casablanca": ["fr"],
   "etude-cvc-villa-neuve-tamaris": ["fr"],
+  "extraction-air-atelier-entrepot-mohammedia": ["fr"],
   "extraction-cuisine-restaurant-zenata": ["fr"],
   "fuite-eau-maison-casablanca": ["fr"],
   "guide-plomberie-villa": ["fr"],
