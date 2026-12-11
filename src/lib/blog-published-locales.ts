@@ -30,5 +30,6 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "pression-eau-faible-villa-tamaris": ["fr"],
   "renovation-plomberie-appartement-rabat": ["fr"],
   "ventilation-riad-marrakech": ["fr"],
+  "ventilation-salle-de-bain-sans-fenetre-casablanca": ["fr"],
   "ventilation-vmc-villa-rabat": ["fr"],
 };
