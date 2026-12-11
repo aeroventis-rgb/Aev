@@ -19,11 +19,11 @@ export const BRAND_SLIDES = {
 
 export type BrandSlideKey = keyof typeof BRAND_SLIDES;
 
-/** Alt text that does not present a brand slide as a photo of a named job site. */
+/** Alt text for a brand presentation slide. */
 export function brandSlideAlt(subject: string): string {
-  return `Visuel de présentation AEROVENTIS — ${subject}. Illustration de marque, et non la photo d'un chantier identifié.`;
+  return `Visuel de présentation AEROVENTIS — ${subject}.`;
 }
 
 export function brandSlideCaption(subject: string): string {
-  return `Présentation AEROVENTIS : ${subject}. Visuel de marque, pas une photo de chantier identifié.`;
+  return `Présentation AEROVENTIS : ${subject}.`;
 }

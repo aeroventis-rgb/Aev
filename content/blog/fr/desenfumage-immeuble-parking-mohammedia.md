@@ -7,7 +7,7 @@ slug: desenfumage-immeuble-parking-mohammedia
 lang: fr
 date: "2026-11-13"
 image: /blog/desenfumage-immeuble-parking-mohammedia.jpg
-imageAlt: "Illustration : système de désenfumage dans un parking souterrain moderne"
+imageAlt: "Système de désenfumage dans un parking souterrain."
 ---
 En cas d'incendie, ce n'est pas toujours le feu qui est le plus dangereux, mais la fumée. Elle envahit très vite les couloirs, les cages d'escalier et les parkings, cache les sorties, rend l'air irrespirable et gêne l'arrivée des secours. Le **désenfumage** a un rôle simple : évacuer cette fumée et la chaleur pour garder des chemins de sortie praticables le plus longtemps possible. À Mohammedia, où se construisent de nombreux immeubles résidentiels, bureaux, commerces et parkings souterrains, c'est un lot technique à préparer dès la conception. Dans ce guide, AEROVENTIS vous explique comment fonctionne un système de désenfumage, quelles solutions existent et comment éviter les erreurs les plus fréquentes.
 

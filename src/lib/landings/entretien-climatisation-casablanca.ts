@@ -72,7 +72,7 @@ export const entretienClimatisationCasablancaPage: LandingPage = {
   ],
   image: {
     src: BRAND_SLIDES.preventive,
-    alt: "Visuel de présentation AEROVENTIS sur la maintenance préventive : filtres, manomètres et contrôle d'une unité extérieure. Pas la photo d'un chantier identifié.",
+    alt: "Visuel de présentation AEROVENTIS sur la maintenance préventive : filtres, manomètres et contrôle d'une unité extérieure.",
     caption: "",
     width: 1600,
     height: 900,

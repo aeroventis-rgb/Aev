@@ -130,7 +130,7 @@ export function SiteNav() {
 
   function goToQuote(event: MouseEvent<HTMLAnchorElement>) {
     setOpen(false);
-    if (pathname !== "/contact") return;
+    if (pathname !== "/contact" && pathname !== "/") return;
     const target = document.getElementById("devis");
     if (!target) return;
     event.preventDefault();
@@ -248,7 +248,7 @@ export function SiteNav() {
               </Link>
             ) : null}
             <Link
-              href="/contact#devis"
+              href={pathname === "/" ? { pathname: "/", hash: "devis" } : "/contact#devis"}
               onClick={goToQuote}
               className="hidden min-h-11 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-semibold text-white transition hover:bg-brand-blue sm:inline-flex"
             >
@@ -330,7 +330,7 @@ export function SiteNav() {
               </Link>
             ) : null}
             <Link
-              href="/contact#devis"
+              href={pathname === "/" ? { pathname: "/", hash: "devis" } : "/contact#devis"}
               className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-semibold text-white sm:hidden"
               onClick={goToQuote}
             >

@@ -661,10 +661,10 @@ const hammam: LandingPage = {
   areaServed: SERVICE_AREA_NAMES,
   title: "Hammam beldi, pose technique",
   description:
-    "Installation technique d'un hammam beldi : chauffage, vapeur et plomberie, de Casablanca à Marrakech. Cette page ne décrit ni le carrelage ni le décor.",
+    "Installation technique d'un hammam beldi : chauffage, vapeur et plomberie, de Casablanca à Marrakech. La pièce, l'eau et le rejet se voient sur place.",
   h1: "Installation technique d'un hammam beldi",
   lead: [
-    "Cette page décrit l'installation technique d'un hammam beldi : le chauffage, la vapeur et la plomberie. Elle ne décrit pas le carrelage, le plâtre ni le décor.",
+    "L'installation technique d'un hammam beldi porte sur le chauffage, la vapeur et la plomberie.",
     "La pièce doit recevoir de l'eau chaude, de la vapeur et une évacuation qui part vraiment. AEROVENTIS regarde le local, l'arrivée d'eau et le rejet, pour des villas et des maisons à Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech.",
   ],
   servicesIntro: "Trois réseaux. Le volume réel du local les dimensionne.",
@@ -736,7 +736,7 @@ const hammam: LandingPage = {
     {
       question: "Le décor du hammam est-il inclus ?",
       answer:
-        "Non. Le carrelage, le plâtre et le décor ne font pas partie de cette page. L'installation porte sur le chauffage, la vapeur et la plomberie.",
+        "Le carrelage, le plâtre et le décor sont un lot à part. L'installation porte sur le chauffage, la vapeur et la plomberie.",
     },
     {
       question: "D'où vient la chaleur ?",
@@ -777,11 +777,11 @@ const hammam: LandingPage = {
     en: {
       title: "Beldi hammam installation",
       description:
-        "Technical installation of a beldi hammam: heating, steam and plumbing, from Casablanca to Marrakech. This page does not cover tiling or decoration.",
+        "Technical installation of a beldi hammam: heating, steam and plumbing, from Casablanca to Marrakech. The room, water and outlet are seen on site.",
       serviceType: "Beldi hammam",
       h1: "Technical installation of a beldi hammam",
       lead: [
-        "This page describes the technical installation of a beldi hammam: heating, steam and plumbing. It does not describe tiling, plaster or decoration.",
+        "The technical installation of a beldi hammam covers heating, steam and plumbing.",
         "The room needs hot water, steam and a drain that actually leaves. AEROVENTIS looks at the room, the water supply and the outlet, for villas and houses in Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat and Marrakech.",
       ],
       servicesIntro: "Three networks. The real volume of the room sizes them.",
@@ -834,7 +834,7 @@ const hammam: LandingPage = {
         {
           question: "Is the hammam decoration included?",
           answer:
-            "No. Tiling, plaster and decoration are not part of this page. The installation covers heating, steam and plumbing.",
+            "Tiling, plaster and decoration are a separate lot. The installation covers heating, steam and plumbing.",
         },
         {
           question: "Where does the heat come from?",
@@ -868,11 +868,11 @@ const hammam: LandingPage = {
     ar: {
       title: "تركيب تقني لحمام بلدي",
       description:
-        "تركيب تقني لحمام بلدي: تدفئة وبخار وسباكة، من الدار البيضاء إلى مراكش. هذه الصفحة لا تصف البلاط ولا الديكور. تُحدد التفاصيل بعد زيارة المحل.",
+        "تركيب تقني لحمام بلدي: تدفئة وبخار وسباكة لفيلات ومنازل، من الدار البيضاء والمحمدية إلى الرباط ومراكش. الزيارة ترى المحل ووصول الماء والمصرف.",
       serviceType: "حمام بلدي",
       h1: "التركيب التقني لحمام بلدي",
       lead: [
-        "تصف هذه الصفحة التركيب التقني لحمام بلدي: التدفئة والبخار والسباكة. لا تصف البلاط ولا الجبس ولا الديكور.",
+        "التركيب التقني لحمام بلدي يخص التدفئة والبخار والسباكة.",
         "تحتاج الغرفة إلى ماء ساخن وبخار وتصريف يغادر فعلاً. تنظر AEROVENTIS إلى المحل ووصول الماء والمصرف، لفيلات ومنازل في الدار البيضاء والمحمدية وبوسكورة وتماريس وزناتة والرباط ومراكش.",
       ],
       servicesIntro: "ثلاث شبكات. حجم المحل الحقيقي هو الذي يحددها.",
@@ -924,7 +924,7 @@ const hammam: LandingPage = {
       faqs: [
         {
           question: "هل ديكور الحمام مشمول؟",
-          answer: "لا. البلاط والجبس والديكور ليسوا جزءاً من هذه الصفحة. التركيب يخص التدفئة والبخار والسباكة.",
+          answer: "البلاط والجبس والديكور عمل منفصل. التركيب يخص التدفئة والبخار والسباكة.",
         },
         {
           question: "من أين تأتي الحرارة؟",
