@@ -859,6 +859,192 @@ const desenfumageHub: LandingPage = hubShell({
   ],
 });
 
+const cassetteHub: LandingPage = hubShell({
+  slug: "climatisation-cassette",
+  serviceId: "climatisation",
+  serviceType: "Climatisation cassette",
+  title: "Climatisation cassette",
+  h1: "Climatisation cassette",
+  descriptionLead:
+    "Climatisation cassette : diffusion depuis le plafond d'un local, d'un commerce ou d'un bureau, après la visite.",
+  pads: ["Le faux plafond et les condensats se vérifient sur place."],
+  lead: [
+    "Une cassette diffuse l'air depuis le plafond, en général dans un faux plafond de commerce, de bureau ou de hall. Elle ne convient pas quand le plafond ne peut pas descendre.",
+    "AEROVENTIS ne la retient qu'après la visite : hauteur disponible, chemin des condensats, emplacement du groupe extérieur et accès au filtre. Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech.",
+  ],
+  servicesIntro: "Trois points décident si une cassette a sa place. La visite les tranche.",
+  services: [
+    {
+      title: "Le plafond",
+      body: "Un faux plafond doit accueillir l'unité et une façade qui s'ouvre pour le filtre. Sans cette hauteur, un split mural reste le point de départ.",
+    },
+    {
+      title: "La diffusion",
+      body: "L'air part du plafond vers la pièce. Le sens et les obstacles (poutres, cloisons, mezzanine) se voient sur place, pas sur un plan seul.",
+    },
+    {
+      title: "Les condensats",
+      body: "L'eau produite en froid doit partir. La pente et le point de rejet se tracent avant de percer.",
+    },
+  ],
+  comparisonIntro: "Ce qui distingue la cassette des autres unités intérieures.",
+  points: [
+    {
+      title: "Cassette",
+      body: "Une unité au plafond, pour un local qui a déjà un faux plafond ou qui peut en recevoir un.",
+    },
+    {
+      title: "Split mural",
+      body: "Une unité au mur, quand le plafond ne descend pas. La page climatisation décrit ce cas.",
+    },
+    {
+      title: "Gainable",
+      body: "Un réseau de gaines pour plusieurs pièces, quand un couloir technique existe. Ce n'est pas une cassette.",
+    },
+  ],
+  image: slide(BRAND_SLIDES.gainable, "diffusion d'air depuis un faux plafond"),
+  processIntro: "La cassette se choisit après avoir vu le plafond, pas avant.",
+  process: [
+    "Voir le local, la hauteur sous plafond, l'accès au groupe extérieur et le chemin des condensats.",
+    "Décider si la cassette tient, ou si un split ou un gainable répond mieux.",
+    "Poser, mettre en service et vérifier le soufflage et l'évacuation d'eau.",
+    "Laisser la façade et le filtre accessibles pour l'entretien.",
+  ],
+  faqs: [
+    {
+      question: "Une cassette convient-elle à une villa ?",
+      answer:
+        "Parfois, dans un hall ou une pièce avec un faux plafond. Dans les chambres, un split ou un gainable est souvent plus simple. La visite le dit.",
+    },
+    {
+      question: "Faut-il un faux plafond ?",
+      answer:
+        "Oui pour loger l'unité et ouvrir la façade. Sans cette réserve, la cassette ne se promet pas.",
+    },
+    {
+      question: "Est-ce un système VRF ?",
+      answer:
+        "Non. Une cassette peut être raccordée à un groupe simple ou, dans un immeuble, à un circuit VRF. Le circuit se choisit à part, sur la page climatisation VRF.",
+    },
+    {
+      question: "Comment s'entretient le filtre ?",
+      answer:
+        "Par la façade, si elle s'ouvre. L'accès fait partie de l'étude. Un plafond fermé sans trappe ne se retient pas.",
+    },
+    {
+      question: "Dans quels secteurs ?",
+      answer:
+        "Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech. Le devis suit la visite du local.",
+    },
+    {
+      question: "Comment demander une visite ?",
+      answer:
+        "Indiquez la ville et le type de local sur la page contact, ou écrivez sur WhatsApp. Un technicien convient ensuite d'un passage.",
+    },
+  ],
+  links: [
+    link("/climatisation", "Climatisation"),
+    link("/climatisation-vrf", "Climatisation VRF / DRV"),
+    link("/climatisation-gainable", "Climatisation gainable"),
+    link("/froid-commercial", "Froid commercial"),
+    link("/nos-services", "Nos services"),
+    link("/contact", "Contact"),
+  ],
+});
+
+const froidCommercialHub: LandingPage = hubShell({
+  slug: "froid-commercial",
+  serviceId: "froid-commercial",
+  serviceType: "Froid commercial",
+  title: "Froid commercial",
+  h1: "Froid commercial",
+  descriptionLead:
+    "Froid commercial étudié selon le local professionnel. Ce n'est pas la climatisation de confort d'un bureau ou d'une villa.",
+  pads: ["Le groupe et l'accès se voient sur place."],
+  lead: [
+    "Le froid commercial maintient le froid dans un local professionnel. Il ne climatise pas un séjour, un bureau ou une chambre comme un split.",
+    "L'appareil, le groupe et l'isolation se choisissent après avoir vu le volume, les ouvertures et l'usage. AEROVENTIS intervient à Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech.",
+  ],
+  servicesIntro: "Trois questions reviennent avant de fixer un matériel. Aucune ne se tranche à distance.",
+  services: [
+    {
+      title: "Le local",
+      body: "Volume, isolation, portes et ce que le local doit conserver. L'usage réel compte autant que la surface.",
+    },
+    {
+      title: "Le groupe",
+      body: "Emplacement extérieur ou en local technique, avec un accès pour l'entretien et un rejet de chaleur qui ne revient pas dans le local.",
+    },
+    {
+      title: "L'entretien",
+      body: "Filtres, condensats et joints, là où on peut les atteindre. La fréquence se définit sur devis, après la visite.",
+    },
+  ],
+  comparisonIntro: "Ce qui sépare le froid commercial de la climatisation de confort.",
+  points: [
+    {
+      title: "Froid commercial",
+      body: "Un local professionnel dont la température de conservation est le sujet. Le détail se fixe sur place.",
+    },
+    {
+      title: "Climatisation",
+      body: "Le confort d'une pièce occupée : villa, bureau, commerce ouvert au public. Autre page, autre besoin.",
+    },
+    {
+      title: "Visite",
+      body: "Sans voir le local, l'isolation et l'accès du groupe, aucun appareil n'est retenu.",
+    },
+  ],
+  image: slide(BRAND_SLIDES.exterieur, "groupes extérieurs et leur implantation"),
+  processIntro: "Le froid commercial se dimensionne dans le local, pas d'après un modèle unique.",
+  process: [
+    "Voir le local, son usage, ses ouvertures et l'endroit possible pour le groupe.",
+    "Choisir l'appareil et le parcours à partir de ce relevé. Aucun prix n'est affiché ici.",
+    "Poser, mettre en froid et vérifier que la température tenue correspond à l'usage décrit.",
+    "Laisser les organes d'entretien accessibles.",
+  ],
+  faqs: [
+    {
+      question: "Est-ce une climatisation de bureau ?",
+      answer:
+        "Non. La climatisation de confort traite une pièce occupée. Le froid commercial traite un local dont le sujet est la conservation. Les deux peuvent coexister, ils ne se confondent pas.",
+    },
+    {
+      question: "Peut-on chiffrer sans visite ?",
+      answer:
+        "Non. Le volume, l'isolation, les ouvertures et l'accès du groupe changent le projet. Le devis suit la visite.",
+    },
+    {
+      question: "Quels locaux ?",
+      answer:
+        "Un local professionnel dont il faut tenir le froid. Le type exact — réserve, laboratoire, commerce — se dit sur place, pas dans une liste figée.",
+    },
+    {
+      question: "Et l'entretien ?",
+      answer:
+        "Il porte sur ce qui est accessible : filtres, condensats, groupe. Le rythme se fixe sur devis. Le contrat d'entretien décrit les visites planifiées.",
+    },
+    {
+      question: "Dans quels secteurs ?",
+      answer:
+        "Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech.",
+    },
+    {
+      question: "Comment demander une visite ?",
+      answer:
+        "Indiquez la ville et le local sur la page contact, ou écrivez sur WhatsApp. Un technicien convient ensuite d'un passage.",
+    },
+  ],
+  links: [
+    link("/climatisation", "Climatisation"),
+    link("/climatisation-cassette", "Climatisation cassette"),
+    link("/ventilation", "Ventilation"),
+    link("/contrat-entretien", "Contrat d'entretien"),
+    link("/nos-services", "Nos services"),
+    link("/contact", "Contact"),
+  ],
+});
+
 function assertUnique(pages: readonly LandingPage[]) {
   const slugs = pages.map((page) => page.slug);
   if (new Set(slugs).size !== slugs.length) {
@@ -869,6 +1055,8 @@ function assertUnique(pages: readonly LandingPage[]) {
 export const extraLandingPages: readonly LandingPage[] = (() => {
   const pages: LandingPage[] = [
     ventilationHub,
+    cassetteHub,
+    froidCommercialHub,
     plomberieHub,
     extractionHub,
     desenfumageHub,

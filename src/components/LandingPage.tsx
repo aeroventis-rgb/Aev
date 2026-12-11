@@ -44,14 +44,14 @@ type Props = {
 const solutions = [
   { key: "gainable", href: "/climatisation-gainable", Icon: AirVent },
   { key: "split", href: "/climatisation", Icon: Thermometer },
-  { key: "cassette", href: null, Icon: LayoutGrid },
+  { key: "cassette", href: "/climatisation-cassette", Icon: LayoutGrid },
   { key: "ventilation", href: "/ventilation", Icon: Fan },
   { key: "plumbing", href: "/plomberie", Icon: Droplets },
   { key: "maintenance", href: "/entretien-climatisation-casablanca", Icon: Wrench },
   { key: "contract", href: "/contrat-entretien", Icon: FileText },
   { key: "extraction", href: "/extraction", Icon: Wind },
   { key: "smoke", href: "/desenfumage", Icon: Shield },
-  { key: "cooling", href: null, Icon: Snowflake },
+  { key: "cooling", href: "/froid-commercial", Icon: Snowflake },
   { key: "heatPump", href: "/pompe-a-chaleur-air-eau", Icon: Heater },
   { key: "underfloor", href: "/chauffage-au-sol", Icon: Layers },
   { key: "hammam", href: "/hammam-beldi", Icon: Waves },
@@ -257,6 +257,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
   const footerServices = [
     { label: tf("climatisation"), href: "/climatisation" },
     ...(locale === "fr" ? [{ label: tf("vrf"), href: "/climatisation-vrf" }] : []),
+    ...(locale === "fr" ? [{ label: "Cassette", href: "/climatisation-cassette" }] : []),
     { label: tf("ventilation"), href: "/ventilation" },
     { label: tf("extraction"), href: "/extraction" },
     { label: tf("smoke"), href: "/desenfumage" },
@@ -265,7 +266,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
     { label: tf("underfloor"), href: "/chauffage-au-sol" },
     { label: tf("hammam"), href: "/hammam-beldi" },
     { label: tf("airTreatment"), href: "/traitement-air" },
-    { label: t("coolingTitle"), href: null },
+    { label: locale === "fr" ? "Froid commercial" : t("coolingTitle"), href: locale === "fr" ? "/froid-commercial" : null },
     {
       label: locale === "fr" ? t("maintenanceLink") : t("maintenanceTitle"),
       href: "/entretien-climatisation-casablanca",
@@ -283,7 +284,6 @@ export function LandingPage({ contactQrDataUrl }: Props) {
 
       <main id="main-content">
         {locale === "fr" ? <FrenchHomeTop /> : null}
-        {locale === "fr" ? <ProjectEstimateCta className="hidden border-b border-brand-navy/10 md:block" headingId="estimez-projet-desktop" /> : null}
         <div className={locale === "fr" ? "md:hidden" : undefined}>
         <section className="relative overflow-hidden bg-white">
           <div className="relative z-10 mx-auto max-w-7xl px-4 pb-1 pt-4 sm:px-5 sm:pb-2 sm:pt-5 lg:px-8 lg:pb-16 lg:pt-6">
@@ -355,9 +355,11 @@ export function LandingPage({ contactQrDataUrl }: Props) {
             </ul>
           </figure>
         </section>
+        </div>
 
-        {locale === "fr" ? <ProjectEstimateCta className="border-b border-brand-navy/10" headingId="estimez-projet-mobile" /> : null}
+        {locale === "fr" ? <ProjectEstimateCta className="border-b border-brand-navy/10" headingId="estimez-projet" /> : null}
 
+        <div className={locale === "fr" ? "md:hidden" : undefined}>
         <section id="expertises" className="scroll-mt-36 relative z-20 mx-auto mt-4 max-w-7xl px-4 sm:-mt-4 sm:px-5 lg:-mt-12 lg:px-8">
           <h2 className="sr-only">{tn("expertises")}</h2>
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-5">
