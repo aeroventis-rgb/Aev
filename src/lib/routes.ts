@@ -38,7 +38,7 @@ export const STATIC_ROUTES: readonly SiteRoute[] = [
   {
     pathname: "/blog",
     locales: ["fr", "en", "ar"],
-    label: "Blog",
+    label: "Actualités",
     priority: 0.7,
     changeFrequency: "weekly",
   },
