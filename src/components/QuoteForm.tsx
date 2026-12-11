@@ -177,6 +177,9 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
       <div className="max-w-3xl">
         <h2 className="text-2xl font-semibold tracking-tight text-brand-ink">{heading}</h2>
         <p className="mt-3 text-sm leading-relaxed text-brand-navy/75">
+          <LeadMessage text={tQuote("lead")} />
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">
           Les champs marqués d&apos;une étoile sont obligatoires.
         </p>
 
@@ -352,13 +355,22 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
             </div>
           </form>
         )}
-        <noscript>
-          <p className="mt-6 text-sm leading-relaxed text-brand-navy/80">
-            Pour envoyer une demande, écrivez sur WhatsApp au +212 660 98 96 98.
-          </p>
-        </noscript>
       </div>
     </section>
+  );
+}
+
+function LeadMessage({ text }: { text: string }) {
+  const [before, after] = text.split("{phone}");
+  if (after === undefined) return text;
+  return (
+    <>
+      {before}
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-blue underline-offset-4 hover:underline" dir="ltr">
+        {THANKS_PHONE}
+      </a>
+      {after}
+    </>
   );
 }
 

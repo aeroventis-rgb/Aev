@@ -284,7 +284,7 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
             Merci
           </Question>
           <p role="status" className="mt-3 text-base leading-relaxed text-brand-navy">
-            Merci, votre demande est bien reçue. AEROVENTIS vous recontacte au plus vite, du lundi au dimanche de 8h à 19h. Pour une réponse immédiate, écrivez-nous sur WhatsApp au{" "}
+            Merci, votre demande est bien reçue. AEROVENTIS vous recontacte au plus vite, du lundi au samedi de 8 h à 19 h. Fermé le dimanche. Pour une réponse immédiate, écrivez-nous sur WhatsApp au{" "}
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-blue underline-offset-4 hover:underline" dir="ltr">
               +212 660 98 96 98
             </a>

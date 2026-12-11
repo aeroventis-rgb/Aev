@@ -57,8 +57,12 @@ export const BUSINESS_GEO: GeoCoordinates | null = null;
  */
 export const BUSINESS_SAME_AS: readonly string[] = [];
 
-/** TODO(owner): confirmed opening hours. Not rendered until set. */
-export const BUSINESS_HOURS: OpeningHours | null = null;
+/** Monday to Saturday, 08:00–19:00. Sunday is closed and omitted. */
+export const BUSINESS_HOURS: OpeningHours | null = {
+  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  opens: "08:00",
+  closes: "19:00",
+};
 
 export function filledAddress(address: PostalAddress | null): PostalAddress | null {
   if (!address) return null;

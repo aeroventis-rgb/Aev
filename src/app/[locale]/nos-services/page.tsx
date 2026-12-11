@@ -22,6 +22,7 @@ export default async function NosServicesPage({ params }: Props) {
       namespace="OurServices"
       blocks={[
         { titleKey: "climTitle", bodyKey: "climBody", href: "/climatisation" },
+        { titleKey: "cassetteTitle", bodyKey: "cassetteBody", href: "/climatisation-cassette" },
         { titleKey: "vrfTitle", bodyKey: "vrfBody", href: "/climatisation-vrf" },
         { titleKey: "ventTitle", bodyKey: "ventBody", href: "/ventilation" },
         { titleKey: "extractTitle", bodyKey: "extractBody", href: "/extraction" },
@@ -31,6 +32,7 @@ export default async function NosServicesPage({ params }: Props) {
         { titleKey: "floorTitle", bodyKey: "floorBody", href: "/chauffage-au-sol" },
         { titleKey: "hammamTitle", bodyKey: "hammamBody", href: "/hammam-beldi" },
         { titleKey: "airTitle", bodyKey: "airBody", href: "/traitement-air" },
+        { titleKey: "froidTitle", bodyKey: "froidBody", href: "/froid-commercial" },
         {
           titleKey: "maintTitle",
           bodyKey: "maintBody",
