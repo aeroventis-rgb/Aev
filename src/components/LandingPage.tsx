@@ -30,6 +30,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { FrenchHomeTop } from "@/components/FrenchHomeTop";
+import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
 import { PartnerLogos } from "@/components/PartnerLogos";
 import { BRAND_LOGO_SRC, CONTACT_EMAIL, HOME_ILLUSTRATIONS, IMAGES, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
@@ -292,7 +293,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
               </p>
               <Heading className="mt-2 text-brand-navy" {...(locale === "fr" ? { "aria-hidden": true as const } : {})}>
                 <span className="block text-[1.7rem] font-extrabold leading-[1.12] tracking-tight sm:text-[2.05rem] sm:leading-[1.05] lg:text-[2.35rem] xl:text-[2.65rem]">
-                  <span className="block xl:whitespace-nowrap">{t("heroLine1")}</span>
+                  <span className="block xl:whitespace-nowrap">{t("heroLine1")} </span>
                   <span className="block xl:whitespace-nowrap">
                     {t("heroLine2Lead")}
                     <span className="text-[#3b93dc]">{t("heroAccent")}</span>{t("heroLine2End")}
@@ -305,7 +306,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-navy/70 sm:mt-2 sm:text-[15px]">{t("heroSubtitle")}</p>
               <div className="mt-5 flex flex-col gap-2.5 sm:mt-4 sm:flex-row sm:flex-wrap sm:gap-3">
                 <Link
-                  href="/contact#devis"
+                  href={{ pathname: "/", hash: "devis" }}
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-navy px-5 text-sm font-semibold text-white transition hover:bg-brand-blue sm:w-auto"
                 >
                   <FileText className="h-4 w-4" aria-hidden />
@@ -585,6 +586,10 @@ export function LandingPage({ contactQrDataUrl }: Props) {
             </div>
           </div>
         </section>
+
+        <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+          <QuoteForm id="devis" heading={tn("quote")} />
+        </div>
 
         <footer className="bg-brand-ink text-white">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-5 lg:grid-cols-4 lg:px-8 lg:py-14">

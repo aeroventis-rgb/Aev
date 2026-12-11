@@ -7,7 +7,7 @@ keywords: [air conditioning, ventilation, refrigeration, maintenance, Casablanca
 lang: en
 date: "2026-11-07"
 image: /blog/maitrisez-votre-climat.jpg
-imageAlt: "AEROVENTIS brand illustration, “Master your climate”: air conditioning, ventilation, refrigeration and maintenance. A brand visual, not a photograph of an identified job site."
+imageAlt: "AEROVENTIS visual, “Master your climate”: air conditioning, ventilation, refrigeration and maintenance."
 ---
 
 # Master your climate.

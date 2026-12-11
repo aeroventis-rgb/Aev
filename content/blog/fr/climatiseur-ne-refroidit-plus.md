@@ -7,7 +7,7 @@ slug: climatiseur-ne-refroidit-plus
 lang: fr
 date: "2026-11-11"
 image: /blog/climatiseur-ne-refroidit-plus.jpg
-imageAlt: "Illustration : technicien AEROVENTIS contrôlant l'unité extérieure d'un climatiseur sur une terrasse à Casablanca"
+imageAlt: "Technicien AEROVENTIS contrôlant l'unité extérieure d'un climatiseur sur une terrasse à Casablanca"
 ---
 
 Il fait chaud, vous allumez la climatisation… et l'air qui sort est à peine frais. Le ventilateur tourne, la télécommande répond, mais la pièce ne descend pas en température. C'est l'une des pannes les plus courantes, surtout à Casablanca où les appareils travaillent beaucoup en été et où l'air marin, l'humidité et la poussière fatiguent les unités extérieures. Bonne nouvelle : dans bien des cas, la cause est simple. Dans ce guide, AEROVENTIS vous explique pourquoi un climatiseur ne refroidit plus, ce que vous pouvez vérifier vous-même en toute sécurité et à quel moment il vaut mieux faire appel à un technicien.

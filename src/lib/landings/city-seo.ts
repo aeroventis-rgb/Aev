@@ -663,7 +663,7 @@ const plombCasablanca = cityPage({
     },
     {
       title: "Hammam beldi",
-      body: "Le hammam demande une pièce dédiée, une arrivée, une évacuation et un chauffage. Il tient dans une villa qui a le volume, rarement dans un studio. Le cuivre et la vapeur se coordonnent avec la plomberie ; le carrelage décoratif n'est pas le sujet de cette page. Le détail technique est sur la page hammam beldi.",
+      body: "Le hammam demande une pièce dédiée, une arrivée, une évacuation et un chauffage. Il tient dans une villa qui a le volume, rarement dans un studio. Le cuivre et la vapeur se coordonnent avec la plomberie. Le détail technique est sur la page hammam beldi.",
     },
     {
       title: "Dépannage et entretien",

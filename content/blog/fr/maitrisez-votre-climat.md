@@ -7,7 +7,7 @@ keywords: [climatisation, ventilation, froid, maintenance, Casablanca, Rabat, Ma
 lang: fr
 date: "2026-11-07"
 image: /blog/maitrisez-votre-climat.jpg
-imageAlt: "Visuel de marque AEROVENTIS, « Maîtrisez votre climat » : climatisation, ventilation, froid et maintenance. Illustration de marque, et non la photo d'un chantier identifié."
+imageAlt: "Visuel AEROVENTIS, « Maîtrisez votre climat » : climatisation, ventilation, froid et maintenance."
 ---
 
 # Maîtrisez votre climat.

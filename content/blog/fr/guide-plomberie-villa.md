@@ -7,7 +7,7 @@ slug: guide-plomberie-villa
 lang: fr
 date: "2026-11-12"
 image: /blog/guide-plomberie-villa.jpg
-imageAlt: "Illustration d'un local technique de plomberie de villa avec canalisations bleues et blanches et chauffe-eau, logo AEROVENTIS"
+imageAlt: "Local technique de plomberie de villa avec canalisations bleues et blanches et chauffe-eau, logo AEROVENTIS."
 ---
 
 Dans une villa, la plomberie est souvent la partie du chantier que l'on voit le moins… et celle que l'on regrette le plus quand elle est mal pensée. Une douche qui manque de pression à l'étage, de l'eau chaude qui met longtemps à arriver, une odeur qui remonte d'un siphon ou une fuite cachée derrière un carrelage neuf : ces problèmes viennent presque toujours de choix faits au moment des travaux. À Bouskoura, où de nombreuses villas sont construites ou rénovées, il est utile de bien préparer ce lot dès le début. Dans ce guide, AEROVENTIS vous explique les étapes clés d'une plomberie de villa fiable : alimentation, matériaux, eau chaude, évacuations, contrôles et entretien.
