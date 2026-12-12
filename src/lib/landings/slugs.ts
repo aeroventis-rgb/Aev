@@ -71,6 +71,18 @@ export const LANDING_ROUTES: readonly LandingRoute[] = [
     priority: 0.84,
   },
   {
+    slug: "climatisation-cassette",
+    locales: ["fr"],
+    label: "Climatisation cassette",
+    priority: 0.84,
+  },
+  {
+    slug: "froid-commercial",
+    locales: ["fr"],
+    label: "Froid commercial",
+    priority: 0.84,
+  },
+  {
     slug: "climatisation-casablanca",
     locales: ["fr"],
     label: "Climatisation Casablanca",

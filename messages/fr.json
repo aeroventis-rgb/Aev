@@ -6,7 +6,7 @@
   },
   "schema": {
     "description": "Société de climatisation à Casablanca. Étude, fourniture, installation et suivi, plus ventilation, extraction, désenfumage et plomberie à Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech.",
-    "openingHoursText": "Lu-Di sur rendez-vous"
+    "openingHoursText": "Lu-Sa 8 h – 19 h, fermé le dimanche"
   },
   "nav": {
     "home": "Accueil",
@@ -31,6 +31,8 @@
     "expClimate": "Climatisation",
     "expGainable": "Climatisation gainable",
     "expVrf": "Climatisation VRF / DRV",
+    "expCassette": "Cassette",
+    "expCooling": "Froid commercial",
     "expVentilation": "Ventilation",
     "expExtraction": "Extraction d'air",
     "expSmoke": "Désenfumage",
@@ -183,7 +185,8 @@
     "scanQr": "Scannez pour nous écrire"
   },
   "Quote": {
-    "thanks": "Merci, votre demande est bien reçue. AEROVENTIS vous recontacte au plus vite, du lundi au dimanche de 8h à 19h. Pour une réponse immédiate, écrivez-nous sur WhatsApp au +212 660 98 96 98."
+    "lead": "Envoyez votre demande directement avec ce formulaire. Pour une réponse immédiate, vous pouvez aussi écrire sur WhatsApp au {phone}.",
+    "thanks": "Merci, votre demande est bien reçue. AEROVENTIS vous recontacte au plus vite, du lundi au samedi de 8 h à 19 h. Fermé le dimanche. Pour une réponse immédiate, écrivez-nous sur WhatsApp au +212 660 98 96 98."
   },
   "serviceLanding": {
     "services": "Services",
@@ -265,9 +268,11 @@
     "metaTitle": "Nos services climatisation et plomberie",
     "metaDescription": "Climatisation, ventilation, plomberie, pompe à chaleur air-eau, chauffage au sol, hammam beldi et traitement d'air à Casablanca, Rabat et Marrakech.",
     "heading": "Nos services",
-    "intro": "AEROVENTIS couvre la température, l'air et les réseaux d'eau. Le logo met en avant quatre pôles. L'offre publiée comprend aussi l'extraction, le désenfumage, la plomberie, la pompe à chaleur air-eau, le chauffage au sol, le hammam beldi et le traitement d'air.",
+    "intro": "AEROVENTIS couvre la température, l'air et les réseaux d'eau. Le logo met en avant quatre pôles. L'offre publiée comprend aussi la cassette, le froid commercial, l'extraction, le désenfumage, la plomberie, la pompe à chaleur air-eau, le chauffage au sol, le hammam beldi et le traitement d'air.",
     "climTitle": "Climatisation",
     "climBody": "Étude, pose de splits, systèmes gainables et multi-split pour villas et immeubles. Le choix se fait après un relevé du logement.",
+    "cassetteTitle": "Climatisation cassette",
+    "cassetteBody": "Diffusion depuis le plafond d'un local, d'un commerce ou d'un bureau, seulement si la visite confirme le faux plafond et les condensats.",
     "vrfTitle": "Climatisation VRF / DRV",
     "vrfBody": "Un groupe extérieur et plusieurs unités intérieures, à débit de fluide variable, pour immeubles, hôtels, bureaux, cliniques et grandes villas. L'étude précède le choix du matériel.",
     "ventTitle": "Ventilation",
@@ -286,6 +291,8 @@
     "hammamBody": "Installation technique : chauffage, vapeur et plomberie.",
     "airTitle": "Traitement d'air",
     "airBody": "Centrales, filtration et air neuf. Ce réseau ne remplace ni la ventilation simple, ni le split, ni le désenfumage.",
+    "froidTitle": "Froid commercial",
+    "froidBody": "Froid d'un local professionnel, étudié selon le volume et l'usage. Ce n'est pas la climatisation de confort d'un bureau ou d'une villa.",
     "maintTitle": "Maintenance et SAV",
     "maintBody": "Contrôle des filtres, des condensats et des unités après la mise en service. Le contrat d'entretien regroupe les visites sur devis. L'entretien climatisation Casablanca est décrit sur sa page."
   },
@@ -353,7 +360,7 @@
     "zenata": "Zenata",
     "zenataDesc": "Secteur neuf entre Casablanca et Mohammedia",
     "hoursTitle": "Disponibilité",
-    "hoursBody": "Lundi au dimanche, 8 h – 19 h sur rendez-vous",
+    "hoursBody": "Lundi au samedi, 8 h – 19 h (fermé le dimanche)",
     "scanTitle": "Scannez pour WhatsApp",
     "responseTitle": "Réponse rapide",
     "responseBody": "Étude technique, planification chantier et suivi après mise en service."
@@ -426,7 +433,7 @@
     "footerContact": "Contact",
     "footerCity": "Casablanca, Maroc",
     "footerAlso": "Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech",
-    "footerHours": "Lundi au dimanche, 8 h – 19 h, sur rendez-vous",
+    "footerHours": "Lundi au samedi, 8 h – 19 h (fermé le dimanche)",
     "footerBlurb": "Climatisation, ventilation et plomberie pour villas, immeubles et locaux, de l'étude à la mise en service.",
     "sitemap": "Plan du site",
     "gainableTitle": "Climatisation gainable",

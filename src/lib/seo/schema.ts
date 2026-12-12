@@ -17,6 +17,8 @@ export const BUSINESS_ID = `${getSiteUrl()}/#hvac`;
 const OFFERED_SERVICES = [
   { name: "Climatisation", serviceType: "Climatisation", path: "/climatisation" },
   { name: "Climatisation VRF / DRV", serviceType: "Climatisation VRF / DRV", path: "/climatisation-vrf" },
+  { name: "Climatisation cassette", serviceType: "Climatisation cassette", path: "/climatisation-cassette" },
+  { name: "Froid commercial", serviceType: "Froid commercial", path: "/froid-commercial" },
   { name: "Ventilation", serviceType: "Ventilation", path: "/ventilation" },
   { name: "Extraction d'air", serviceType: "Extraction d'air", path: "/extraction" },
   { name: "Désenfumage", serviceType: "Désenfumage", path: "/desenfumage" },
@@ -118,6 +120,15 @@ export function areaBusinessJsonLd(input: {
   };
   if (address) {
     data.address = { "@type": "PostalAddress", ...address };
+  }
+  const hours = filledHours(BUSINESS_HOURS);
+  if (hours) {
+    data.openingHoursSpecification = {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: hours.dayOfWeek,
+      opens: hours.opens,
+      closes: hours.closes,
+    };
   }
   return data;
 }

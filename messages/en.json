@@ -6,7 +6,7 @@
   },
   "schema": {
     "description": "An air-conditioning company in Casablanca. Survey, supply, installation and follow-up, plus ventilation, air extraction, smoke control and plumbing in Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat and Marrakech.",
-    "openingHoursText": "Mon–Sun by appointment"
+    "openingHoursText": "Mon–Sat 8:00–19:00, closed Sunday"
   },
   "nav": {
     "home": "Home",
@@ -31,6 +31,8 @@
     "expClimate": "Air conditioning",
     "expGainable": "Ducted air conditioning",
     "expVrf": "VRF air conditioning",
+    "expCassette": "Cassette",
+    "expCooling": "Commercial refrigeration",
     "expVentilation": "Ventilation",
     "expExtraction": "Air extraction",
     "expSmoke": "Smoke control",
@@ -181,7 +183,8 @@
     "scanQr": "Scan to message us"
   },
   "Quote": {
-    "thanks": "Thank you, your request has been received. AEROVENTIS will get back to you as soon as possible, Monday to Sunday from 8:00 to 19:00. For an immediate reply, write to us on WhatsApp at +212 660 98 96 98."
+    "lead": "Send your request directly with this form. For an immediate reply, you can also message us on WhatsApp at {phone}.",
+    "thanks": "Thank you, your request has been received. AEROVENTIS will get back to you as soon as possible, Monday to Saturday from 8:00 to 19:00. Closed on Sunday. For an immediate reply, write to us on WhatsApp at +212 660 98 96 98."
   },
   "serviceLanding": {
     "services": "Services",
@@ -274,7 +277,7 @@
     "zenata": "Zenata",
     "zenataDesc": "New district between Casablanca and Mohammedia",
     "hoursTitle": "Availability",
-    "hoursBody": "Monday to Sunday, 8 AM – 7 PM by appointment",
+    "hoursBody": "Monday to Saturday, 8:00–19:00 (closed Sunday)",
     "scanTitle": "Scan for WhatsApp",
     "responseTitle": "Fast response",
     "responseBody": "Technical survey, project scheduling and follow-up after commissioning."
@@ -346,7 +349,7 @@
     "footerContact": "Contact",
     "footerCity": "Casablanca, Morocco",
     "footerAlso": "Mohammedia, Bouskoura, Tamaris, Zenata, Rabat and Marrakech",
-    "footerHours": "Monday to Sunday, 8:00–19:00, by appointment",
+    "footerHours": "Monday to Saturday, 8:00–19:00 (closed Sunday)",
     "footerBlurb": "Air conditioning, ventilation and plumbing for villas, buildings and premises, from the survey to commissioning.",
     "sitemap": "Sitemap",
     "gainableTitle": "Ducted air conditioning",

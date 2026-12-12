@@ -19,6 +19,8 @@ type NavHref =
   | "/climatisation"
   | "/climatisation-gainable"
   | "/climatisation-vrf"
+  | "/climatisation-cassette"
+  | "/froid-commercial"
   | "/ventilation"
   | "/extraction"
   | "/desenfumage"
@@ -75,7 +77,11 @@ export function SiteNav() {
     { key: "expClimate", label: tn("expClimate"), href: pageOrHash(locale, "/climatisation", "solutions") },
     { key: "expGainable", label: tn("expGainable"), href: pageOrHash(locale, "/climatisation-gainable", "solutions") },
     ...(locale === "fr"
-      ? [{ key: "expVrf", label: tn("expVrf"), href: "/climatisation-vrf" as const }]
+      ? [
+          { key: "expVrf", label: tn("expVrf"), href: "/climatisation-vrf" as const },
+          { key: "expCassette", label: tn("expCassette"), href: "/climatisation-cassette" as const },
+          { key: "expCooling", label: tn("expCooling"), href: "/froid-commercial" as const },
+        ]
       : []),
     { key: "expVentilation", label: tn("expVentilation"), href: pageOrHash(locale, "/ventilation", "solutions") },
     { key: "expExtraction", label: tn("expExtraction"), href: pageOrHash(locale, "/extraction", "solutions") },
@@ -105,6 +111,7 @@ export function SiteNav() {
   const expertiseActive =
     expertises.some((item) => hrefPath(item.href) === pathname) ||
     pathname.startsWith("/climatisation") ||
+    pathname.startsWith("/froid-commercial") ||
     pathname.startsWith("/ventilation") ||
     pathname.startsWith("/plomberie") ||
     pathname.startsWith("/extraction") ||
