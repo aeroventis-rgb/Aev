@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Salle de bain sans fenêtre à Casablanca : comment bien la ventiler"
-seo_title: "Ventiler une salle de bain sans fenêtre à Casablanca | AEROVENTIS"
+seo_title: "Ventiler salle de bain sans fenêtre, Casablanca | AEROVENTIS"
 meta_description: "Buée, odeurs, moisissures ? Découvrez comment ventiler une salle de bain sans fenêtre dans un appartement à Casablanca : VMC, extracteur, entrée d'air, entretien et bons réflexes."
 slug: ventilation-salle-de-bain-sans-fenetre-casablanca
 lang: fr
@@ -91,7 +91,7 @@ Une ventilation encrassée perd vite son efficacité. Pensez à :
 
 ## AEROVENTIS à vos côtés à Casablanca
 
-AEROVENTIS accompagne les particuliers et les professionnels à Casablanca, Bouskoura, Mohammedia, Rabat et Marrakech pour l'étude, l'installation et l'entretien de la ventilation, de la VMC, de l'extraction et de la climatisation. Votre salle de bain sans fenêtre garde la buée ou l'odeur d'humidité ? Contactez-nous via le site www.aeroventis.ma pour un diagnostic et une solution adaptée à votre logement.
+AEROVENTIS accompagne les particuliers et les professionnels à Casablanca, Bouskoura, Mohammedia, Rabat et Marrakech pour l'étude, l'installation et l'entretien de la ventilation, de la VMC, de l'extraction et de la climatisation. Votre salle de bain sans fenêtre garde la buée ou l'odeur d'humidité ? Contactez-nous via le site [www.aeroventis.ma](https://www.aeroventis.ma/fr) pour un diagnostic et une solution adaptée à votre logement.
 
 ## FAQ
 

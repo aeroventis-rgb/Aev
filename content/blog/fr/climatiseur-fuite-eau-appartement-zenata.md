@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Climatiseur qui fuit de l'eau dans un appartement à Zenata : causes et solutions"
-seo_title: "Climatiseur qui fuit de l'eau à Zenata : causes et solutions | AEROVENTIS"
+seo_title: "Climatiseur qui fuit de l'eau à Zenata | AEROVENTIS"
 meta_description: "De l'eau qui coule sous votre climatiseur ? Découvrez pourquoi une clim fuit dans un appartement à Zenata, les bons réflexes à avoir et les solutions : filtres, évacuation des condensats, pente, pompe."
 slug: climatiseur-fuite-eau-appartement-zenata
 lang: fr
@@ -85,7 +85,7 @@ Pour un appartement neuf à Zenata, pensez aussi à faire vérifier l'installati
 
 ## AEROVENTIS à vos côtés à Zenata
 
-AEROVENTIS accompagne les particuliers et les professionnels à Zenata, Casablanca, Mohammedia et dans toute la région pour l'installation, l'entretien et le dépannage de la climatisation. Vous avez une fuite d'eau sur votre climatiseur ou vous voulez planifier son entretien ? Contactez-nous via le site www.aeroventis.ma pour un diagnostic.
+AEROVENTIS accompagne les particuliers et les professionnels à Zenata, Casablanca, Mohammedia et dans toute la région pour l'installation, l'entretien et le dépannage de la climatisation. Vous avez une fuite d'eau sur votre climatiseur ou vous voulez planifier son entretien ? Contactez-nous via le site [www.aeroventis.ma](https://www.aeroventis.ma/fr) pour un diagnostic.
 
 ## FAQ
 

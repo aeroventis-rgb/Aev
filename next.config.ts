@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
         destination: "/fr",
         permanent: true,
       },
+      {
+        source: "/fr/blog/frequence-entretien-clim",
+        destination: "/fr/blog/entretien-climatisation-hiver-bouskoura",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

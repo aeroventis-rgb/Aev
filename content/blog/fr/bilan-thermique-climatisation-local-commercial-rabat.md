@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Bilan thermique d'un local commercial à Rabat : bien dimensionner sa climatisation"
-seo_title: "Bilan thermique local commercial à Rabat : bien dimensionner la clim | AEROVENTIS"
+seo_title: "Bilan thermique local commercial à Rabat | AEROVENTIS"
 meta_description: "Boutique, agence ou showroom à Rabat ? Vitrine, éclairage, clients, matériel : découvrez comment un bilan thermique permet de bien dimensionner la climatisation de votre local commercial."
 slug: bilan-thermique-climatisation-local-commercial-rabat
 lang: fr

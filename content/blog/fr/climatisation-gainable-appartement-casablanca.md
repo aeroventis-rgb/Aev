@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Clim gainable en appartement à Casablanca : est-ce possible et comment bien la prévoir ?"
-seo_title: "Clim gainable en appartement à Casablanca : le guide | AEROVENTIS"
+seo_title: "Clim gainable en appartement à Casablanca | AEROVENTIS"
 meta_description: "Installer une climatisation gainable dans un appartement à Casablanca : faux plafond, unité extérieure, copropriété, évacuation des condensats et entretien. Les points à vérifier avant les travaux."
 slug: climatisation-gainable-appartement-casablanca
 lang: fr
@@ -87,7 +87,7 @@ C'est pour cela qu'une **trappe de visite** dans le faux plafond est indispensab
 
 ## AEROVENTIS vous accompagne à Casablanca
 
-AEROVENTIS accompagne les particuliers à Casablanca et dans les environs, de l'étude à l'installation de la climatisation gainable, puis pour la maintenance. Nous vérifions avec vous la place disponible, l'emplacement de l'unité extérieure, l'évacuation des condensats et le confort recherché dans chaque pièce. Pour parler de votre projet, contactez-nous depuis www.aeroventis.ma.
+AEROVENTIS accompagne les particuliers à Casablanca et dans les environs, de l'étude à l'installation de la climatisation gainable, puis pour la maintenance. Nous vérifions avec vous la place disponible, l'emplacement de l'unité extérieure, l'évacuation des condensats et le confort recherché dans chaque pièce. Pour parler de votre projet, contactez-nous depuis [www.aeroventis.ma](https://www.aeroventis.ma/fr).
 
 ## FAQ
 

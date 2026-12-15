@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Climatisation à Mohammedia : bien choisir pour votre appartement ou votre villa"
-seo_title: "Climatisation Mohammedia : appartement, villa, conseils | AEROVENTIS"
+seo_title: "Climatisation à Mohammedia : appartement, villa | AEROVENTIS"
 meta_description: "Installer une clim à Mohammedia ? Split, multisplit ou gainable, bord de mer, humidité, emplacement et entretien : nos conseils pour choisir la bonne solution."
 slug: climatisation-mohammedia-appartement-villa
 lang: fr

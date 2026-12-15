@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Rénovation de la plomberie d'un appartement à Rabat : quand et comment refaire son réseau"
-seo_title: "Rénovation plomberie appartement Rabat : quand refaire le réseau | AEROVENTIS"
+seo_title: "Rénovation plomberie appartement à Rabat | AEROVENTIS"
 meta_description: "Fuites, rouille, pression faible ? Signes qui montrent qu'il faut refaire la plomberie de votre appartement à Rabat, étapes, matériaux et conseils pour bien rénover."
 slug: renovation-plomberie-appartement-rabat
 lang: fr

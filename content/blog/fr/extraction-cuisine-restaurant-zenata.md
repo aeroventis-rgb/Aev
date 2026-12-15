@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Extraction de cuisine professionnelle à Zenata : hotte, gaines et air neuf pour restaurant"
-seo_title: "Extraction cuisine restaurant à Zenata : hotte et ventilation | AEROVENTIS"
+seo_title: "Extraction de cuisine restaurant à Zenata | AEROVENTIS"
 meta_description: "Vous ouvrez un restaurant, un snack ou une cuisine collective à Zenata ? Hotte, caisson d'extraction, gaines, air neuf et entretien : le guide AEROVENTIS pour une cuisine saine et sans fumée."
 slug: extraction-cuisine-restaurant-zenata
 lang: fr
@@ -105,4 +105,4 @@ Cela dépend du volume et du type de cuisson. Dans une cuisine très active, un 
 Oui, dans la plupart des cas, mais le tracé des gaines et l'emplacement du rejet peuvent être plus contraignants. Une visite technique permet de proposer la solution la plus adaptée au local.
 
 ### Comment demander une étude à AEROVENTIS ?
-Contactez-nous via WhatsApp ou le formulaire du site [aeroventis.ma](https://www.aeroventis.ma), en indiquant le type de cuisine et l'adresse du local. Nous revenons vers vous pour organiser une visite.
+Contactez-nous via WhatsApp ou le formulaire du site [aeroventis.ma](https://www.aeroventis.ma/fr), en indiquant le type de cuisine et l'adresse du local. Nous revenons vers vous pour organiser une visite.

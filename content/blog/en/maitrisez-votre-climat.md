@@ -18,6 +18,6 @@ Air conditioning, ventilation, refrigeration and maintenance. AEROVENTIS support
 
 WhatsApp: [+212 6 60 98 96 98](https://wa.me/212660989698)
 
-Website: [www.aeroventis.ma](https://www.aeroventis.ma)
+Website: [www.aeroventis.ma](https://www.aeroventis.ma/fr)
 
 For a survey by appointment: [contact](/en/contact).

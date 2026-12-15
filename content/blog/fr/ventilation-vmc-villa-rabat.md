@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Ventilation et VMC pour villa à Rabat : le guide pour un air sain toute l'année"
-seo_title: "VMC et ventilation villa Rabat : guide simple pour un air sain | AEROVENTIS"
+seo_title: "VMC et ventilation de villa à Rabat | AEROVENTIS"
 meta_description: "VMC simple flux, double flux, extraction cuisine et salle de bain : comment bien ventiler une villa à Rabat contre l'humidité. Étude et installation par AEROVENTIS."
 slug: ventilation-vmc-villa-rabat
 lang: fr

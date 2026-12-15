@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Dépannage climatisation à Rabat : pannes fréquentes et bons réflexes"
-seo_title: "Dépannage climatisation Rabat : pannes fréquentes, SAV | AEROVENTIS"
+seo_title: "Dépannage climatisation à Rabat | AEROVENTIS"
 meta_description: "Clim en panne à Rabat ? Eau qui coule, code erreur, bruit, unité qui ne démarre plus : les causes fréquentes, les vérifications simples et quand appeler un technicien SAV."
 slug: depannage-climatisation-rabat
 lang: fr

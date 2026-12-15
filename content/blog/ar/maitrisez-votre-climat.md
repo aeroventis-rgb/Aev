@@ -18,6 +18,6 @@ imageAlt: "علامة AEROVENTIS « تحكّموا في مناخكم »: الت�
 
 واتساب: [+212 6 60 98 96 98](https://wa.me/212660989698)
 
-الموقع: [www.aeroventis.ma](https://www.aeroventis.ma)
+الموقع: [www.aeroventis.ma](https://www.aeroventis.ma/fr)
 
 لدراسة بموعد: [اتصلوا بنا](/ar/contact).

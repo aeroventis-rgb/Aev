@@ -74,13 +74,13 @@ Dans tous les cas, ne couvrez pas complètement l'unité extérieure avec une b�
 
 ## À quelle fréquence faire entretenir sa climatisation ?
 
-Pour un logement, un entretien professionnel au moins une fois par an est un bon repère. Si la clim sert à la fois en été et en hiver, deux visites par an, une avant l'hiver et une avant l'été, permettent de garder un appareil efficace toute l'année. Pour en savoir plus, lisez notre article sur la [fréquence d'entretien d'une clim](/fr/blog/frequence-entretien-clim).
+Pour un logement, un entretien professionnel au moins une fois par an est un bon repère. Si la clim sert à la fois en été et en hiver, deux visites par an, une avant l'hiver et une avant l'été, permettent de garder un appareil efficace toute l'année. Pour planifier ces visites, lisez notre article sur le [contrat de maintenance climatisation à Marrakech](/fr/blog/contrat-maintenance-climatisation-marrakech).
 
 Un contrat de maintenance peut aussi être une solution pratique : les visites sont planifiées à l'avance et vous n'avez pas à y penser. Découvrez notre service d'[entretien de climatisation](/fr/entretien-climatisation-casablanca).
 
 ## AEROVENTIS vous accompagne à Bouskoura
 
-AEROVENTIS installe et entretient des systèmes de climatisation et de ventilation à Bouskoura, Casablanca et dans les villes voisines : climatiseurs muraux, climatisation gainable, systèmes réversibles. Nos techniciens contrôlent votre installation, la nettoient et vous expliquent simplement les gestes utiles au quotidien. Pour un entretien, un contrôle ou un dépannage, contactez-nous via [www.aeroventis.ma](https://www.aeroventis.ma).
+AEROVENTIS installe et entretient des systèmes de climatisation et de ventilation à Bouskoura, Casablanca et dans les villes voisines : climatiseurs muraux, climatisation gainable, systèmes réversibles. Nos techniciens contrôlent votre installation, la nettoient et vous expliquent simplement les gestes utiles au quotidien. Pour un entretien, un contrôle ou un dépannage, contactez-nous via [www.aeroventis.ma](https://www.aeroventis.ma/fr).
 
 ## FAQ
 

@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Désenfumage d'hôtel et de commerce à Marrakech : comprendre le système et bien l'entretenir"
-seo_title: "Désenfumage hôtel et commerce à Marrakech : guide | AEROVENTIS"
+seo_title: "Désenfumage hôtel et commerce à Marrakech | AEROVENTIS"
 meta_description: "Hôtel, centre commercial, magasin ou parking à Marrakech : comment fonctionne le désenfumage, quels équipements prévoir et pourquoi l'entretenir régulièrement."
 slug: desenfumage-hotel-commerce-marrakech
 lang: fr

@@ -71,7 +71,7 @@ Sans visite technique, le technicien ne peut pas connaître la longueur des liai
 Un appareil inverter bien dimensionné et bien posé consomme moins. Réglez-le autour de 24–26 °C en été et fermez les volets aux heures chaudes.
 
 ### Entretien
-Un appareil encrassé surconsomme et tombe plus souvent en panne. Prévoyez un entretien régulier, voir [fréquence d'entretien de la climatisation](/fr/blog/frequence-entretien-clim).
+Un appareil encrassé surconsomme et tombe plus souvent en panne. Prévoyez un entretien régulier, voir [entretien de la climatisation](/fr/blog/entretien-climatisation-hiver-bouskoura).
 
 ### Durée de vie
 Une installation soignée dure plus longtemps. À l'achat, l'installation la moins chère n'est pas toujours la plus économique sur dix ans.

@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Étude CVC pour villa neuve à Tamaris : bien concevoir climatisation, ventilation et plomberie avant le chantier"
-seo_title: "Étude CVC villa neuve à Tamaris : le guide avant travaux | AEROVENTIS"
+seo_title: "Étude CVC pour villa neuve à Tamaris | AEROVENTIS"
 meta_description: "Vous construisez une villa à Tamaris ou Dar Bouazza ? Découvrez à quoi sert une étude CVC (climatisation, ventilation, plomberie), ses étapes et les erreurs à éviter avant le gros œuvre."
 slug: etude-cvc-villa-neuve-tamaris
 lang: fr
@@ -97,4 +97,4 @@ C'est fortement conseillé, car le gainable a besoin d'un faux plafond suffisant
 Le choix du matériel, son emplacement (à l'abri des embruns directs si possible) et un entretien régulier sont essentiels en bord de mer. L'étude en tient compte dès le départ.
 
 ### Comment demander une étude à AEROVENTIS ?
-Contactez-nous via WhatsApp ou le formulaire du site [aeroventis.ma](https://www.aeroventis.ma) avec vos plans. Nous vous proposons ensuite un échange pour comprendre votre projet.
+Contactez-nous via WhatsApp ou le formulaire du site [aeroventis.ma](https://www.aeroventis.ma/fr) avec vos plans. Nous vous proposons ensuite un échange pour comprendre votre projet.

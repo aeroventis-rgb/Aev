@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Désenfumage d'immeuble et de parking à Mohammedia : comprendre le système et bien le préparer"
-seo_title: "Désenfumage immeuble et parking à Mohammedia : guide | AEROVENTIS"
+seo_title: "Désenfumage immeuble et parking à Mohammedia | AEROVENTIS"
 meta_description: "Immeuble, parking souterrain ou commerce à Mohammedia ? Comprenez le désenfumage naturel ou mécanique, ses équipements, l'étude, la mise en service et l'entretien avec AEROVENTIS."
 slug: desenfumage-immeuble-parking-mohammedia
 lang: fr
