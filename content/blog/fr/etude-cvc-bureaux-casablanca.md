@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Étude CVC pour bureaux à Casablanca : bien préparer climatisation et ventilation avant l'aménagement"
-seo_title: "Étude CVC bureaux Casablanca : climatisation et ventilation | AEROVENTIS"
+seo_title: "Étude CVC pour bureaux à Casablanca | AEROVENTIS"
 meta_description: "Vous aménagez des bureaux à Casablanca ? Pourquoi faire une étude CVC avant les travaux : besoins en froid, air neuf, gaines, bruit et maintenance, étape par étape."
 slug: etude-cvc-bureaux-casablanca
 lang: fr

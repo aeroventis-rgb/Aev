@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Clim gainable ou split mural pour une villa à Rabat : comment bien choisir ?"
-seo_title: "Clim gainable ou split mural pour villa à Rabat : bien choisir | AEROVENTIS"
+seo_title: "Clim gainable ou split mural à Rabat | AEROVENTIS"
 meta_description: "Villa à Rabat : faut-il choisir une clim gainable ou des splits muraux ? Confort, discrétion, travaux, entretien : le guide clair d'AEROVENTIS pour décider avant d'installer."
 slug: clim-gainable-ou-split-mural-villa-rabat
 lang: fr

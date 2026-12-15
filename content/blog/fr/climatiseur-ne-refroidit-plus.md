@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Climatiseur qui ne refroidit plus : causes et solutions à Casablanca"
-seo_title: "Climatiseur qui ne refroidit plus : 8 causes et solutions | AEROVENTIS Casablanca"
+seo_title: "Climatiseur qui ne refroidit plus à Casablanca | AEROVENTIS"
 meta_description: "Votre clim souffle mais ne refroidit plus ? Filtres, gaz, unité extérieure, réglages : les causes fréquentes, les vérifications simples et quand appeler un technicien à Casablanca."
 slug: climatiseur-ne-refroidit-plus
 lang: fr

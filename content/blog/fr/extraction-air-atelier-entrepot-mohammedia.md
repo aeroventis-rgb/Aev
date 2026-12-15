@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Extraction d'air dans un atelier ou un entrepôt à Mohammedia : chaleur, fumées et poussières"
-seo_title: "Extraction d'air atelier et entrepôt à Mohammedia | AEROVENTIS"
+seo_title: "Extraction d'air d'atelier à Mohammedia | AEROVENTIS"
 meta_description: "Chaleur, fumées, poussières ou odeurs dans votre atelier ou entrepôt à Mohammedia ? Captage à la source, ventilation générale, air neuf et entretien : le guide simple d'AEROVENTIS."
 slug: extraction-air-atelier-entrepot-mohammedia
 lang: fr

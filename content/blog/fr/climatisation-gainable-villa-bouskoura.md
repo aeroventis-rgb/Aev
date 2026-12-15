@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Climatisation gainable pour villa à Bouskoura : est-ce le bon choix ?"
-seo_title: "Climatisation gainable villa Bouskoura : avantages, étude, pose | AEROVENTIS"
+seo_title: "Climatisation gainable villa à Bouskoura | AEROVENTIS"
 meta_description: "Villa à Bouskoura : la clim gainable est-elle faite pour vous ? Fonctionnement, avantages, contraintes, étapes d'un projet et entretien. Étude et devis sur WhatsApp."
 slug: climatisation-gainable-villa-bouskoura
 lang: fr

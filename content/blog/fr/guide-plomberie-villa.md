@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Plomberie de villa : le guide pour un réseau d'eau fiable à Bouskoura"
-seo_title: "Plomberie villa : guide complet pour un réseau fiable | AEROVENTIS Bouskoura"
+seo_title: "Plomberie de villa à Bouskoura : le guide | AEROVENTIS"
 meta_description: "Construction ou rénovation de villa à Bouskoura ? Réseau d'eau, matériaux, eau chaude, pression, évacuations : le guide AEROVENTIS pour une plomberie fiable et durable."
 slug: guide-plomberie-villa
 lang: fr

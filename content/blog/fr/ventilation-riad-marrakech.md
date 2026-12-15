@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Ventilation d'un riad à Marrakech : humidité, air neuf et extraction"
-seo_title: "Ventilation riad Marrakech : humidité, air neuf, extraction | AEROVENTIS"
+seo_title: "Ventilation d'un riad à Marrakech | AEROVENTIS"
 meta_description: "Riad à Marrakech : odeurs, humidité, salpêtre, hammam qui condense ? Comprendre la ventilation d'un riad, les solutions d'extraction et d'air neuf, et l'entretien. Étude sur WhatsApp."
 slug: ventilation-riad-marrakech
 lang: fr

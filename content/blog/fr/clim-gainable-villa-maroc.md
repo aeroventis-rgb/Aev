@@ -106,7 +106,7 @@ En construction neuve, l'intégration est plus simple. En rénovation, les trava
 Fourchettes indicatives : [PLACEHOLDER: fourchettes de prix clim gainable villa, fournies par AEROVENTIS]. Pour aller plus loin : [prix d'installation à Casablanca](/fr/blog/prix-installation-climatisation-casablanca).
 
 ## L'entretien d'un gainable
-Nettoyage ou remplacement des filtres, contrôle des bouches, de l'unité extérieure et de l'évacuation des condensats, vérification annuelle par un technicien. Guide complet : [fréquence d'entretien de la climatisation](/fr/blog/frequence-entretien-clim).
+Nettoyage ou remplacement des filtres, contrôle des bouches, de l'unité extérieure et de l'évacuation des condensats, vérification annuelle par un technicien. Guide : [entretien de la climatisation](/fr/blog/entretien-climatisation-hiver-bouskoura).
 
 [PLACEHOLDER: photos de réalisations gainables en villa]
 

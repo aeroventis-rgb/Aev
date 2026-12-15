@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Climatisation gainable pour villa à Marrakech : le guide complet"
-seo_title: "Climatisation gainable villa Marrakech : guide, conseils et étude | AEROVENTIS"
+seo_title: "Climatisation gainable villa à Marrakech | AEROVENTIS"
 meta_description: "Climatisation gainable pour villa à Marrakech : fonctionnement, avantages, étapes d'installation et entretien. Demandez votre étude personnalisée à AEROVENTIS."
 slug: climatisation-gainable-villa-marrakech
 lang: fr
