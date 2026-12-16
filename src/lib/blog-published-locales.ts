@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/routing";
  */
 export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "bilan-thermique-climatisation-local-commercial-rabat": ["fr"],
+  "chauffe-eau-villa-marrakech": ["fr"],
   "clim-gainable-ou-split-mural-villa-rabat": ["fr"],
   "climatisation-gainable-appartement-casablanca": ["fr"],
   "climatisation-gainable-villa-bouskoura": ["fr"],
