@@ -24,6 +24,7 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "desenfumage-parking-souterrain-residence-bouskoura": ["fr"],
   "entretien-climatisation-hiver-bouskoura": ["fr"],
   "etude-cvc-bureaux-casablanca": ["fr"],
+  "etude-cvc-cabinet-medical-bureau-zenata": ["fr"],
   "etude-cvc-villa-neuve-tamaris": ["fr"],
   "extraction-air-atelier-entrepot-mohammedia": ["fr"],
   "extraction-air-cuisine-restaurant-cafe-casablanca": ["fr"],
