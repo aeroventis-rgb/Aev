@@ -400,5 +400,55 @@
     "linkContact": "Contact",
     "workVentilation": "Ventilation",
     "workInstall": "Installation"
+  },
+  "portfolio": {
+    "eyebrow": "Site photographs",
+    "intro": "Explore authentic site photographs and group references, from residential projects to technical installations.",
+    "group": "FRIG CHOK ÉQUIPEMENT reference",
+    "bahia": {
+      "title": "Bahia Golf Beach • Bouznika",
+      "description": "Air conditioning and plumbing for a seaside residence.",
+      "alt": "Residential buildings surrounding the pool at Bahia Golf Beach."
+    },
+    "alfa": {
+      "title": "ALFA 55",
+      "description": "Rooftop air-conditioning equipment.",
+      "alt": "Carrier air-conditioning equipment on the ALFA 55 rooftop."
+    },
+    "sina": {
+      "title": "Ibn Sina Hospital • Rabat",
+      "description": "Air conditioning, ventilation and air treatment.",
+      "alt": "Air handling units in a technical room at Ibn Sina."
+    },
+    "rochd": {
+      "title": "Ibn Rochd University Hospital • Casablanca",
+      "description": "Ventilation installations and air distribution ducts.",
+      "alt": "Ventilation equipment and ductwork on the Ibn Rochd hospital rooftop."
+    },
+    "omrane": {
+      "title": "Al Omrane Headquarters • Tamesna",
+      "description": "Air conditioning, ventilation and smoke control.",
+      "alt": "Circular ventilation ducts at the Al Omrane site."
+    },
+    "plumbing": {
+      "title": "Plumbing • Pipework",
+      "description": "Water supply and sanitary drainage.",
+      "alt": "Water supply and drainage pipework being installed on a brick wall."
+    },
+    "sanitary": {
+      "title": "Plumbing • Sanitary fixtures",
+      "description": "Bathroom fixtures and finishes.",
+      "alt": "Bathroom with a bathtub and sanitary fixtures."
+    },
+    "pool": {
+      "title": "Pools • Hydraulic works",
+      "description": "Pool pipework before concrete is poured.",
+      "alt": "Pipework and reinforcing steel before pool concrete is poured."
+    },
+    "hydraulic": {
+      "title": "Technical rooms",
+      "description": "Hydraulic equipment and pipework.",
+      "alt": "Hydraulic equipment and pipes in a technical room."
+    }
   }
 }

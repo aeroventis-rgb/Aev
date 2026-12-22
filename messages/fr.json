@@ -487,5 +487,55 @@
     "linkContact": "Contact",
     "workVentilation": "Ventilation",
     "workInstall": "Installation"
+  },
+  "portfolio": {
+    "eyebrow": "Photos de chantier",
+    "intro": "Découvrez les chantiers en images et les références du groupe, du résidentiel aux installations techniques.",
+    "group": "Référence FRIG CHOK ÉQUIPEMENT",
+    "bahia": {
+      "title": "Bahia Golf Beach • Bouznika",
+      "description": "Climatisation et plomberie en résidence balnéaire.",
+      "alt": "Résidence autour de la piscine à Bahia Golf Beach."
+    },
+    "alfa": {
+      "title": "ALFA 55",
+      "description": "Équipements de climatisation en toiture.",
+      "alt": "Groupe de climatisation Carrier en toiture sur le chantier ALFA 55."
+    },
+    "sina": {
+      "title": "Hôpital Ibn Sina • Rabat",
+      "description": "Climatisation, ventilation et traitement d’air.",
+      "alt": "Centrales de traitement d’air en local technique à Ibn Sina."
+    },
+    "rochd": {
+      "title": "CHU Ibn Rochd • Casablanca",
+      "description": "Installations de ventilation et réseaux aérauliques.",
+      "alt": "Réseaux de gaines et équipements de ventilation sur la toiture du CHU Ibn Rochd."
+    },
+    "omrane": {
+      "title": "Siège Al Omrane • Tamesna",
+      "description": "Climatisation, ventilation et désenfumage.",
+      "alt": "Gaines de ventilation circulaires au plafond à Al Omrane."
+    },
+    "plumbing": {
+      "title": "Plomberie • Réseaux",
+      "description": "Alimentation en eau et évacuations sanitaires.",
+      "alt": "Réseaux d’alimentation en eau et évacuation en cours de pose sur mur en brique."
+    },
+    "sanitary": {
+      "title": "Plomberie • Sanitaires",
+      "description": "Équipements et finitions sanitaires.",
+      "alt": "Salle de bain avec baignoire et équipements sanitaires."
+    },
+    "pool": {
+      "title": "Piscines • Travaux hydrauliques",
+      "description": "Réseaux du bassin avant bétonnage.",
+      "alt": "Canalisations et ferraillage d’un bassin de piscine avant bétonnage."
+    },
+    "hydraulic": {
+      "title": "Locaux techniques",
+      "description": "Équipements et réseaux hydrauliques.",
+      "alt": "Équipements hydrauliques et tuyauteries dans un local technique."
+    }
   }
 }
