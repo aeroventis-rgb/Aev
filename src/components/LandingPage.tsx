@@ -61,15 +61,15 @@ const solutions = [
 const steps = ["1", "2", "3", "4", "5", "6"] as const;
 
 const realisationShots = [
-  { key: "bahia", src: "/realisations/bahia-golf-beach.webp", group: true },
-  { key: "alfa", src: "/realisations/alfa-55.webp", group: false },
-  { key: "sina", src: "/realisations/ibn-sina.webp", group: true },
-  { key: "rochd", src: "/realisations/ibn-rochd.webp", group: true },
-  { key: "omrane", src: "/realisations/al-omrane.webp", group: true },
-  { key: "plumbing", src: "/realisations/plomberie-reseaux.webp", group: false },
-  { key: "sanitary", src: "/realisations/plomberie-sanitaire.webp", group: false },
-  { key: "pool", src: "/realisations/piscine-reseaux.webp", group: false },
-  { key: "hydraulic", src: "/realisations/local-hydraulique.webp", group: false },
+  { key: "bahia", src: "/realisations/bahia-golf-beach.webp" },
+  { key: "alfa", src: "/realisations/alfa-55.webp" },
+  { key: "sina", src: "/realisations/ibn-sina.webp" },
+  { key: "rochd", src: "/realisations/ibn-rochd.webp" },
+  { key: "omrane", src: "/realisations/al-omrane.webp" },
+  { key: "plumbing", src: "/realisations/plomberie-reseaux.webp" },
+  { key: "sanitary", src: "/realisations/plomberie-sanitaire.webp" },
+  { key: "pool", src: "/realisations/piscine-reseaux.webp" },
+  { key: "hydraulic", src: "/realisations/local-hydraulique.webp" },
 ] as const;
 
 const diffuserShots = [
@@ -560,7 +560,6 @@ export function LandingPage({ contactQrDataUrl }: Props) {
                     <figcaption className="flex flex-1 flex-col p-5">
                       <h3 className="text-base font-semibold leading-snug text-brand-navy">{tp(`${shot.key}.title`)}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{tp(`${shot.key}.description`)}</p>
-                      {shot.group && <p className="mt-auto pt-3 text-xs font-medium text-brand-blue">{tp("group")}</p>}
                     </figcaption>
                   </figure>
                 </li>
