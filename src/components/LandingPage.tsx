@@ -61,11 +61,15 @@ const solutions = [
 const steps = ["1", "2", "3", "4", "5", "6"] as const;
 
 const realisationShots = [
-  { key: "workVilla", src: HOME_ILLUSTRATIONS.workVilla },
-  { key: "workReception", src: HOME_ILLUSTRATIONS.workReception },
-  { key: "workDining", src: HOME_ILLUSTRATIONS.workDining },
-  { key: "workCare", src: HOME_ILLUSTRATIONS.workCare },
-  { key: "workRoof", src: HOME_ILLUSTRATIONS.workRoof },
+  { key: "bahia", src: "/realisations/bahia-golf-beach.webp" },
+  { key: "alfa", src: "/realisations/alfa-55.webp" },
+  { key: "sina", src: "/realisations/ibn-sina.webp" },
+  { key: "rochd", src: "/realisations/ibn-rochd.webp" },
+  { key: "omrane", src: "/realisations/al-omrane.webp" },
+  { key: "plumbing", src: "/realisations/plomberie-reseaux.webp" },
+  { key: "sanitary", src: "/realisations/plomberie-sanitaire.webp" },
+  { key: "pool", src: "/realisations/piscine-reseaux.webp" },
+  { key: "hydraulic", src: "/realisations/local-hydraulique.webp" },
 ] as const;
 
 const diffuserShots = [
@@ -142,6 +146,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
   const tn = useTranslations("nav");
   const tf = useTranslations("footer");
   const ti = useTranslations("images");
+  const tp = useTranslations("portfolio");
   const locale = useLocale() as Locale;
   const planUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(t("planMessage"))}`;
 
@@ -532,26 +537,39 @@ export function LandingPage({ contactQrDataUrl }: Props) {
           </ol>
         </section>
 
-        <section id="realisations" className="scroll-mt-36 border-t border-[#e6eef6] bg-[#f7f9fc] py-12 lg:py-20">
+        <section id="realisations" className="scroll-mt-36 border-t border-[#e6eef6] bg-[#f7f9fc] py-12 lg:py-20" aria-labelledby="portfolio-heading">
           <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
-            <h2 className="text-center text-2xl font-semibold tracking-tight text-brand-navy md:text-3xl">{t("projectsTitle")}</h2>
-            <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-bold uppercase tracking-widest text-brand-blue">{tp("eyebrow")}</p>
+              <h2 id="portfolio-heading" className="mt-2 text-2xl font-semibold tracking-tight text-brand-navy md:text-3xl">{t("projectsTitle")}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-brand-navy/70 sm:text-base">{tp("intro")}</p>
+            </div>
+            <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {realisationShots.map((shot) => (
-                <li key={shot.key} className={shot.key === "workRoof" ? "max-sm:col-span-2" : undefined}>
-                  <figure className="overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-22px_rgba(2,47,112,0.45)] ring-1 ring-[#e6eef6]">
-                    <div className="relative aspect-[16/10]">
+                <li key={shot.key} className="min-w-0">
+                  <figure className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-22px_rgba(2,47,112,0.45)] ring-1 ring-[#e6eef6]">
+                    <div className="relative aspect-[16/10] overflow-hidden">
                       <Image
                         src={shot.src}
-                        alt={ti(shot.key)}
+                        alt={tp(`${shot.key}.alt`)}
                         fill
                         className="object-cover"
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 220px"
+                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
                       />
                     </div>
+                    <figcaption className="flex flex-1 flex-col p-5">
+                      <h3 className="text-base font-semibold leading-snug text-brand-navy">{tp(`${shot.key}.title`)}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{tp(`${shot.key}.description`)}</p>
+                    </figcaption>
                   </figure>
                 </li>
               ))}
             </ul>
+            <div className="mt-8 text-center">
+              <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-navy px-6 text-sm font-semibold text-white transition hover:bg-brand-blue">
+                {tn("study")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
+              </Link>
+            </div>
           </div>
         </section>
 
