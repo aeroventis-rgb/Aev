@@ -39,4 +39,5 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "ventilation-riad-marrakech": ["fr"],
   "ventilation-salle-de-bain-sans-fenetre-casablanca": ["fr"],
   "ventilation-vmc-villa-rabat": ["fr"],
+  "vmc-simple-flux-double-flux-villa-bouskoura": ["fr"],
 };
