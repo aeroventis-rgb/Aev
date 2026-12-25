@@ -35,6 +35,7 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "guide-plomberie-villa": ["fr"],
   "humidite-moisissure-appartement-ventilation-zenata": ["fr"],
   "maitrisez-votre-climat": ["fr", "ar", "en"],
+  "mauvaises-odeurs-canalisation-appartement-casablanca": ["fr"],
   "pression-eau-faible-villa-tamaris": ["fr"],
   "renovation-plomberie-appartement-rabat": ["fr"],
   "ventilation-riad-marrakech": ["fr"],
