@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Include OG logo and fonts in the serverless function bundle.
+  outputFileTracingIncludes: {
+    "/[locale]/opengraph-image": [
+      "./src/assets/og-logo-mark.png",
+      "./src/assets/fonts/Montserrat-latin-800.woff",
+      "./src/assets/fonts/NotoSansArabic-arabic-700.ttf",
+    ],
+  },
   async redirects() {
     return [
       {

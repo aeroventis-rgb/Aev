@@ -204,6 +204,15 @@ async function main() {
       const h1Count = [...response.body.matchAll(/<h1[\s>]/gi)].length;
       if (h1Count !== 1) fail(`${url} has ${h1Count} h1 elements`);
 
+      const ogImage = response.body.match(/<meta[^>]+property="og:image"[^>]*>/i)?.[0] || "";
+      const twitterImage = response.body.match(/<meta[^>]+name="twitter:image"[^>]*>/i)?.[0] || "";
+      if (!/content="https:\/\/www\.aeroventis\.ma\//.test(ogImage)) {
+        fail(`${url} is missing og:image`);
+      }
+      if (!/content="https:\/\/www\.aeroventis\.ma\//.test(twitterImage)) {
+        fail(`${url} is missing twitter:image`);
+      }
+
       pages.set(url, { canonical, hreflang });
       const barePath = pathWithoutLocale(url);
       const locales = localesByPath.get(barePath) ?? new Set();
