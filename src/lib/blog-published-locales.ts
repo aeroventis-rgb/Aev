@@ -31,6 +31,7 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "extraction-air-atelier-entrepot-mohammedia": ["fr"],
   "extraction-air-cuisine-restaurant-cafe-casablanca": ["fr"],
   "extraction-cuisine-restaurant-zenata": ["fr"],
+  "extraction-hotte-cuisine-villa-rabat": ["fr"],
   "fuite-eau-maison-casablanca": ["fr"],
   "guide-plomberie-villa": ["fr"],
   "humidite-moisissure-appartement-ventilation-zenata": ["fr"],
