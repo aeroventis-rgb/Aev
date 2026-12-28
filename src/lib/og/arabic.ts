@@ -1,7 +1,7 @@
 /**
  * Satori (next/og) draws Arabic letters in isolated form, left to right.
- * Reshape into presentation forms and reverse each Arabic run so the
- * Open Graph card reads correctly without a full bidi engine.
+ * Reshape into presentation forms, then reverse the whole string so word
+ * order and letter order both read right to left on the Open Graph card.
  */
 
 const ISOLATED: Record<string, string> = {
@@ -184,9 +184,12 @@ function reshapeRun(text: string): string {
     else shaped.push(ISOLATED[char] ?? char);
   }
 
-  return shaped.reverse().join("");
+  return shaped.join("");
 }
 
 export function shapeArabicForOg(text: string): string {
-  return text.replace(ARABIC_RUN, (run) => reshapeRun(run));
+  const shaped = text.replace(ARABIC_RUN, (run) => reshapeRun(run));
+  // Reverse the full line, including spaces, so Satori's LTR layout puts the
+  // first Arabic word on the right and keeps each comma on the left of its word.
+  return [...shaped].reverse().join("");
 }
