@@ -49,6 +49,12 @@ export function buildPageMetadata(input: {
   const fullTitle = composeTitle(input.title);
   const canonical = absoluteUrl(input.locale, input.pathname);
   const languages = hreflangLanguages(input.pathname, input.locales);
+  const ogImage = {
+    url: absoluteUrl(input.locale, "/opengraph-image"),
+    width: 1200,
+    height: 630,
+    alt: "AEROVENTIS — climatisation, ventilation et plomberie",
+  };
 
   return {
     title: { absolute: fullTitle },
@@ -66,11 +72,13 @@ export function buildPageMetadata(input: {
         .filter((locale) => locale !== input.locale)
         .map((locale) => ogLocale(locale)),
       siteName: BRAND,
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description: input.description,
+      images: [ogImage.url],
     },
   };
 }
