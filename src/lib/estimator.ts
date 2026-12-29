@@ -183,7 +183,9 @@ export type EstimatorRequest = {
 
 /** Lines shared by WhatsApp and the quote email. Empty optional fields are left out. */
 export function estimatorRequestLines(input: EstimatorRequest): string[] {
-  const lines = [`Bien : ${input.project}`, `Ville : ${input.city}`, `Système : ${input.system}`];
+  const lines = [`Ville : ${input.city}`];
+  if (input.project) lines.unshift(`Bien : ${input.project}`);
+  if (input.system) lines.push(`Système : ${input.system}`);
   if (input.surface) lines.push(`Surface / pièces : ${input.surface}`);
   if (input.besoin) lines.push(`Besoin : ${input.besoin}`);
   lines.push(`Nom : ${input.name}`, `Téléphone : ${input.phone}`);

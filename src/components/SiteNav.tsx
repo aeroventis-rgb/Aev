@@ -76,13 +76,9 @@ export function SiteNav() {
   const expertises: { key: string; label: string; href: NavHref }[] = [
     { key: "expClimate", label: tn("expClimate"), href: pageOrHash(locale, "/climatisation", "solutions") },
     { key: "expGainable", label: tn("expGainable"), href: pageOrHash(locale, "/climatisation-gainable", "solutions") },
-    ...(locale === "fr"
-      ? [
-          { key: "expVrf", label: tn("expVrf"), href: "/climatisation-vrf" as const },
-          { key: "expCassette", label: tn("expCassette"), href: "/climatisation-cassette" as const },
-          { key: "expCooling", label: tn("expCooling"), href: "/froid-commercial" as const },
-        ]
-      : []),
+    { key: "expVrf", label: tn("expVrf"), href: pageOrHash(locale, "/climatisation-vrf", "solutions") },
+    { key: "expCassette", label: tn("expCassette"), href: pageOrHash(locale, "/climatisation-cassette", "solutions") },
+    { key: "expCooling", label: tn("expCooling"), href: pageOrHash(locale, "/froid-commercial", "solutions") },
     { key: "expVentilation", label: tn("expVentilation"), href: pageOrHash(locale, "/ventilation", "solutions") },
     { key: "expExtraction", label: tn("expExtraction"), href: pageOrHash(locale, "/extraction", "solutions") },
     { key: "expSmoke", label: tn("expSmoke"), href: pageOrHash(locale, "/desenfumage", "solutions") },
@@ -96,15 +92,7 @@ export function SiteNav() {
       label: tn("expMaintenance"),
       href: pageOrHash(locale, "/entretien-climatisation-casablanca", "solutions"),
     },
-    ...(locale === "fr"
-      ? [
-          {
-            key: "expContract",
-            label: tn("expContract"),
-            href: "/contrat-entretien" as const,
-          },
-        ]
-      : []),
+    { key: "expContract", label: tn("expContract"), href: pageOrHash(locale, "/contrat-entretien", "solutions") },
     { key: "expAll", label: tn("expAll"), href: pageOrHash(locale, "/nos-services", "solutions") },
   ];
 
@@ -245,15 +233,13 @@ export function SiteNav() {
           </nav>
 
           <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
-            {locale === "fr" ? (
-              <Link
-                href="/estimateur"
-                aria-current={pathname === "/estimateur" ? "page" : undefined}
-                className="hidden min-h-11 items-center rounded-full border border-brand-navy bg-white px-4 text-sm font-semibold text-brand-navy transition hover:border-brand-blue hover:text-brand-blue sm:inline-flex"
-              >
-                Votre projet
-              </Link>
-            ) : null}
+            <Link
+              href="/estimateur"
+              aria-current={pathname === "/estimateur" ? "page" : undefined}
+              className="hidden min-h-11 items-center rounded-full border border-brand-navy bg-white px-4 text-sm font-semibold text-brand-navy transition hover:border-brand-blue hover:text-brand-blue sm:inline-flex"
+            >
+              {tn("describeProject")}
+            </Link>
             <Link
               href={pathname === "/" ? { pathname: "/", hash: "devis" } : "/contact#devis"}
               onClick={goToQuote}
@@ -326,16 +312,14 @@ export function SiteNav() {
                 </li>
               ))}
             </ul>
-            {locale === "fr" ? (
-              <Link
-                href="/estimateur"
-                className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-brand-navy px-4 text-sm font-semibold text-brand-navy sm:hidden"
-                aria-current={pathname === "/estimateur" ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                Votre projet
-              </Link>
-            ) : null}
+            <Link
+              href="/estimateur"
+              className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-brand-navy px-4 text-sm font-semibold text-brand-navy sm:hidden"
+              aria-current={pathname === "/estimateur" ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {tn("describeProject")}
+            </Link>
             <Link
               href={pathname === "/" ? { pathname: "/", hash: "devis" } : "/contact#devis"}
               className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-semibold text-white sm:hidden"

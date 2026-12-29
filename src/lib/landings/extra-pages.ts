@@ -1,6 +1,7 @@
 import { SERVICE_AREA_NAMES } from "@/lib/areas";
 import { BRAND_SLIDES, brandSlideAlt, brandSlideCaption } from "@/lib/brand-slides";
 import type { CityId, ServiceId } from "@/lib/landings/slugs";
+import { extraPageTranslations } from "@/lib/landings/extra-i18n";
 import type { Crumb, LandingLink, LandingPage } from "@/lib/landings/types";
 
 const home: Crumb = { name: "Accueil", pathname: "/" };
@@ -169,7 +170,7 @@ function ventilationCity(area: Area): LandingPage {
   ];
   return {
     slug,
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     serviceId: "ventilation",
     serviceType: "Ventilation",
     cityId: area.id,
@@ -263,7 +264,7 @@ function plomberieCity(area: Area): LandingPage {
   ];
   return {
     slug,
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     serviceId: "plomberie",
     serviceType: "Plomberie",
     cityId: area.id,
@@ -375,7 +376,7 @@ function climCity(area: Area): LandingPage {
   const pads = ["Le choix suit le relevé du logement.", "La hauteur sous plafond tranche souvent."];
   return {
     slug,
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     serviceId: "climatisation",
     serviceType: "Climatisation",
     cityId: area.id,
@@ -438,7 +439,7 @@ function climCity(area: Area): LandingPage {
       {
         question: "Où voir les autres secteurs ?",
         answer:
-          "Casablanca, Rabat et Marrakech ont leurs pages. Mohammedia, Bouskoura, Tamaris et Zenata aussi. Le hub climatisation relie l'ensemble.",
+          "Casablanca, Rabat et Marrakech ont leurs pages. Mohammedia, Bouskoura, Tamaris et Zenata aussi. La page climatisation relie l'ensemble.",
       },
       visitFaq(area.name),
     ],
@@ -479,7 +480,7 @@ function hubShell(input: {
 }): LandingPage {
   return {
     slug: input.slug,
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     serviceId: input.serviceId,
     serviceType: input.serviceType,
     areaServed: SERVICE_AREA_NAMES,
@@ -559,7 +560,7 @@ const ventilationHub: LandingPage = hubShell({
     {
       question: "Quelle page lire selon le secteur ?",
       answer:
-        "Chaque ville ou secteur a une page ventilation : Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Cette page est le sommaire.",
+        "Chaque ville ou secteur a une page ventilation : Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Cette page présente l'ensemble.",
     },
     {
       question: "En quoi l'extraction est-elle différente ?",
@@ -1067,5 +1068,9 @@ export const extraLandingPages: readonly LandingPage[] = (() => {
     ),
   ];
   assertUnique(pages);
-  return pages;
+  return pages.map((page) => {
+    const translations = extraPageTranslations[page.slug];
+    if (!translations) throw new Error(`Missing extra landing translations for ${page.slug}`);
+    return { ...page, translations };
+  });
 })();

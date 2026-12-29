@@ -109,6 +109,10 @@ export type QuoteInput = {
   source: string;
   system: string;
   rooms: string;
+  /** Path of the page that sent the request, such as /fr/contact. */
+  page: string;
+  locale: string;
+  originService: string;
 };
 
 export const QUOTE_FIELD_ERROR: Record<QuoteField, string> = {
@@ -138,19 +142,24 @@ export function quoteFromFormData(form: FormData): QuoteInput {
   const rooms = source ? oneLine(String(form.get("rooms") ?? "")) : "";
   const cityRaw = oneLine(String(form.get("city") ?? ""));
   const projectRaw = oneLine(String(form.get("project") ?? ""));
+  const originService = asChoice(oneLine(String(form.get("originService") ?? "")), QUOTE_SERVICES);
+  const chosenService = source
+    ? asChoice(estimatorServiceName(system), QUOTE_SERVICES)
+    : asChoice(oneLine(String(form.get("service") ?? "")), QUOTE_SERVICES);
   return {
     name: oneLine(String(form.get("name") ?? "")),
     phone: oneLine(String(form.get("phone") ?? "")),
     city: source ? asChoice(cityRaw, ESTIMATOR_CITIES) : asChoice(cityRaw, QUOTE_CITIES),
     project: source ? asChoice(projectRaw, ESTIMATOR_PROPERTIES) : asChoice(projectRaw, QUOTE_PROJECTS),
-    service: source
-      ? asChoice(estimatorServiceName(system), QUOTE_SERVICES)
-      : asChoice(oneLine(String(form.get("service") ?? "")), QUOTE_SERVICES),
+    service: chosenService || originService,
     surface: oneLine(String(form.get("surface") ?? "")),
     message: String(form.get("message") ?? "").replace(/\0/g, "").trim(),
     source,
     system,
     rooms,
+    page: oneLine(String(form.get("page") ?? "")).slice(0, 200),
+    locale: oneLine(String(form.get("locale") ?? "")).slice(0, 8),
+    originService,
   };
 }
 
@@ -160,8 +169,6 @@ function validateContactQuote(input: QuoteInput): QuoteField[] {
   const digits = input.phone.replace(/\D/g, "");
   if (digits.length < 8 || digits.length > 15 || input.phone.length > 30) errors.push("phone");
   if (!input.city) errors.push("city");
-  if (!input.project) errors.push("project");
-  if (!input.service) errors.push("service");
   if (input.surface.length > 120) errors.push("surface");
   if (input.message.length > 2000) errors.push("message");
   return errors;
@@ -173,8 +180,6 @@ function validateEstimatorQuote(input: QuoteInput): QuoteField[] {
   const digits = input.phone.replace(/\D/g, "");
   if (digits.length < 8 || digits.length > 15 || input.phone.length > 30) errors.push("phone");
   if (!input.city) errors.push("city");
-  if (!input.project) errors.push("project");
-  if (!input.system || !input.service) errors.push("system");
   if (input.surface.length > 120) errors.push("surface");
   if (input.message.length > ESTIMATOR_BESOIN_MAX) errors.push("message");
   return errors;
@@ -198,18 +203,23 @@ function quoteLines(input: QuoteInput): string[] {
     `Nom et prénom : ${input.name}`,
     `Téléphone / WhatsApp : ${input.phone}`,
     `Ville : ${input.city}`,
-    `Type de projet : ${input.project}`,
-    `Service souhaité : ${input.service}`,
+    `Type de projet : ${input.project || "—"}`,
+    `Service souhaité : ${input.service || "—"}`,
     `Surface ou nombre de pièces : ${input.surface || "—"}`,
     `Message : ${input.message || "—"}`,
+    `Page d'origine : ${input.page || "—"}`,
+    `Langue : ${input.locale || "—"}`,
   ];
 }
 
 export function quoteEmailSubject(input: QuoteInput): string {
   if (input.source === "estimateur") {
-    return `Demande de devis - ${input.system} à ${input.city}`;
+    return input.system
+      ? `Demande de devis - ${input.system} à ${input.city}`
+      : `Demande de devis - ${input.city}`;
   }
-  return `Demande de devis — ${input.name} — ${input.city}`;
+  const service = input.service ? ` — ${input.service}` : "";
+  return `Demande de devis — ${input.name} — ${input.city}${service}`;
 }
 
 export function quoteEmailText(input: QuoteInput, planName: string | null): string {
@@ -227,6 +237,8 @@ export function quoteEmailText(input: QuoteInput, planName: string | null): stri
         name: input.name,
         phone: input.phone,
       }),
+      `Page d'origine : ${input.page || "—"}`,
+      `Langue : ${input.locale || "—"}`,
       "Merci de me recontacter - www.aeroventis.ma",
       `Plan joint : ${planName ?? "non"}`,
     ].join("\n");

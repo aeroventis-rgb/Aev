@@ -1,4 +1,5 @@
 import type { CityId } from "@/lib/landings/slugs";
+import { citySeoTranslations } from "@/lib/landings/city-seo-i18n";
 import type { Crumb, LandingLink, LandingPage } from "@/lib/landings/types";
 
 /**
@@ -78,7 +79,7 @@ type CityCopy = {
 function cityPage(copy: CityCopy): LandingPage {
   return {
     slug: copy.slug,
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     serviceId: copy.serviceId,
     serviceType: copy.serviceType,
     cityId: copy.cityId,
@@ -100,6 +101,7 @@ function cityPage(copy: CityCopy): LandingPage {
     links: copy.links,
     sections: copy.sections,
     breadcrumbs: crumbs(copy.parent, copy.h1),
+    translations: citySeoTranslations[copy.slug],
   };
 }
 
@@ -704,7 +706,7 @@ const plombCasablanca = cityPage({
     {
       question: "Plombier ou plomberie : quelle page lire ?",
       answer:
-        "Celle-ci. Elle répond aux deux recherches pour Casablanca. Le hub plomberie est le sommaire national. Les autres villes ont leur page, parce que les colonnes n'y sont pas les mêmes.",
+        "Celle-ci. Elle répond aux deux recherches pour Casablanca. La page plomberie présente l'ensemble des villes. Les autres villes ont leur page, parce que les colonnes n'y sont pas les mêmes.",
     },
     {
       question: "Intervenez-vous dans les immeubles d'Anfa ?",

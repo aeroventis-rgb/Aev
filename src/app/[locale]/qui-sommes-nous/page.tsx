@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { LegalPageShell } from "@/components/LegalPageShell";
-import { frenchPageMetadata } from "@/lib/french-page-metadata";
+import type { Locale } from "@/i18n/routing";
+import { localePageMetadata } from "@/lib/locale-page-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== "fr") notFound();
-  const t = await getTranslations({ locale: "fr", namespace: "About" });
-  return frenchPageMetadata("/qui-sommes-nous", t("metaTitle"), t("metaDescription"));
+  const loc = locale as Locale;
+  const t = await getTranslations({ locale: loc, namespace: "About" });
+  return localePageMetadata(loc, "/qui-sommes-nous", t("metaTitle"), t("metaDescription"));
 }
 
-export default async function QuiSommesNousPage({ params }: Props) {
-  const { locale } = await params;
-  if (locale !== "fr") notFound();
+export default async function QuiSommesNousPage() {
   return (
     <LegalPageShell
       pathname="/qui-sommes-nous"

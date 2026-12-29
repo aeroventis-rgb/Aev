@@ -37,8 +37,7 @@ export const IMAGES = {
 
 /**
  * Owner-supplied homepage illustrations (villa hero, service-card bands, diffuser
- * column, réalisations strip). Not identified AEROVENTIS job sites. The French
- * desktop banner stays `FR_HOME_TOP`.
+ * column, réalisations strip). Not identified AEROVENTIS job sites.
  */
 export const HOME_ILLUSTRATIONS = {
   hero: "/home/illustration-hero.webp",
@@ -57,12 +56,3 @@ export const HOME_ILLUSTRATIONS = {
   workRoof: "/home/illustration-realisation-toiture.webp",
 } as const;
 
-/**
- * French homepage, from 768px up: the owner's mockup with the copy drawn in the image.
- * Phones keep the HTML hero. English and Arabic keep the HTML top.
- */
-export const FR_HOME_TOP = {
-  src: "/home/fr-home-top.webp",
-  width: 1672,
-  height: 941,
-} as const;

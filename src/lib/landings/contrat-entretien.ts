@@ -29,7 +29,7 @@ function cityLinks(prefix: "climatisation" | "plomberie", label: string): Landin
 
 export const contratEntretienPage: LandingPage = {
   slug: "contrat-entretien",
-  locales: ["fr"],
+  locales: ["fr", "en", "ar"],
   serviceId: "contrat-entretien",
   serviceType: "Contrat d'entretien",
   areaServed: SERVICE_AREA_NAMES,

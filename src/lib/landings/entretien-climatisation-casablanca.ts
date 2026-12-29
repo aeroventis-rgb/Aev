@@ -9,7 +9,7 @@ import type { LandingPage } from "@/lib/landings/types";
 
 export const entretienClimatisationCasablancaPage: LandingPage = {
   slug: "entretien-climatisation-casablanca",
-  locales: ["fr"],
+  locales: ["fr", "en", "ar"],
   serviceId: "entretien-climatisation",
   serviceType: "Entretien de climatisation",
   cityId: "casablanca",
@@ -26,7 +26,7 @@ export const entretienClimatisationCasablancaPage: LandingPage = {
   },
   lead: [
     "Cette page décrit l'entretien climatisation Casablanca : une visite sur un appareil déjà en place, pour contrôler et nettoyer ce qui est accessible. Elle ne décrit pas une installation neuve. Le choix d'un split, d'un gainable ou d'un VRF se fait sur les pages climatisation de la ville.",
-    "À Casablanca, l'humidité du littoral remplit les bacs de condensats et le sel se dépose sur le groupe extérieur. À Bouskoura, à Zenata ou près d'un chantier, c'est plutôt la poussière qui colmate les filtres. Mohammedia et Tamaris restent sur le même air marin que le littoral casaoui.",
+    "À Casablanca, l'humidité du littoral remplit les bacs de condensats et le sel se dépose sur le groupe extérieur. À Bouskoura, à Zenata ou près d'un chantier, c'est plutôt la poussière qui colmate les filtres. Mohammedia et Tamaris restent sur le même air marin que le littoral de Casablanca.",
     "La visite peut être ponctuelle, par exemple avant l'été, ou entrer dans un contrat d'entretien. Le contrat peut regrouper d'autres équipements et d'autres villes. Il est décrit à part. Ici, il s'agit de la climatisation à Casablanca et dans les secteurs voisins.",
   ],
   servicesIntro:

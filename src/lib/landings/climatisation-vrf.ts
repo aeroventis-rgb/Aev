@@ -9,7 +9,7 @@ import type { LandingPage } from "@/lib/landings/types";
 
 export const climatisationVrfPage: LandingPage = {
   slug: "climatisation-vrf",
-  locales: ["fr"],
+  locales: ["fr", "en", "ar"],
   serviceId: "climatisation-vrf",
   serviceType: "Climatisation VRF / DRV",
   areaServed: SERVICE_AREA_NAMES,

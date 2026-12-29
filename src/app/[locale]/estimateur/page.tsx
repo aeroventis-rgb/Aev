@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { QuoteEstimator } from "@/components/QuoteEstimator";
 import { estimatorSystemById } from "@/lib/estimator";
 import { SiteNav } from "@/components/SiteNav";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { frenchPageMetadata } from "@/lib/french-page-metadata";
+import type { Locale } from "@/i18n/routing";
+import { localePageMetadata } from "@/lib/locale-page-metadata";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/site";
 
@@ -17,26 +17,24 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== "fr") notFound();
-  return frenchPageMetadata(
-    "/estimateur",
-    "Votre projet en 30 secondes",
-    "Décrivez le bien, la ville et le besoin. La demande part par WhatsApp ou par e-mail.",
-  );
+  const loc = locale as Locale;
+  const t = await getTranslations({ locale: loc, namespace: "Estimator" });
+  return localePageMetadata(loc, "/estimateur", t("title"), t("metaDescription"));
 }
 
 export default async function EstimateurPage({ params, searchParams }: Props) {
   const { locale } = await params;
-  if (locale !== "fr") notFound();
+  const loc = locale as Locale;
   const { systeme } = await searchParams;
-  const nav = await getTranslations({ locale: "fr", namespace: "nav" });
+  const nav = await getTranslations({ locale: loc, namespace: "nav" });
+  const t = await getTranslations({ locale: loc, namespace: "Estimator" });
 
   return (
     <div className="min-h-screen bg-white text-brand-ink">
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: nav("home"), url: absoluteUrl("fr", "/") },
-          { name: "Votre projet en 30 secondes", url: absoluteUrl("fr", "/estimateur") },
+          { name: nav("home"), url: absoluteUrl(loc, "/") },
+          { name: t("title"), url: absoluteUrl(loc, "/estimateur") },
         ])}
       />
       <SiteNav />

@@ -1,9 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteNav } from "@/components/SiteNav";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/site";
+import type { Locale } from "@/i18n/routing";
 
 type BlockLink = { href: `/${string}`; label: string };
 
@@ -21,11 +22,12 @@ type Props = {
 };
 
 export async function LegalPageShell({ namespace, blocks, pathname }: Props) {
-  const t = await getTranslations({ locale: "fr", namespace });
-  const nav = await getTranslations({ locale: "fr", namespace: "nav" });
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations({ locale, namespace });
+  const nav = await getTranslations({ locale, namespace: "nav" });
   const crumbs = [
-    { name: nav("home"), url: absoluteUrl("fr", "/") },
-    { name: t("heading"), url: absoluteUrl("fr", pathname) },
+    { name: nav("home"), url: absoluteUrl(locale, "/") },
+    { name: t("heading"), url: absoluteUrl(locale, pathname) },
   ];
 
   return (
@@ -71,7 +73,7 @@ export async function LegalPageShell({ namespace, blocks, pathname }: Props) {
                 ) : href ? (
                   <p className="mt-3">
                     <Link href={href} className="inline-flex min-h-11 items-center font-bold text-brand-blue underline-offset-4 hover:underline">
-                      Voir la page
+                      {nav("services")}
                     </Link>
                   </p>
                 ) : null}

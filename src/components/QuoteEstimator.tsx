@@ -2,7 +2,8 @@
 
 import { type CSSProperties, type FormEvent, type MouseEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { WHATSAPP_URL } from "@/lib/constants";
 import {
   ESTIMATOR_BESOIN_MAX,
@@ -32,14 +33,34 @@ const GROUPS: Record<1 | 2 | 3, Screen[]> = {
   3: ["resume"],
 };
 
-const ERROR_TEXT: Record<string, string> = {
-  project: "Choisissez un type de bien.",
-  city: "Choisissez une ville.",
-  system: "Choisissez un système.",
-  surface: "Ce texte est trop long.",
-  message: "Cette phrase est trop longue.",
-  name: "Indiquez votre nom et prénom.",
-  phone: "Indiquez un numéro de téléphone ou WhatsApp.",
+const ERROR_KEY: Record<string, string> = {
+  project: "errorProperty",
+  city: "errorCity",
+  system: "errorSystem",
+  surface: "errorSurface",
+  message: "errorNeed",
+  name: "errorName",
+  phone: "errorPhone",
+};
+
+const PROPERTY_KEY: Record<(typeof ESTIMATOR_PROPERTIES)[number], string> = {
+  Villa: "propertyVilla",
+  Appartement: "propertyApartment",
+  Bureau: "propertyOffice",
+  Commerce: "propertyRetail",
+  "Immeuble / Projet neuf": "propertyBuilding",
+  Autre: "propertyOther",
+};
+
+const SYSTEM_LABEL_KEY: Record<EstimatorSystemId, string> = {
+  split: "systemSplit",
+  gainable: "systemDucted",
+  cassette: "systemCassette",
+  vrf: "systemVrf",
+  pac: "systemHeatPump",
+  ventilation: "systemVentilation",
+  entretien: "systemMaintenance",
+  unsure: "systemUnsure",
 };
 
 const fieldClass =
@@ -68,6 +89,10 @@ function cropStyle(id: EstimatorSystemId): CSSProperties | undefined {
 
 export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = null, embedded = false }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const locale = useLocale();
+  const t = useTranslations("Estimator");
+  const pathname = usePathname() || "/";
+  const originPage = `/${locale}${pathname === "/" ? "" : pathname}`;
   const mounted = useRef(false);
   const [screen, setScreen] = useState<Screen>("bien");
   const [project, setProject] = useState("");
@@ -126,6 +151,8 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
     data.set("system", request.system);
     data.set("message", request.besoin);
     data.set("company", company);
+    data.set("page", originPage);
+    data.set("locale", locale);
     return data;
   }
 
@@ -145,19 +172,12 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
     const desktop = window.matchMedia("(min-width: 640px)").matches;
     if (desktop) {
       if (step === 1) {
-        const next: string[] = [];
-        if (!project) next.push("project");
-        if (!city) next.push("city");
-        if (next.length > 0) {
-          show(next);
+        if (!city) {
+          show(["city"]);
           return;
         }
         setErrors([]);
         setScreen("systeme");
-        return;
-      }
-      if (!system) {
-        show(["system"]);
         return;
       }
       setErrors([]);
@@ -166,10 +186,6 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
     }
 
     if (screen === "bien") {
-      if (!project) {
-        show(["project"]);
-        return;
-      }
       setErrors([]);
       setScreen("ville");
       return;
@@ -184,10 +200,6 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
       return;
     }
     if (screen === "systeme") {
-      if (!system) {
-        show(["system"]);
-        return;
-      }
       setErrors([]);
       setScreen("surface");
       return;
@@ -215,13 +227,12 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
       setScreen("bien");
       return;
     }
-    if (!project || !city) return;
+    if (!city) return;
     if (target === 2) {
       setErrors([]);
       setScreen("systeme");
       return;
     }
-    if (!system) return;
     setErrors([]);
     setScreen("resume");
   }
@@ -276,40 +287,40 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
   return (
     <section id={anchorId} tabIndex={-1} className={`scroll-mt-36 outline-none ${embedded ? "pb-36 pt-4 sm:pb-4" : "mx-auto max-w-3xl px-4 pb-40 pt-6 sm:px-6 sm:pb-16 sm:pt-10"}`}>
       <p className="text-sm font-semibold text-brand-blue">AEROVENTIS</p>
-      <Title className="mt-2 text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">Votre projet en 30 secondes</Title>
+      <Title className="mt-2 text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">{t("title")}</Title>
 
       {sent ? (
         <div className="mt-8">
           <Question ref={headingRef} tabIndex={-1} className="text-xl font-semibold text-brand-navy outline-none">
-            Merci
+            {t("thanksTitle")}
           </Question>
           <p role="status" className="mt-3 text-base leading-relaxed text-brand-navy">
-            Merci, votre demande est bien reçue. AEROVENTIS vous recontacte au plus vite, du lundi au samedi de 8 h à 19 h. Fermé le dimanche. Pour une réponse immédiate, écrivez-nous sur WhatsApp au{" "}
+            {t("thanks").split("+212 660 98 96 98")[0]}
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-blue underline-offset-4 hover:underline" dir="ltr">
               +212 660 98 96 98
             </a>
-            .
+            {t("thanks").split("+212 660 98 96 98")[1] ?? ""}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-brand-navy/80">
-            Si vous avez un plan, vous pouvez l&apos;envoyer sur WhatsApp. Ce n&apos;est pas obligatoire.{" "}
+            {t("planThanks")}{" "}
             <a
               href={`${WHATSAPP_URL}?text=${encodeURIComponent("Bonjour AEROVENTIS, je vous envoie mon plan.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-brand-blue underline-offset-4 hover:underline"
             >
-              Envoyer un plan
+              {t("sendPlan")}
             </a>
           </p>
         </div>
       ) : (
         <>
-          <ol className="mt-6 grid grid-cols-3 gap-2" aria-label="Étapes">
+          <ol className="mt-6 grid grid-cols-3 gap-2" aria-label={t("steps")}>
             {(
               [
-                [1, "Mon bien"],
-                [2, "Mon besoin"],
-                [3, "Mon résumé"],
+                [1, t("stepProperty")],
+                [2, t("stepNeed")],
+                [3, t("stepSummary")],
               ] as const
             ).map(([number, label]) => {
               const current = step === number;
@@ -334,9 +345,9 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
 
           <div className={panelClass("bien", screen)}>
             <Question ref={screen === "bien" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              Quel type de bien ?
+              {t("propertyQuestion")}
             </Question>
-            <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label="Quel type de bien ?">
+            <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label={t("propertyQuestion")}>
               {ESTIMATOR_PROPERTIES.map((item) => (
                 <button
                   key={item}
@@ -349,24 +360,24 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                   }}
                   className={choiceClass(project === item)}
                 >
-                  {item}
+                  {t(PROPERTY_KEY[item])}
                 </button>
               ))}
             </div>
-            {invalid("project") ? <FieldError id="estimator-project-error">{ERROR_TEXT.project}</FieldError> : null}
+            {invalid("project") ? <FieldError id="estimator-project-error">{t(ERROR_KEY.project)}</FieldError> : null}
           </div>
 
           <div className={panelClass("ville", screen)}>
             <Question ref={screen === "ville" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              Dans quelle ville ?
+              {t("cityQuestion")}
             </Question>
             {screen !== "bien" ? (
               <button type="button" onClick={() => setScreen("bien")} className="mt-3 text-sm font-semibold text-brand-blue sm:hidden">
-                Retour
+                {t("back")}
               </button>
             ) : null}
             <label htmlFor="estimator-city" className="sr-only">
-              Dans quelle ville ?
+              {t("cityQuestion")}
             </label>
             <select
               id="estimator-city"
@@ -378,19 +389,19 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
               className={fieldClass}
               aria-invalid={invalid("city") || undefined}
             >
-              <option value="">Choisir une ville</option>
+              <option value="">{t("cityChoose")}</option>
               {ESTIMATOR_CITIES.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {item === "Autre" ? t("cityOther") : item}
                 </option>
               ))}
             </select>
-            {invalid("city") ? <FieldError id="estimator-city-error">{ERROR_TEXT.city}</FieldError> : null}
+            {invalid("city") ? <FieldError id="estimator-city-error">{t(ERROR_KEY.city)}</FieldError> : null}
           </div>
 
           <div className={panelClass("systeme", screen)}>
             <Question ref={screen === "systeme" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              Quel système ?
+              {t("systemQuestion")}
             </Question>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {ESTIMATOR_SYSTEMS.map((item) => (
@@ -398,6 +409,9 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                   key={item.id}
                   system={item}
                   selected={systemId === item.id}
+                  label={t(SYSTEM_LABEL_KEY[item.id])}
+                  caption={item.id === "gainable" ? t("ductedCaption") : item.id === "unsure" ? t("systemUnsureCaption") : item.caption}
+                  viewPage={t("viewPage")}
                   onSelect={() => {
                     setSystemId(item.id);
                     clearError("system");
@@ -405,21 +419,21 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                 />
               ))}
             </div>
-            {invalid("system") ? <FieldError id="estimator-system-error">{ERROR_TEXT.system}</FieldError> : null}
+            {invalid("system") ? <FieldError id="estimator-system-error">{t(ERROR_KEY.system)}</FieldError> : null}
           </div>
 
           <div className={panelClass("surface", screen)}>
             <Question ref={screen === "surface" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              Surface ou nombre de pièces <span className="font-medium text-brand-navy/70">(facultatif)</span>
+              {t("surfaceQuestion")} <span className="font-medium text-brand-navy/70">({t("optional")})</span>
             </Question>
             <label htmlFor="estimator-surface" className="sr-only">
-              Surface ou nombre de pièces
+              {t("surfaceQuestion")}
             </label>
             <input
               id="estimator-surface"
               value={surface}
               maxLength={120}
-              placeholder="Ex. : villa 180 m2, 4 pièces"
+              placeholder={t("surfacePlaceholder")}
               onChange={(event) => {
                 setSurface(event.target.value);
                 clearError("surface");
@@ -427,23 +441,23 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
               className={fieldClass}
               aria-invalid={invalid("surface") || undefined}
             />
-            <p className="mt-2 text-sm text-brand-navy/70">La surface sert uniquement à préparer l&apos;étude.</p>
-            {invalid("surface") ? <FieldError id="estimator-surface-error">{ERROR_TEXT.surface}</FieldError> : null}
+            <p className="mt-2 text-sm text-brand-navy/70">{t("surfaceHint")}</p>
+            {invalid("surface") ? <FieldError id="estimator-surface-error">{t(ERROR_KEY.surface)}</FieldError> : null}
           </div>
 
           <div className={panelClass("besoin", screen)}>
             <Question ref={screen === "besoin" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              Votre besoin en une phrase <span className="font-medium text-brand-navy/70">(facultatif)</span>
+              {t("needQuestion")} <span className="font-medium text-brand-navy/70">({t("optional")})</span>
             </Question>
             <label htmlFor="estimator-message" className="sr-only">
-              Votre besoin en une phrase
+              {t("needQuestion")}
             </label>
             <textarea
               id="estimator-message"
               value={besoin}
               maxLength={ESTIMATOR_BESOIN_MAX}
               rows={3}
-              placeholder="Ex. : Remplacer 2 splits dans le salon / Climatiser une villa neuve à Bouskoura"
+              placeholder={t("needPlaceholder")}
               onChange={(event) => {
                 setBesoin(event.target.value);
                 clearError("message");
@@ -451,7 +465,7 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
               className={`${fieldClass} min-h-28 py-3`}
               aria-invalid={invalid("message") || undefined}
             />
-            {invalid("message") ? <FieldError id="estimator-message-error">{ERROR_TEXT.message}</FieldError> : null}
+            {invalid("message") ? <FieldError id="estimator-message-error">{t(ERROR_KEY.message)}</FieldError> : null}
           </div>
 
           {screen !== "resume" ? (
@@ -461,14 +475,14 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                 onClick={onContinue}
                 className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-brand-navy px-6 text-base font-semibold text-white sm:hidden"
               >
-                {screen === "besoin" ? "Voir mon résumé" : "Continuer"}
+                {screen === "besoin" ? t("seeSummary") : t("continue")}
               </button>
               <button
                 type="button"
                 onClick={onContinue}
                 className="hidden min-h-14 items-center justify-center rounded-full bg-brand-navy px-6 text-base font-semibold text-white sm:inline-flex"
               >
-                {step === 2 ? "Voir mon résumé" : "Continuer"}
+                {step === 2 ? t("seeSummary") : t("continue")}
               </button>
             </div>
           ) : null}
@@ -476,25 +490,25 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
           {screen === "resume" ? (
             <div>
               <Question ref={headingRef} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-                Mon résumé
+                {t("summaryTitle")}
               </Question>
               <dl className="mt-4 divide-y divide-brand-navy/10 rounded-2xl border border-brand-navy/15">
-                <SummaryRow label="Bien" value={project} onEdit={() => setScreen("bien")} />
-                <SummaryRow label="Ville" value={city} onEdit={() => setScreen("ville")} />
-                <SummaryRow label="Système" value={system?.value ?? ""} onEdit={() => setScreen("systeme")} />
-                <SummaryRow label="Surface / pièces" value={request.surface || "Non précisé"} onEdit={() => setScreen("surface")} />
-                <SummaryRow label="Besoin" value={request.besoin || "Non précisé"} onEdit={() => setScreen("besoin")} />
+                <SummaryRow label={t("summaryProperty")} value={project ? t(PROPERTY_KEY[project as keyof typeof PROPERTY_KEY] ?? "unspecified") : t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("bien")} />
+                <SummaryRow label={t("summaryCity")} value={city === "Autre" ? t("cityOther") : city} editLabel={t("edit")} onEdit={() => setScreen("ville")} />
+                <SummaryRow label={t("summarySystem")} value={system ? t(SYSTEM_LABEL_KEY[system.id]) : t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("systeme")} />
+                <SummaryRow label={t("summarySurface")} value={request.surface || t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("surface")} />
+                <SummaryRow label={t("summaryNeed")} value={request.besoin || t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("besoin")} />
               </dl>
 
               <form className="mt-8" noValidate onSubmit={onEmail}>
-                <h3 className="text-lg font-semibold text-brand-navy">Vos coordonnées</h3>
+                <h3 className="text-lg font-semibold text-brand-navy">{t("contactTitle")}</h3>
                 <div aria-hidden="true" className="fixed -left-[10000px] h-px w-px overflow-hidden">
-                  <label htmlFor="estimator-company">Société</label>
+                  <label htmlFor="estimator-company">{t("honeypot")}</label>
                   <input id="estimator-company" value={company} onChange={(event) => setCompany(event.target.value)} tabIndex={-1} autoComplete="off" />
                 </div>
 
                 <label htmlFor="estimator-name" className="mt-4 block text-sm font-semibold text-brand-navy">
-                  Nom et prénom
+                  {t("name")}
                   <span aria-hidden="true"> *</span>
                 </label>
                 <input
@@ -512,10 +526,10 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                   }}
                   className={fieldClass}
                 />
-                {invalid("name") ? <FieldError id="estimator-name-error">{ERROR_TEXT.name}</FieldError> : null}
+                {invalid("name") ? <FieldError id="estimator-name-error">{t(ERROR_KEY.name)}</FieldError> : null}
 
                 <label htmlFor="estimator-phone" className="mt-4 block text-sm font-semibold text-brand-navy">
-                  Téléphone / WhatsApp
+                  {t("phone")}
                   <span aria-hidden="true"> *</span>
                 </label>
                 <input
@@ -535,11 +549,11 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                   }}
                   className={fieldClass}
                 />
-                {invalid("phone") ? <FieldError id="estimator-phone-error">{ERROR_TEXT.phone}</FieldError> : null}
+                {invalid("phone") ? <FieldError id="estimator-phone-error">{t(ERROR_KEY.phone)}</FieldError> : null}
 
                 {emailError ? (
                   <p role="status" className="mt-4 text-sm font-semibold text-brand-navy">
-                    L&apos;e-mail n&apos;a pas abouti. Le bouton WhatsApp envoie la même demande.
+                    {t("emailFailed")}
                   </p>
                 ) : null}
 
@@ -551,14 +565,14 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                     onClick={onWhatsappClick}
                     className="inline-flex min-h-14 items-center justify-center rounded-full bg-brand-navy px-5 text-center text-base font-semibold text-white"
                   >
-                    Envoyer ma demande sur WhatsApp
+                    {t("sendWhatsapp")}
                   </a>
                   <button
                     type="submit"
                     disabled={pending}
                     className="inline-flex min-h-14 items-center justify-center rounded-full border border-brand-navy bg-white px-5 text-base font-semibold text-brand-navy disabled:opacity-60"
                   >
-                    {pending ? "Envoi…" : "Envoyer par e-mail"}
+                    {pending ? t("sending") : t("sendEmail")}
                   </button>
                 </div>
               </form>
@@ -576,14 +590,14 @@ function choiceClass(selected: boolean): string {
   }`;
 }
 
-function SummaryRow({ label, value, onEdit }: { label: string; value: string; onEdit: () => void }) {
+function SummaryRow({ label, value, editLabel, onEdit }: { label: string; value: string; editLabel: string; onEdit: () => void }) {
   return (
     <div className="grid gap-2 px-4 py-3 sm:grid-cols-[11rem_1fr_auto] sm:items-center">
       <dt className="text-sm text-brand-navy/70">{label}</dt>
       <dd className="text-sm font-semibold text-brand-navy">{value}</dd>
       <dd>
         <button type="button" onClick={onEdit} className="min-h-11 text-sm font-semibold text-brand-blue">
-          Modifier
+          {editLabel}
         </button>
       </dd>
     </div>
@@ -593,10 +607,16 @@ function SummaryRow({ label, value, onEdit }: { label: string; value: string; on
 function SystemChoice({
   system,
   selected,
+  label,
+  caption,
+  viewPage,
   onSelect,
 }: {
   system: EstimatorSystem;
   selected: boolean;
+  label: string;
+  caption: string;
+  viewPage: string;
   onSelect: () => void;
 }) {
   const media = <SystemMedia system={system} />;
@@ -605,7 +625,7 @@ function SystemChoice({
       {system.href ? (
         <Link href={system.href} className="block">
           {media}
-          <span className="block px-4 py-2 text-sm font-semibold text-brand-blue">Voir la page</span>
+          <span className="block px-4 py-2 text-sm font-semibold text-brand-blue">{viewPage}</span>
         </Link>
       ) : (
         media
@@ -617,8 +637,8 @@ function SystemChoice({
         onClick={onSelect}
         className="flex min-h-14 w-full flex-col items-start px-4 py-3 text-start"
       >
-        <span className="text-base font-semibold text-brand-navy">{system.label}</span>
-        {system.caption ? <span className="mt-1 text-sm font-normal leading-snug text-brand-navy/80">{system.caption}</span> : null}
+        <span className="text-base font-semibold text-brand-navy">{label}</span>
+        {caption ? <span className="mt-1 text-sm font-normal leading-snug text-brand-navy/80">{caption}</span> : null}
       </button>
     </article>
   );

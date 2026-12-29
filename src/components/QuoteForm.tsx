@@ -1,11 +1,10 @@
 "use client";
 
 import { FormEvent, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
 import {
   QUOTE_CITIES,
-  QUOTE_FIELD_ERROR,
-  QUOTE_PLAN_NOTE,
   QUOTE_PROJECTS,
   QUOTE_SERVICES,
   isAllowedPlan,
@@ -32,6 +31,53 @@ const FIELD_ID: Record<QuoteField, string> = {
   rooms: "quote-rooms",
 };
 
+const CITY_LABEL_KEY: Record<(typeof QUOTE_CITIES)[number], string> = {
+  Casablanca: "cityCasablanca",
+  Mohammedia: "cityMohammedia",
+  Bouskoura: "cityBouskoura",
+  Tamaris: "cityTamaris",
+  Zenata: "cityZenata",
+  Rabat: "cityRabat",
+  Marrakech: "cityMarrakech",
+  Autre: "cityOther",
+};
+
+const PROJECT_LABEL_KEY: Record<(typeof QUOTE_PROJECTS)[number], string> = {
+  Villa: "projectVilla",
+  Appartement: "projectApartment",
+  Bureau: "projectOffice",
+  Commerce: "projectRetail",
+  "Immeuble / Projet neuf": "projectBuilding",
+  Autre: "projectOther",
+};
+
+const SERVICE_LABEL_KEY: Record<QuoteService, string> = {
+  Climatisation: "serviceClimate",
+  "VRF / DRV": "serviceVrf",
+  Ventilation: "serviceVentilation",
+  "Extraction d'air": "serviceExtraction",
+  Désenfumage: "serviceSmoke",
+  "Traitement d'air": "serviceAir",
+  "Pompe à chaleur air-eau": "serviceHeatPump",
+  "Chauffage au sol": "serviceUnderfloor",
+  Plomberie: "servicePlumbing",
+  "Hammam beldi": "serviceHammam",
+  "Maintenance & SAV": "serviceMaintenance",
+};
+
+const ERROR_KEY: Record<QuoteField, string> = {
+  name: "errorName",
+  phone: "errorPhone",
+  city: "errorCity",
+  project: "errorProject",
+  service: "errorService",
+  surface: "errorSurface",
+  message: "errorMessage",
+  plan: "errorPlan",
+  system: "errorService",
+  rooms: "errorSurface",
+};
+
 const inputClass =
   "mt-1.5 w-full min-h-12 rounded-md border border-brand-silver bg-white px-3 text-base text-brand-ink outline-none transition focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/30";
 
@@ -48,22 +94,22 @@ function openInNewTab(url: string) {
 const THANKS_PHONE = "+212 660 98 96 98";
 
 type QuoteFormProps = {
-  /** Replaces the default title. Service pages use « Demander un Devis ». */
   heading?: string;
-  /** Preselects « Service souhaité ». The visitor can still change it. */
   defaultService?: QuoteService;
-  /** Defaults to the #devis anchor used by the header. */
   id?: string;
 };
 
-export function QuoteForm({ heading = "Formulaire de devis", defaultService, id = "devis" }: QuoteFormProps) {
+export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormProps) {
   const tQuote = useTranslations("Quote");
+  const locale = useLocale();
+  const pathname = usePathname() || "/";
   const statusId = useId();
   const statusRef = useRef<HTMLParagraphElement>(null);
   const [errors, setErrors] = useState<QuoteField[]>([]);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<{ delivery: Delivery; url: string } | null>(null);
   const [emailReady, setEmailReady] = useState<boolean | null>(null);
+  const originPage = `/${locale}${pathname === "/" ? "" : pathname}`;
 
   useEffect(() => {
     let cancelled = false;
@@ -171,17 +217,16 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
   }
 
   const invalid = (field: QuoteField) => errors.includes(field);
+  const fieldError = (field: QuoteField) => (invalid(field) ? tQuote(ERROR_KEY[field]) : undefined);
 
   return (
     <section id={id} tabIndex={-1} className="scroll-mt-36 border-t border-brand-silver py-12 outline-none md:py-16">
       <div className="max-w-3xl">
-        <h2 className="text-2xl font-semibold tracking-tight text-brand-ink">{heading}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-brand-ink">{heading ?? tQuote("heading")}</h2>
         <p className="mt-3 text-sm leading-relaxed text-brand-navy/75">
           <LeadMessage text={tQuote("lead")} />
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">
-          Les champs marqués d&apos;une étoile sont obligatoires.
-        </p>
+        <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{tQuote("requiredNote")}</p>
 
         {result ? (
           <div className="mt-8 rounded-md border border-brand-blue/30 bg-[#f4f8fc] p-6">
@@ -190,32 +235,35 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
             </p>
             {result.delivery === "whatsapp" ? (
               <div className="mt-4">
-                <p className="text-sm leading-relaxed text-brand-navy/80">{QUOTE_PLAN_NOTE}</p>
+                <p className="text-sm leading-relaxed text-brand-navy/80">{tQuote("planNote")}</p>
                 <a
                   href={result.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white"
                 >
-                  Ouvrir WhatsApp
+                  {tQuote("openWhatsapp")}
                 </a>
               </div>
             ) : null}
           </div>
         ) : (
           <form className="relative mt-8 grid gap-5 sm:grid-cols-2" noValidate onSubmit={onSubmit}>
+            <input type="hidden" name="page" value={originPage} />
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="originService" value={defaultService ?? ""} />
             <div aria-hidden="true" className="fixed -left-[10000px] h-px w-px overflow-hidden">
-              <label htmlFor="quote-company">Société</label>
+              <label htmlFor="quote-company">{tQuote("honeypot")}</label>
               <input id="quote-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             {errors.length > 0 ? (
               <div role="alert" className="rounded-md border border-[#9b1c1c]/30 bg-[#fdf6f6] px-4 py-3 text-sm text-[#9b1c1c] sm:col-span-2">
-                Vérifiez les champs indiqués.
+                {tQuote("checkFields")}
               </div>
             ) : null}
 
-            <Field id={FIELD_ID.name} label="Nom et prénom" required error={invalid("name") ? QUOTE_FIELD_ERROR.name : undefined}>
+            <Field id={FIELD_ID.name} label={tQuote("name")} required requiredSr={tQuote("requiredSr")} error={fieldError("name")}>
               <input
                 id={FIELD_ID.name}
                 name="name"
@@ -229,7 +277,7 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
               />
             </Field>
 
-            <Field id={FIELD_ID.phone} label="Téléphone / WhatsApp" required error={invalid("phone") ? QUOTE_FIELD_ERROR.phone : undefined}>
+            <Field id={FIELD_ID.phone} label={tQuote("phone")} required requiredSr={tQuote("requiredSr")} error={fieldError("phone")}>
               <input
                 id={FIELD_ID.phone}
                 name="phone"
@@ -245,7 +293,7 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
               />
             </Field>
 
-            <Field id={FIELD_ID.city} label="Ville" required error={invalid("city") ? QUOTE_FIELD_ERROR.city : undefined}>
+            <Field id={FIELD_ID.city} label={tQuote("city")} required requiredSr={tQuote("requiredSr")} error={fieldError("city")}>
               <select
                 id={FIELD_ID.city}
                 name="city"
@@ -255,54 +303,52 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
                 aria-describedby={invalid("city") ? `${FIELD_ID.city}-error` : undefined}
                 className={inputClass}
               >
-                <option value="">Choisir</option>
+                <option value="">{tQuote("choose")}</option>
                 {QUOTE_CITIES.map((city) => (
                   <option key={city} value={city}>
-                    {city}
+                    {tQuote(CITY_LABEL_KEY[city])}
                   </option>
                 ))}
               </select>
             </Field>
 
-            <Field id={FIELD_ID.project} label="Type de projet" required error={invalid("project") ? QUOTE_FIELD_ERROR.project : undefined}>
+            <Field id={FIELD_ID.project} label={tQuote("project")} error={fieldError("project")}>
               <select
                 id={FIELD_ID.project}
                 name="project"
-                required
                 defaultValue=""
                 aria-invalid={invalid("project") || undefined}
                 aria-describedby={invalid("project") ? `${FIELD_ID.project}-error` : undefined}
                 className={inputClass}
               >
-                <option value="">Choisir</option>
+                <option value="">{tQuote("choose")}</option>
                 {QUOTE_PROJECTS.map((project) => (
                   <option key={project} value={project}>
-                    {project}
+                    {tQuote(PROJECT_LABEL_KEY[project])}
                   </option>
                 ))}
               </select>
             </Field>
 
-            <Field id={FIELD_ID.service} label="Service souhaité" required error={invalid("service") ? QUOTE_FIELD_ERROR.service : undefined}>
+            <Field id={FIELD_ID.service} label={tQuote("service")} error={fieldError("service")}>
               <select
                 id={FIELD_ID.service}
                 name="service"
-                required
                 defaultValue={defaultService ?? ""}
                 aria-invalid={invalid("service") || undefined}
                 aria-describedby={invalid("service") ? `${FIELD_ID.service}-error` : undefined}
                 className={inputClass}
               >
-                <option value="">Choisir</option>
+                <option value="">{tQuote("choose")}</option>
                 {QUOTE_SERVICES.map((service) => (
                   <option key={service} value={service}>
-                    {service}
+                    {tQuote(SERVICE_LABEL_KEY[service])}
                   </option>
                 ))}
               </select>
             </Field>
 
-            <Field id={FIELD_ID.surface} label="Surface ou nombre de pièces" error={invalid("surface") ? QUOTE_FIELD_ERROR.surface : undefined}>
+            <Field id={FIELD_ID.surface} label={tQuote("surface")} error={fieldError("surface")}>
               <input
                 id={FIELD_ID.surface}
                 name="surface"
@@ -314,7 +360,7 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
               />
             </Field>
 
-            <Field id={FIELD_ID.message} label="Message" className="sm:col-span-2" error={invalid("message") ? QUOTE_FIELD_ERROR.message : undefined}>
+            <Field id={FIELD_ID.message} label={tQuote("message")} className="sm:col-span-2" error={fieldError("message")}>
               <textarea
                 id={FIELD_ID.message}
                 name="message"
@@ -328,10 +374,10 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
 
             <Field
               id={FIELD_ID.plan}
-              label="Joindre un plan"
+              label={tQuote("plan")}
               className="sm:col-span-2"
-              hint="PDF ou image, facultatif."
-              error={invalid("plan") ? QUOTE_FIELD_ERROR.plan : undefined}
+              hint={tQuote("planHint")}
+              error={fieldError("plan")}
             >
               <input
                 id={FIELD_ID.plan}
@@ -344,14 +390,22 @@ export function QuoteForm({ heading = "Formulaire de devis", defaultService, id 
               />
             </Field>
 
-            <div className="sm:col-span-2">
+            <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
               <button
                 type="submit"
                 disabled={pending}
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-navy px-6 text-sm font-semibold text-white transition hover:bg-brand-blue disabled:opacity-60 sm:w-auto"
               >
-                {pending ? "Envoi…" : "Envoyer ma demande de devis"}
+                {pending ? tQuote("sending") : tQuote("submit")}
               </button>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-brand-navy bg-white px-6 text-sm font-semibold text-brand-navy sm:w-auto"
+              >
+                {tQuote("whatsappDirect")}
+              </a>
             </div>
           </form>
         )}
@@ -392,6 +446,7 @@ function Field({
   id,
   label,
   required,
+  requiredSr,
   hint,
   error,
   className,
@@ -400,6 +455,7 @@ function Field({
   id: string;
   label: string;
   required?: boolean;
+  requiredSr?: string;
   hint?: string;
   error?: string;
   className?: string;
@@ -412,7 +468,7 @@ function Field({
         {required ? (
           <>
             <span aria-hidden="true"> *</span>
-            <span className="sr-only"> (obligatoire)</span>
+            <span className="sr-only">{requiredSr}</span>
           </>
         ) : null}
       </label>
