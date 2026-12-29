@@ -12,6 +12,8 @@
     "home": "Accueil",
     "skipToContent": "Aller au contenu principal",
     "backHome": "Retour à l’accueil",
+    "notFoundTitle": "Page introuvable",
+    "whatsappSticky": "Devis WhatsApp",
     "toolbar": "Menu principal",
     "siteSections": "Sections du site — glissez sur mobile",
     "scrollDown": "Plus bas",
@@ -70,7 +72,8 @@
     "hammam": "Hammam beldi",
     "airTreatment": "Traitement d'air",
     "contract": "Contrat d'entretien",
-    "navLabel": "Pages du site"
+    "navLabel": "Pages du site",
+    "zones": "Zones d'intervention"
   },
   "images": {
     "hero": "Ambiance résidentielle AEROVENTIS.",
@@ -240,7 +243,9 @@
     "serviceUnderfloor": "Chauffage au sol",
     "servicePlumbing": "Plomberie",
     "serviceHammam": "Hammam beldi",
-    "serviceMaintenance": "Maintenance & SAV"
+    "serviceMaintenance": "Maintenance & SAV",
+    "planButton": "Choisir un fichier",
+    "planNone": "Aucun fichier choisi"
   },
   "Estimator": {
     "title": "Décrivez votre projet",

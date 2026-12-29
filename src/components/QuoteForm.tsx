@@ -109,6 +109,7 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<{ delivery: Delivery; url: string } | null>(null);
   const [emailReady, setEmailReady] = useState<boolean | null>(null);
+  const [planName, setPlanName] = useState("");
   const originPage = `/${locale}${pathname === "/" ? "" : pathname}`;
 
   useEffect(() => {
@@ -379,15 +380,25 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
               hint={tQuote("planHint")}
               error={fieldError("plan")}
             >
-              <input
-                id={FIELD_ID.plan}
-                name="plan"
-                type="file"
-                accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.pdf,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif"
-                aria-invalid={invalid("plan") || undefined}
-                aria-describedby={invalid("plan") ? `${FIELD_ID.plan}-hint ${FIELD_ID.plan}-error` : `${FIELD_ID.plan}-hint`}
-                className="mt-1.5 block w-full text-sm text-brand-navy file:me-3 file:min-h-11 file:cursor-pointer file:rounded-md file:border-0 file:bg-brand-navy file:px-4 file:text-sm file:font-semibold file:text-white"
-              />
+              <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                <input
+                  id={FIELD_ID.plan}
+                  name="plan"
+                  type="file"
+                  accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.pdf,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif"
+                  aria-invalid={invalid("plan") || undefined}
+                  aria-describedby={invalid("plan") ? `${FIELD_ID.plan}-hint ${FIELD_ID.plan}-error` : `${FIELD_ID.plan}-hint`}
+                  className="sr-only"
+                  onChange={(event) => setPlanName(event.currentTarget.files?.[0]?.name ?? "")}
+                />
+                <label
+                  htmlFor={FIELD_ID.plan}
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-md bg-brand-navy px-4 text-sm font-semibold text-white"
+                >
+                  {tQuote("planButton")}
+                </label>
+                <span className="text-sm text-brand-navy/75">{planName || tQuote("planNone")}</span>
+              </div>
             </Field>
 
             <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">

@@ -19,6 +19,7 @@ import { localesForPath } from "@/lib/routes";
 type NavHref =
   | "/"
   | "/contact"
+  | "/estimateur"
   | "/blog"
   | "/nos-services"
   | "/qui-sommes-nous"

@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/site";
@@ -83,6 +84,7 @@ export async function LegalPageShell({ namespace, blocks, pathname }: Props) {
         </article>
         </div>
       </div>
+      <SiteFooter />
     </div>
   );
 }

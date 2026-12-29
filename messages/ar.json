@@ -12,6 +12,8 @@
     "home": "الرئيسية",
     "skipToContent": "انتقل إلى المحتوى الرئيسي",
     "backHome": "العودة إلى الرئيسية",
+    "notFoundTitle": "الصفحة غير موجودة",
+    "whatsappSticky": "عرض سعر عبر واتساب",
     "toolbar": "الإجراءات الرئيسية",
     "siteSections": "أقسام الصفحة — مرّر أفقياً على الهاتف",
     "scrollDown": "للأسفل",
@@ -51,13 +53,13 @@
     "describeProject": "صفوا مشروعكم"
   },
   "footer": {
-    "about": "Qui sommes-nous",
-    "ourServices": "Nos services",
-    "coverage": "Zone d'intervention",
+    "about": "من نحن",
+    "ourServices": "خدماتنا",
+    "coverage": "منطقة التدخل",
     "contact": "اتصل بنا",
-    "legal": "Mentions légales",
-    "privacy": "Politique de confidentialité",
-    "sitemap": "Plan du site",
+    "legal": "إشعار قانوني",
+    "privacy": "سياسة الخصوصية",
+    "sitemap": "خريطة الموقع",
     "blog": "المدونة",
     "climatisation": "التكييف",
     "ventilation": "التهوية",
@@ -68,7 +70,10 @@
     "underfloor": "تدفئة أرضية",
     "hammam": "حمام بلدي",
     "airTreatment": "معالجة الهواء",
-    "navLabel": "Pages du site"
+    "navLabel": "صفحات الموقع",
+    "vrf": "تكييف VRF / DRV",
+    "contract": "عقد الصيانة",
+    "zones": "مناطق التدخل"
   },
   "images": {
     "hero": "أجواء سكنية من AEROVENTIS.",
@@ -238,7 +243,9 @@
     "serviceUnderfloor": "تدفئة أرضية",
     "servicePlumbing": "سباكة",
     "serviceHammam": "حمام بلدي",
-    "serviceMaintenance": "صيانة وخدمة ما بعد البيع"
+    "serviceMaintenance": "صيانة وخدمة ما بعد البيع",
+    "planButton": "اختيار ملف",
+    "planNone": "لم يتم اختيار أي ملف"
   },
   "Estimator": {
     "title": "صفوا مشروعكم",
@@ -596,7 +603,11 @@
     "linkArticle": "تحكّموا في مناخكم",
     "linkContact": "اتصال",
     "workVentilation": "التهوية",
-    "workInstall": "التركيب"
+    "workInstall": "التركيب",
+    "homeTopAlt": "الصفحة الرئيسية لـ AEROVENTIS: التنقل، وعنوان التميز التقني في خدمة الراحة، وبطاقات التكييف والتهوية والسباكة والصيانة، ومدن الدار البيضاء والرباط ومراكش. تقنيون أمام فيلا.",
+    "maintenanceLink": "صيانة التكييف في الدار البيضاء",
+    "contractTitle": "عقد الصيانة",
+    "contractBody": "تكييف ومضخة حرارية وتهوية وتدفئة أرضية وسباكة. زيارات حسب حاجتكم، بعرض سعر."
   },
   "portfolio": {
     "eyebrow": "صور الأشغال",
@@ -646,5 +657,18 @@
       "description": "المعدات والشبكات الهيدروليكية.",
       "alt": "معدات وأنابيب هيدروليكية في غرفة تقنية."
     }
+  },
+  "SiteMapPage": {
+    "metaTitle": "خريطة الموقع",
+    "metaDescription": "خريطة موقع AEROVENTIS: الرئيسية والخدمات والاتصال ومنطقة التدخل والإشعار القانوني وسياسة الخصوصية.",
+    "heading": "خريطة الموقع",
+    "intro": "اعثروا على جميع صفحات موقع AEROVENTIS.",
+    "linkHome": "الرئيسية",
+    "linkAbout": "من نحن",
+    "linkServices": "خدماتنا",
+    "linkCoverage": "منطقة التدخل",
+    "linkLegal": "إشعار قانوني",
+    "linkPrivacy": "سياسة الخصوصية",
+    "linkContact": "اتصل بنا"
   }
 }

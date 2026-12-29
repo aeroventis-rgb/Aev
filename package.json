@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "next lint",
     "analytics:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-lead-tracking.mjs",
+    "i18n:check": "node scripts/check-i18n.mjs",
     "seo:check": "node scripts/seo-check.mjs"
   },
   "dependencies": {
