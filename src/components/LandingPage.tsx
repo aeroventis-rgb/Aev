@@ -363,7 +363,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
         <ProjectEstimateCta className="border-b border-brand-navy/10" headingId="estimez-projet" />
 
         <div>
-        <section id="expertises" className="scroll-mt-36 relative z-20 mx-auto mt-4 max-w-7xl px-4 sm:-mt-4 sm:px-5 lg:-mt-12 lg:px-8">
+        <section id="expertises" className="scroll-mt-36 relative z-20 mx-auto mt-6 max-w-7xl px-4 sm:mt-8 sm:px-5 lg:px-8">
           <h2 className="sr-only">{tn("expertises")}</h2>
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-5">
             {featured.map((item) => {
