@@ -21,6 +21,7 @@ export const publishedBlogLocales: Record<string, readonly Locale[]> = {
   "climatiseur-ne-refroidit-plus": ["fr"],
   "contrat-maintenance-climatisation-marrakech": ["fr"],
   "depannage-climatisation-rabat": ["fr"],
+  "desenfumage-cage-escalier-immeuble-casablanca": ["fr"],
   "desenfumage-hotel-commerce-marrakech": ["fr"],
   "desenfumage-immeuble-parking-mohammedia": ["fr"],
   "desenfumage-parking-souterrain-residence-bouskoura": ["fr"],
