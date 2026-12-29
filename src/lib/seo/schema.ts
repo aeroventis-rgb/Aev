@@ -167,6 +167,24 @@ export function faqJsonLd(faqs: readonly { question: string; answer: string }[])
   };
 }
 
+export function videoJsonLd(input: {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  contentUrl: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: input.thumbnailUrl,
+    uploadDate: input.uploadDate,
+    contentUrl: input.contentUrl,
+  };
+}
+
 export function breadcrumbJsonLd(items: readonly { name: string; url: string }[]): Record<string, unknown> {
   return {
     "@context": "https://schema.org",

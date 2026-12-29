@@ -3,10 +3,16 @@ import { notFound } from "next/navigation";
 import { ServiceLandingView } from "@/components/landings/ServiceLandingView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { isLocale } from "@/lib/routes";
+import {
+  GAINABLE_VIDEO_COPY,
+  GAINABLE_VIDEO_POSTER,
+  GAINABLE_VIDEO_SRC,
+  GAINABLE_VIDEO_UPLOAD_DATE,
+} from "@/lib/landings/gainable-video";
 import { getLandingPage, getLandingPages } from "@/lib/landings/pages";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { areaBusinessJsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo/schema";
-import { absoluteUrl } from "@/lib/site";
+import { areaBusinessJsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd, videoJsonLd } from "@/lib/seo/schema";
+import { absoluteAsset, absoluteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -66,6 +72,17 @@ export default async function LandingRoute({ params }: Props) {
             : []),
           faqJsonLd(page.faqs),
           breadcrumbJsonLd(crumbs),
+          ...(page.slug === "climatisation-gainable"
+            ? [
+                videoJsonLd({
+                  name: GAINABLE_VIDEO_COPY[locale].heading,
+                  description: GAINABLE_VIDEO_COPY[locale].description,
+                  thumbnailUrl: absoluteAsset(GAINABLE_VIDEO_POSTER),
+                  uploadDate: GAINABLE_VIDEO_UPLOAD_DATE,
+                  contentUrl: absoluteAsset(GAINABLE_VIDEO_SRC),
+                }),
+              ]
+            : []),
         ]}
       />
       <ServiceLandingView page={page} />
