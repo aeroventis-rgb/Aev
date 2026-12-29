@@ -9,6 +9,15 @@ export const QR_CONTACT_URL = WHATSAPP_URL;
 /** Official lockup: AV monogram, wordmark, motto, and the four highlighted trades. */
 export const BRAND_LOGO_SRC = "/aeroventis-logo.png";
 
+/**
+ * Horizontal header lockup cropped from the official file above:
+ * AV mark, AEROVENTIS wordmark, « CLIMATISATION & VENTILATION », and « MAÎTRISEZ VOTRE CLIMAT. ».
+ * The four trade icons stay on the square lockup; they are unreadable at header size.
+ */
+export const BRAND_HEADER_LOGO_SRC = "/aeroventis-logo-horizontal.png";
+export const BRAND_HEADER_LOGO_WIDTH = 1736;
+export const BRAND_HEADER_LOGO_HEIGHT = 295;
+
 /** Same official file in the hero panel. The wider offer (extraction, désenfumage, plomberie) is in the page copy. */
 export const BRAND_HERO_POSTER_SRC = "/aeroventis-logo.png";
 

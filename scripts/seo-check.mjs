@@ -252,10 +252,11 @@ async function main() {
 
     const home = pages.get(`${site}/fr`) ? await request(`${origin}/fr`) : null;
     if (home) {
-      const image = [...home.body.matchAll(/\/_next\/image\?[^"'\s]+/g)]
-        .map((match) => match[0].replaceAll("&amp;", "&"))
-        .find((src) => decodeURIComponent(src).includes("aeroventis-logo.png"));
-      if (!image) fail("homepage does not render the official logo through next/image");
+      const images = [...home.body.matchAll(/\/_next\/image\?[^"'\s]+/g)].map((match) =>
+        match[0].replaceAll("&amp;", "&"),
+      );
+      const image = images.find((src) => decodeURIComponent(src).includes("aeroventis-logo-horizontal.png"));
+      if (!image) fail("homepage does not render the official header logo through next/image");
       else {
         const optimized = await request(`${origin}${image}`, {
           headers: { accept: "image/avif,image/webp,image/apng,*/*;q=0.8" },
@@ -265,9 +266,12 @@ async function main() {
           fail(`logo optimizer returned ${optimized.status} ${type}`);
         }
       }
+      if (!images.some((src) => decodeURIComponent(src).includes("aeroventis-logo.png"))) {
+        fail("homepage does not render the official square logo through next/image");
+      }
       const logoPreload = [...home.body.matchAll(/<link\b[^>]*>/gi)].some((match) => {
         const tag = match[0];
-        return /rel="preload"/i.test(tag) && /aeroventis-logo\.png/i.test(tag);
+        return /rel="preload"/i.test(tag) && /aeroventis-logo-horizontal\.png/i.test(tag);
       });
       if (!logoPreload) fail("homepage logo is not preloaded by next/image priority");
     }
