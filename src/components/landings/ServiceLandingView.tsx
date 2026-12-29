@@ -2,11 +2,13 @@ import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BrandSlide } from "@/components/BrandSlide";
+import { GainablePromoVideo } from "@/components/landings/GainablePromoVideo";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { quoteServiceFor } from "@/lib/quote";
 import { comparisonRowsFor } from "@/lib/landings/shared";
@@ -196,6 +198,10 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
                 </ul>
               ) : null}
             </div>
+          ) : null}
+
+          {page.slug === "climatisation-gainable" ? (
+            <GainablePromoVideo locale={locale as Locale} />
           ) : null}
 
           <section className="mt-10" aria-labelledby="services-heading">
