@@ -128,7 +128,6 @@ export function SiteNav() {
     },
     { key: "news", label: tn("news"), href: "/blog", active: pathname === "/blog" || pathname.startsWith("/blog/") },
     { key: "contact", label: tn("contact"), href: "/contact", active: pathname === "/contact" },
-    { key: "describe", label: tn("describeProject"), href: "/estimateur", active: pathname === "/estimateur" },
   ];
 
   function goToQuote(event: MouseEvent<HTMLAnchorElement>) {
@@ -242,6 +241,13 @@ export function SiteNav() {
           </nav>
 
           <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
+            <Link
+              href="/estimateur"
+              aria-current={pathname === "/estimateur" ? "page" : undefined}
+              className="hidden min-h-11 items-center whitespace-nowrap rounded-full border border-brand-navy bg-white px-3 text-sm font-semibold text-brand-navy transition hover:border-brand-blue hover:text-brand-blue md:inline-flex xl:px-3.5"
+            >
+              {tn("describeProject")}
+            </Link>
             <Link
               href={pathname === "/" ? { pathname: "/", hash: "devis" } : "/contact#devis"}
               onClick={goToQuote}
