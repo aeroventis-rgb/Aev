@@ -128,6 +128,15 @@ function assertLanding(page: LandingPage) {
     if (page.gallery && copy.galleryAlts?.length !== page.gallery.length) {
       throw new Error(`Landing ${page.slug} ${locale} gallery alts do not match the photos`);
     }
+    if (page.processTitles && copy.processTitles?.length !== page.processTitles.length) {
+      throw new Error(`Landing ${page.slug} ${locale} process titles do not match the French page`);
+    }
+    if (page.sections && copy.sections?.length !== page.sections.length) {
+      throw new Error(`Landing ${page.slug} ${locale} is missing translated sections`);
+    }
+    if (page.cta && !copy.cta) {
+      throw new Error(`Landing ${page.slug} ${locale} is missing a translated call to action`);
+    }
     assertShape(`${page.slug}:${locale}`, {
       ...copy,
       imageAlt: copy.image?.alt,
@@ -135,7 +144,18 @@ function assertLanding(page: LandingPage) {
       showHvacComparison: page.showHvacComparison,
       localFit: copy.localFit ?? page.localFit,
       points: copy.points ?? page.points,
-      extra: copy.galleryAlts ? [...copy.galleryAlts] : [],
+      extra: [
+        ...(copy.galleryAlts ?? []),
+        ...(copy.processTitles ?? []),
+        ...(copy.cta ? [copy.cta.title, copy.cta.body, copy.cta.whatsapp] : []),
+        ...(copy.sections ?? []).flatMap((section) => [
+          section.heading,
+          ...(section.intro ? [section.intro] : []),
+          ...(section.paragraphs ?? []),
+          ...(section.items ?? []).flatMap((item) => [item.title, item.body]),
+          ...(section.links ?? []).map((item) => item.label),
+        ]),
+      ],
     });
   }
 }
@@ -173,6 +193,9 @@ function presentLanding(page: LandingPage, locale: Locale): LandingPage {
     faqs: copy.faqs,
     links: copy.links,
     breadcrumbs: copy.breadcrumbs,
+    processTitles: copy.processTitles ?? page.processTitles,
+    sections: copy.sections ?? page.sections,
+    cta: copy.cta ?? page.cta,
   };
 }
 

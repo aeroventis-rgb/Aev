@@ -155,6 +155,44 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
         ...sharedEn,
       ],
       breadcrumbs: [homeEn, servicesEn, climEn, { name: "Air conditioning in Casablanca" }],
+      sections: [
+        {
+          heading: "Districts and nearby areas",
+          items: [
+            {
+              title: "Anfa and Californie",
+              body: "Tight buildings and houses. The building rules and the ceiling height decide between a split and a ducted system.",
+            },
+            {
+              title: "Ain Diab",
+              body: "Salt from the corniche settles on the outdoor unit. Shelter and washing are part of the siting.",
+            },
+            {
+              title: "Bouskoura",
+              body: "Drier villas to the southwest. Garden or building-site dust clogs the filters.",
+            },
+            {
+              title: "Tamaris",
+              body: "Villas toward Dar Bouazza, facing wind and sea air. The outdoor unit must stay reachable for washing.",
+            },
+            {
+              title: "Mohammedia",
+              body: "Homes and premises on the coast toward Rabat. Humid air fills the condensate trays.",
+            },
+          ],
+          links: [
+            link("/climatisation-bouskoura", "Air conditioning in Bouskoura"),
+            link("/climatisation-tamaris", "Air conditioning in Tamaris"),
+            link("/climatisation-mohammedia", "Air conditioning in Mohammedia"),
+          ],
+        },
+        {
+          heading: "Why AEROVENTIS",
+          paragraphs: [
+            "AEROVENTIS has been working since 2017. The visit, the study and the quote come before the installation.",
+          ],
+        },
+      ],
     },
     {
       title: "تكييف الدار البيضاء: سبليت وVRF",
@@ -268,6 +306,44 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
         ...sharedAr,
       ],
       breadcrumbs: [homeAr, servicesAr, climAr, { name: "التكييف في الدار البيضاء" }],
+      sections: [
+        {
+          heading: "الأحياء والمناطق المجاورة",
+          items: [
+            {
+              title: "أنفا وكاليفورنيا",
+              body: "عمارات ومنازل متلاصقة. نظام العمارة وارتفاع السقف يحسمان بين السبليت والقنوات.",
+            },
+            {
+              title: "عين الذئاب",
+              body: "ملح الكورنيش يترسب على الوحدة الخارجية. الحماية والغسل جزء من اختيار الموضع.",
+            },
+            {
+              title: "بوسكورة",
+              body: "فيلات أكثر جفافاً في الجنوب الغربي. غبار الحديقة أو الورشة يسد الفلاتر.",
+            },
+            {
+              title: "تماريس",
+              body: "فيلات جهة دار بوعزة، أمام الريح والهواء البحري. يجب أن تبقى الوحدة قابلة للغسل.",
+            },
+            {
+              title: "المحمدية",
+              body: "مساكن ومحلات على الساحل نحو الرباط. الهواء الرطب يملأ أحواض التكاثف.",
+            },
+          ],
+          links: [
+            link("/climatisation-bouskoura", "التكييف في بوسكورة"),
+            link("/climatisation-tamaris", "التكييف في تماريس"),
+            link("/climatisation-mohammedia", "التكييف في المحمدية"),
+          ],
+        },
+        {
+          heading: "لماذا AEROVENTIS",
+          paragraphs: [
+            "تعمل AEROVENTIS منذ 2017. الزيارة والدراسة وعرض السعر تسبق التركيب.",
+          ],
+        },
+      ],
     }
   ),
 

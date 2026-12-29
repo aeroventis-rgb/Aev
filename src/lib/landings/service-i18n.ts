@@ -688,6 +688,11 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         { href: "/contact", label: "Contact" },
       ],
       breadcrumbs: [homeEn, acEn, { name: "VRF air conditioning" }],
+      cta: {
+        title: "Quote on WhatsApp",
+        body: "No price is shown. Write to 06 60 98 96 98 with the city, the building and a rough number of rooms. The quote follows the visit.",
+        whatsapp: "Quote on WhatsApp",
+      },
     },
     ar: {
       title: "تكييف VRF في المغرب",
@@ -802,6 +807,11 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         { href: "/contact", label: "اتصل بنا" },
       ],
       breadcrumbs: [homeAr, acAr, { name: "تكييف VRF" }],
+      cta: {
+        title: "عرض سعر على واتساب",
+        body: "لا يُعرض أي سعر. اكتبوا على 06 60 98 96 98: المدينة والمبنى وفكرة عن عدد المحلات. عرض السعر يتبع الزيارة.",
+        whatsapp: "عرض سعر على واتساب",
+      },
     },
   },
 
@@ -934,6 +944,12 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         { href: "/plomberie-zenata", label: "Plumbing in Zenata" },
       ],
       breadcrumbs: [homeEn, servicesEn, { name: "Maintenance contract" }],
+      processTitles: ["First contact", "Visit and diagnosis", "Quote fitted to the site", "Planned visits"],
+      cta: {
+        title: "Personal quote via WhatsApp",
+        body: "No rate is shown. Write to 06 60 98 96 98 with the city, the building and the equipment. The number of visits is set on the quote, according to your needs.",
+        whatsapp: "Personal quote via WhatsApp",
+      },
     },
     ar: {
       title: "عقد صيانة التكييف والسباكة",
@@ -1063,6 +1079,12 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         { href: "/plomberie-zenata", label: "السباكة في زناتة" },
       ],
       breadcrumbs: [homeAr, servicesAr, { name: "عقد الصيانة" }],
+      processTitles: ["أول تواصل", "زيارة وتشخيص", "عرض سعر مناسب", "زيارات مخططة"],
+      cta: {
+        title: "عرض سعر مخصص عبر واتساب",
+        body: "لا تُعرض أي تعرفة. اكتبوا على 06 60 98 96 98 مع المدينة والمبنى والتجهيزات. عدد الزيارات يُحدد في عرض السعر حسب حاجتكم.",
+        whatsapp: "عرض سعر مخصص عبر واتساب",
+      },
     },
   },
 
@@ -1180,6 +1202,95 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         { href: "/contact", label: "Contact" },
       ],
       breadcrumbs: [homeEn, servicesEn, { name: "AC maintenance in Casablanca" }],
+      processTitles: ["Message", "Visit", "Report", "Next step"],
+      sections: [
+        {
+          heading: "Signs that an air conditioner needs maintenance",
+          intro:
+            "These signs are not a diagnosis. They mean a visit is useful, rather than waiting for a breakdown in the heat.",
+          items: [
+            {
+              title: "Less cold air",
+              body: "The airflow weakens or stays lukewarm, even though the filters have just been rinsed and cooling mode is selected.",
+            },
+            {
+              title: "Water dripping",
+              body: "Drops under the indoor unit, or a stain on a neighbour's ceiling. The condensate tray or pipe is often the cause.",
+            },
+            {
+              title: "Smell or noise",
+              body: "A smell at start-up, a new noise, or an outdoor unit that vibrates. Switch the unit off and have it checked.",
+            },
+            {
+              title: "Frost",
+              body: "Frost on the lines in cooling mode. Stop cooling and let it thaw. If frost returns, a check is needed, not a routine top-up.",
+            },
+          ],
+        },
+        {
+          heading: "Split, ducted, cassette and VRF",
+          intro:
+            "The visit changes with the unit. A ceiling is not opened to reach a filter that has no hatch.",
+          items: [
+            {
+              title: "Split and multi-split",
+              body: "Filters sit on the front of the wall unit, and the fan is reachable. The outdoor unit is often on a facade, in a courtyard or on a roof. In a building, the manager must allow access for washing.",
+            },
+            {
+              title: "Ducted",
+              body: "The filter is behind a hatch. Outlets and the return add to the unit. Without a hatch planned at installation, maintenance means opening the ceiling.",
+            },
+            {
+              title: "Cassette",
+              body: "The unit sits in the ceiling of a room, shop or office. The filter and tray are checked through the cassette face, if it opens.",
+            },
+            {
+              title: "VRF",
+              body: "Several indoor units share a variable-flow refrigerant circuit. The check takes longer. It is arranged with the building or floor manager.",
+            },
+          ],
+        },
+        {
+          heading: "Maintenance contract or one visit",
+          paragraphs: [
+            "A single visit suits a check before summer, or after a sign: smell, drips, lukewarm air. You write, the visit takes place, and the report says what was done.",
+            "A maintenance contract plans visits through the year. It can cover air conditioning and other equipment, in Casablanca as in other cities. The number of visits and the scope are set on a quote. No rate is shown here. The contract does not repeat the detail of this page.",
+          ],
+          links: [{ href: "/contrat-entretien", label: "Maintenance contract" }],
+        },
+        {
+          heading: "Casablanca and nearby areas",
+          intro:
+            "The visit covers Casablanca and nearby areas where AEROVENTIS already travels. The climate is not the same from one end to the other.",
+          items: [
+            {
+              title: "Casablanca",
+              body: "Buildings, apartments and houses, from the coast inland. Access to the outdoor unit and condensate water open the visit.",
+            },
+            {
+              title: "Bouskoura",
+              body: "Villas and gardens. Dust clogs the filters. The outdoor unit is often at ground level, easier to wash if it is not enclosed.",
+            },
+            {
+              title: "Mohammedia",
+              body: "Coastal air, close to Casablanca. The same attention to salt on the outdoor coil and to condensate trays.",
+            },
+            {
+              title: "Tamaris",
+              body: "Villas near the sea. The outdoor unit must stay reachable for washing, sheltered from direct spray when the site allows it.",
+            },
+            {
+              title: "Zenata",
+              body: "Recent houses and premises. While the district is still being built, site dust loads the filters faster.",
+            },
+          ],
+        },
+      ],
+      cta: {
+        title: "Ask for a visit on WhatsApp",
+        body: "No rate is shown. The button opens the conversation at 06 60 98 96 98. Give the area, the home and the unit: split, ducted, cassette or VRF.",
+        whatsapp: "Message on WhatsApp",
+      },
     },
     ar: {
       title: "صيانة التكييف في الدار البيضاء",
@@ -1293,6 +1404,95 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         { href: "/contact", label: "اتصل بنا" },
       ],
       breadcrumbs: [homeAr, servicesAr, { name: "صيانة التكييف في الدار البيضاء" }],
+      processTitles: ["رسالة", "زيارة", "تقرير", "المتابعة"],
+      sections: [
+        {
+          heading: "علامات تدل على حاجة المكيف إلى صيانة",
+          intro:
+            "هذه العلامات ليست تشخيصاً. تعني أن الزيارة مفيدة، بدل انتظار عطل في الحر.",
+          items: [
+            {
+              title: "هواء أقل برودة",
+              body: "يضعف الدفع أو يبقى فاتراً، رغم غسل الفلاتر واختيار وضع التبريد.",
+            },
+            {
+              title: "ماء يتساقط",
+              body: "قطرات تحت الوحدة الداخلية، أو بقعة في سقف الجار. الحوض أو أنبوب التكاثف غالباً هو السبب.",
+            },
+            {
+              title: "رائحة أو ضجيج",
+              body: "رائحة عند التشغيل، أو صوت جديد، أو وحدة خارجية تهتز. أوقفوا الجهاز واطلبوا فحصه.",
+            },
+            {
+              title: "صقيع",
+              body: "صقيع على الوصلات في وضع التبريد. أوقفوا التبريد واتركوه يذوب. إذا عاد الصقيع يلزم فحص، لا تعبئة روتينية.",
+            },
+          ],
+        },
+        {
+          heading: "سبليت وقنوات وكاسيت وVRF",
+          intro:
+            "تتغير الزيارة حسب الجهاز. لا يُفتح سقف للوصول إلى فلتر بلا فتحة.",
+          items: [
+            {
+              title: "سبليت ومتعدد",
+              body: "الفلاتر في واجهة الوحدة الجدارية، والمروحة في المتناول. الوحدة الخارجية غالباً على الواجهة أو في فناء أو على السطح. في العمارة يجب أن يسمح المدير بالوصول للغسل.",
+            },
+            {
+              title: "قنوات",
+              body: "الفلتر خلف فتحة. تُضاف الفتحات والراجع إلى الوحدة. من دون فتحة عند التركيب تصبح الصيانة فتحاً للسقف.",
+            },
+            {
+              title: "كاسيت",
+              body: "الوحدة في سقف محل أو متجر أو مكتب. يُفحص الفلتر والحوض من واجهة الكاسيت إذا كانت تُفتح.",
+            },
+            {
+              title: "VRF",
+              body: "عدة وحدات داخلية تشترك في دائرة تبريد بتدفق متغير. الفحص أطول. يُرتَّب مع مدير العمارة أو الطابق.",
+            },
+          ],
+        },
+        {
+          heading: "عقد صيانة أو زيارة ظرفية",
+          paragraphs: [
+            "تكفي زيارة ظرفية لفحص قبل الصيف أو بعد علامة: رائحة أو قطرات أو هواء فاتر. تكتبون، تتم الزيارة، ويقول التقرير ما أُنجز.",
+            "عقد الصيانة يخطط زيارات خلال السنة. يمكن أن يشمل التكييف وتجهيزات أخرى، في الدار البيضاء كما في مدن أخرى. عدد الزيارات والنطاق يُحددان في عرض السعر. لا تُعرض أي تعرفة هنا. العقد لا يعيد تفصيل هذه الصفحة.",
+          ],
+          links: [{ href: "/contrat-entretien", label: "عقد الصيانة" }],
+        },
+        {
+          heading: "الدار البيضاء والقطاعات المجاورة",
+          intro:
+            "تغطي الزيارة الدار البيضاء والقطاعات القريبة التي تنتقل إليها AEROVENTIS أصلاً. المناخ ليس واحداً من طرف إلى آخر.",
+          items: [
+            {
+              title: "الدار البيضاء",
+              body: "عمارات وشقق ومنازل، من الساحل نحو الداخل. الوصول إلى الوحدة وماء التكاثف يفتتحان الزيارة.",
+            },
+            {
+              title: "بوسكورة",
+              body: "فيلات وحدائق. الغبار يسد الفلاتر. الوحدة الخارجية غالباً على الأرض، وأسهل للغسل إن لم تكن محصورة.",
+            },
+            {
+              title: "المحمدية",
+              body: "هواء ساحلي قريب من الدار البيضاء. الانتباه نفسه للملح على الملف الخارجي ولأحواض التكاثف.",
+            },
+            {
+              title: "تماريس",
+              body: "فيلات قرب البحر. يجب أن تبقى الوحدة قابلة للغسل، ومحمية من الرذاذ المباشر عندما يسمح الموضع.",
+            },
+            {
+              title: "زناتة",
+              body: "منازل ومحلات حديثة. ما دام الحي قيد البناء، غبار الورشة يحمّل الفلاتر أسرع.",
+            },
+          ],
+        },
+      ],
+      cta: {
+        title: "طلب زيارة على واتساب",
+        body: "لا تُعرض أي تعرفة. الزر يفتح المحادثة على 06 60 98 96 98. حددوا القطاع والمسكن والجهاز: سبليت أو قنوات أو كاسيت أو VRF.",
+        whatsapp: "راسلنا على واتساب",
+      },
     },
   },
 };

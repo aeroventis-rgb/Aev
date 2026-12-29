@@ -41,6 +41,9 @@ export type LandingTranslation = {
   faqs: readonly { question: string; answer: string }[];
   links: readonly LandingLink[];
   breadcrumbs: readonly Crumb[];
+  processTitles?: readonly string[];
+  sections?: readonly LandingSection[];
+  cta?: { title: string; body: string; whatsapp: string };
 };
 
 export type LandingPage = {
