@@ -29,11 +29,11 @@ import {
   Wind,
   Wrench,
 } from "lucide-react";
-import { FrenchHomeTop } from "@/components/FrenchHomeTop";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
 import { PartnerLogos } from "@/components/PartnerLogos";
 import { BRAND_LOGO_SRC, CONTACT_EMAIL, HOME_ILLUSTRATIONS, IMAGES, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
+import { BUSINESS_ADDRESS_LINE } from "@/lib/seo/profile";
 import type { Locale } from "@/i18n/routing";
 import { localesForPath } from "@/lib/routes";
 
@@ -104,22 +104,22 @@ function CitySkyline() {
 }
 
 function ProjectEstimateCta({ className, headingId }: { className?: string; headingId: string }) {
+  const te = useTranslations("Estimator");
+  const tn = useTranslations("nav");
   return (
     <section className={className} aria-labelledby={headingId}>
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-5 lg:px-8">
         <div className="min-w-0">
           <h2 id={headingId} className="text-lg font-semibold text-brand-navy sm:text-xl">
-            Estimez votre projet
+            {te("title")}
           </h2>
-          <p className="mt-1 text-sm leading-relaxed text-brand-navy/80">
-            Votre projet en 30 secondes. Le bien, la ville, le besoin.
-          </p>
+          <p className="mt-1 text-sm leading-relaxed text-brand-navy/80">{te("metaDescription")}</p>
         </div>
         <Link
           href="/estimateur"
           className="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-brand-navy px-6 text-base font-semibold text-white transition hover:bg-brand-blue"
         >
-          Commencer
+          {tn("describeProject")}
         </Link>
       </div>
     </section>
@@ -147,6 +147,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
   const tf = useTranslations("footer");
   const ti = useTranslations("images");
   const tp = useTranslations("portfolio");
+  const te = useTranslations("Estimator");
   const locale = useLocale() as Locale;
   const planUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(t("planMessage"))}`;
 
@@ -159,7 +160,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
     { href: "/contact", label: t("linkContact") },
     ...(locale === "fr"
       ? [
-          { href: "/estimateur", label: "Estimez votre projet" },
+          { href: "/estimateur", label: te("title") },
           { href: "/entretien-climatisation-casablanca", label: t("maintenanceLink") },
           { href: "/contrat-entretien", label: tf("contract") },
         ]
@@ -242,7 +243,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
     { label: tn("about"), href: serviceHref(locale, "/qui-sommes-nous") ?? ({ pathname: "/", hash: "a-propos" } as const) },
     { label: tn("coverage"), href: serviceHref(locale, "/zone-intervention") ?? ({ pathname: "/", hash: "zone" } as const) },
     { label: tn("contact"), href: "/contact" as const },
-    ...(locale === "fr" ? [{ label: "Estimez votre projet", href: "/estimateur" as const }] : []),
+    { label: te("title"), href: "/estimateur" as const },
     { label: tf("blog"), href: "/blog" as const },
   ];
 
@@ -261,8 +262,8 @@ export function LandingPage({ contactQrDataUrl }: Props) {
 
   const footerServices = [
     { label: tf("climatisation"), href: "/climatisation" },
-    ...(locale === "fr" ? [{ label: tf("vrf"), href: "/climatisation-vrf" }] : []),
-    ...(locale === "fr" ? [{ label: "Cassette", href: "/climatisation-cassette" }] : []),
+    { label: tf("vrf"), href: "/climatisation-vrf" },
+    { label: locale === "fr" ? "Cassette" : t("cassetteTitle"), href: "/climatisation-cassette" },
     { label: tf("ventilation"), href: "/ventilation" },
     { label: tf("extraction"), href: "/extraction" },
     { label: tf("smoke"), href: "/desenfumage" },
@@ -271,32 +272,29 @@ export function LandingPage({ contactQrDataUrl }: Props) {
     { label: tf("underfloor"), href: "/chauffage-au-sol" },
     { label: tf("hammam"), href: "/hammam-beldi" },
     { label: tf("airTreatment"), href: "/traitement-air" },
-    { label: locale === "fr" ? "Froid commercial" : t("coolingTitle"), href: locale === "fr" ? "/froid-commercial" : null },
+    { label: locale === "fr" ? "Froid commercial" : t("coolingTitle"), href: "/froid-commercial" },
     {
       label: locale === "fr" ? t("maintenanceLink") : t("maintenanceTitle"),
       href: "/entretien-climatisation-casablanca",
     },
-    ...(locale === "fr" ? [{ label: tf("contract"), href: "/contrat-entretien" }] : []),
+    { label: tf("contract"), href: "/contrat-entretien" },
   ];
 
-  const Heading = locale === "fr" ? "p" : "h1";
+  const Heading = "h1";
 
   return (
     <div className="min-h-screen bg-white text-brand-ink">
-      <div className={locale === "fr" ? "md:hidden" : undefined}>
-        <SiteNav />
-      </div>
+      <SiteNav />
 
       <main id="main-content">
-        {locale === "fr" ? <FrenchHomeTop /> : null}
-        <div className={locale === "fr" ? "md:hidden" : undefined}>
+        <div>
         <section className="relative overflow-hidden bg-white">
           <div className="relative z-10 mx-auto max-w-7xl px-4 pb-1 pt-4 sm:px-5 sm:pb-2 sm:pt-5 lg:px-8 lg:pb-16 lg:pt-6">
             <div className="max-w-xl lg:max-w-[34rem] xl:max-w-[40rem]">
               <p className="text-[10px] font-semibold uppercase leading-snug tracking-[0.14em] text-brand-blue sm:text-[11px] sm:tracking-[0.18em] lg:text-xs">
                 {t("heroEyebrow")}
               </p>
-              <Heading className="mt-2 text-brand-navy" {...(locale === "fr" ? { "aria-hidden": true as const } : {})}>
+              <Heading className="mt-2 text-brand-navy">
                 <span className="block text-[1.7rem] font-extrabold leading-[1.12] tracking-tight sm:text-[2.05rem] sm:leading-[1.05] lg:text-[2.35rem] xl:text-[2.65rem]">
                   <span className="block xl:whitespace-nowrap">{t("heroLine1")} </span>
                   <span className="block xl:whitespace-nowrap">
@@ -362,9 +360,9 @@ export function LandingPage({ contactQrDataUrl }: Props) {
         </section>
         </div>
 
-        {locale === "fr" ? <ProjectEstimateCta className="border-b border-brand-navy/10" headingId="estimez-projet" /> : null}
+        <ProjectEstimateCta className="border-b border-brand-navy/10" headingId="estimez-projet" />
 
-        <div className={locale === "fr" ? "md:hidden" : undefined}>
+        <div>
         <section id="expertises" className="scroll-mt-36 relative z-20 mx-auto mt-4 max-w-7xl px-4 sm:-mt-4 sm:px-5 lg:-mt-12 lg:px-8">
           <h2 className="sr-only">{tn("expertises")}</h2>
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-5">
@@ -449,7 +447,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
           <h2 className="text-center text-2xl font-semibold tracking-tight text-brand-navy md:text-3xl">{t("solutionsTitle")}</h2>
           <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-3">
             {solutions.map(({ key, href, Icon }) => {
-              if (key === "contract" && locale !== "fr") return null;
+              if (key === "contract" && !serviceHref(locale, "/contrat-entretien")) return null;
               const page = serviceHref(locale, href);
               return (
                 <article key={key} className="flex min-w-0 items-start gap-3 rounded-xl border border-[#e6eef6] bg-white px-3 py-3">
@@ -553,6 +551,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
                         src={shot.src}
                         alt={tp(`${shot.key}.alt`)}
                         fill
+                        loading="lazy"
                         className="object-cover"
                         sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
                       />
@@ -672,6 +671,7 @@ export function LandingPage({ contactQrDataUrl }: Props) {
                     {t("whatsapp")}
                   </a>
                 </li>
+                <li>{BUSINESS_ADDRESS_LINE}</li>
                 <li>{t("footerCity")}</li>
                 <li>{t("footerAlso")}</li>
                 <li>{t("footerHours")}</li>

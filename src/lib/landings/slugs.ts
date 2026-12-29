@@ -57,71 +57,71 @@ export function cityServiceSlug(service: ServiceId, city: CityId): string {
 }
 
 export const LANDING_ROUTES: readonly LandingRoute[] = [
-  { slug: "climatisation", locales: ["fr"], label: "Climatisation au Maroc", priority: 0.85 },
+  { slug: "climatisation", locales: ["fr", "en", "ar"], label: "Climatisation au Maroc", priority: 0.85 },
   {
     slug: "climatisation-gainable",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Climatisation gainable",
     priority: 0.85,
   },
   {
     slug: "climatisation-vrf",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Climatisation VRF / DRV",
     priority: 0.84,
   },
   {
     slug: "climatisation-cassette",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Climatisation cassette",
     priority: 0.84,
   },
   {
     slug: "froid-commercial",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Froid commercial",
     priority: 0.84,
   },
   {
     slug: "climatisation-casablanca",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Climatisation Casablanca",
     priority: 0.8,
   },
   {
     slug: "climatisation-gainable-casablanca",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Climatisation gainable Casablanca",
     priority: 0.8,
   },
   {
     slug: "climatisation-rabat",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Climatisation Rabat",
     priority: 0.8,
   },
   {
     slug: "climatisation-marrakech",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Climatisation Marrakech",
     priority: 0.8,
   },
   {
     slug: "entretien-climatisation-casablanca",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Entretien climatisation Casablanca",
     priority: 0.8,
   },
   {
     slug: "contrat-entretien",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     label: "Contrat d'entretien",
     priority: 0.82,
   },
-  { slug: "ventilation", locales: ["fr"], label: "Ventilation", priority: 0.85 },
-  { slug: "plomberie", locales: ["fr"], label: "Plomberie", priority: 0.85 },
-  { slug: "extraction", locales: ["fr"], label: "Extraction d'air", priority: 0.82 },
-  { slug: "desenfumage", locales: ["fr"], label: "Désenfumage", priority: 0.82 },
+  { slug: "ventilation", locales: ["fr", "en", "ar"], label: "Ventilation", priority: 0.85 },
+  { slug: "plomberie", locales: ["fr", "en", "ar"], label: "Plomberie", priority: 0.85 },
+  { slug: "extraction", locales: ["fr", "en", "ar"], label: "Extraction d'air", priority: 0.82 },
+  { slug: "desenfumage", locales: ["fr", "en", "ar"], label: "Désenfumage", priority: 0.82 },
   {
     slug: "pompe-a-chaleur-air-eau",
     locales: ["fr", "en", "ar"],
@@ -149,7 +149,7 @@ export const LANDING_ROUTES: readonly LandingRoute[] = [
   ...(["mohammedia", "bouskoura", "tamaris", "zenata"] as const).map(
     (city): LandingRoute => ({
       slug: `climatisation-${city}`,
-      locales: ["fr"],
+      locales: ["fr", "en", "ar"],
       label: `Climatisation ${AREA_LABEL[city]}`,
       priority: 0.78,
     })
@@ -157,13 +157,13 @@ export const LANDING_ROUTES: readonly LandingRoute[] = [
   ...CITY_IDS.flatMap((city): LandingRoute[] => [
     {
       slug: `ventilation-${city}`,
-      locales: ["fr"],
+      locales: ["fr", "en", "ar"],
       label: `Ventilation ${AREA_LABEL[city]}`,
       priority: 0.74,
     },
     {
       slug: `plomberie-${city}`,
-      locales: ["fr"],
+      locales: ["fr", "en", "ar"],
       label: `Plomberie ${AREA_LABEL[city]}`,
       priority: city === "casablanca" || city === "rabat" || city === "marrakech" ? 0.8 : 0.74,
     },

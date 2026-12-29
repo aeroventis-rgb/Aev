@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { LegalPageShell } from "@/components/LegalPageShell";
-import { frenchPageMetadata } from "@/lib/french-page-metadata";
+import type { Locale } from "@/i18n/routing";
+import { localePageMetadata } from "@/lib/locale-page-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== "fr") notFound();
-  const t = await getTranslations({ locale: "fr", namespace: "Coverage" });
-  return frenchPageMetadata("/zone-intervention", t("metaTitle"), t("metaDescription"));
+  const loc = locale as Locale;
+  const t = await getTranslations({ locale: loc, namespace: "Coverage" });
+  return localePageMetadata(loc, "/zone-intervention", t("metaTitle"), t("metaDescription"));
 }
 
 export default async function ZoneInterventionPage({ params }: Props) {
   const { locale } = await params;
-  if (locale !== "fr") notFound();
+  const t = await getTranslations({ locale, namespace: "Coverage" });
   return (
     <LegalPageShell
       pathname="/zone-intervention"
@@ -25,14 +25,14 @@ export default async function ZoneInterventionPage({ params }: Props) {
           titleKey: "casaTitle",
           bodyKey: "casaBody",
           links: [
-            { href: "/climatisation-casablanca", label: "Climatisation à Casablanca" },
-            { href: "/plomberie-casablanca", label: "Plombier à Casablanca" },
+            { href: "/climatisation-casablanca", label: t("climCasa") },
+            { href: "/plomberie-casablanca", label: t("plombCasa") },
           ],
         },
         {
           titleKey: "mohammediaTitle",
           bodyKey: "mohammediaBody",
-          links: [{ href: "/climatisation-mohammedia", label: "Climatisation à Mohammedia" }],
+          links: [{ href: "/climatisation-mohammedia", label: t("climMohammedia") }],
         },
         { titleKey: "bouskouraTitle", bodyKey: "bouskouraBody", href: "/climatisation-bouskoura" },
         { titleKey: "tamarisTitle", bodyKey: "tamarisBody", href: "/climatisation-tamaris" },
@@ -41,16 +41,16 @@ export default async function ZoneInterventionPage({ params }: Props) {
           titleKey: "rabatTitle",
           bodyKey: "rabatBody",
           links: [
-            { href: "/climatisation-rabat", label: "Climatisation à Rabat" },
-            { href: "/plomberie-rabat", label: "Plombier à Rabat" },
+            { href: "/climatisation-rabat", label: t("climRabat") },
+            { href: "/plomberie-rabat", label: t("plombRabat") },
           ],
         },
         {
           titleKey: "marrakechTitle",
           bodyKey: "marrakechBody",
           links: [
-            { href: "/climatisation-marrakech", label: "Climatisation à Marrakech" },
-            { href: "/plomberie-marrakech", label: "Plombier à Marrakech" },
+            { href: "/climatisation-marrakech", label: t("climMarrakech") },
+            { href: "/plomberie-marrakech", label: t("plombMarrakech") },
           ],
         },
         { titleKey: "projectsTitle", bodyKey: "projectsBody" },

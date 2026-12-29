@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { LegalPageShell } from "@/components/LegalPageShell";
-import { frenchPageMetadata } from "@/lib/french-page-metadata";
+import type { Locale } from "@/i18n/routing";
+import { localePageMetadata } from "@/lib/locale-page-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== "fr") notFound();
-  const t = await getTranslations({ locale: "fr", namespace: "OurServices" });
-  return frenchPageMetadata("/nos-services", t("metaTitle"), t("metaDescription"));
+  const loc = locale as Locale;
+  const t = await getTranslations({ locale: loc, namespace: "OurServices" });
+  return localePageMetadata(loc, "/nos-services", t("metaTitle"), t("metaDescription"));
 }
 
 export default async function NosServicesPage({ params }: Props) {
   const { locale } = await params;
-  if (locale !== "fr") notFound();
+  const t = await getTranslations({ locale, namespace: "OurServices" });
   return (
     <LegalPageShell
       pathname="/nos-services"
@@ -37,8 +37,8 @@ export default async function NosServicesPage({ params }: Props) {
           titleKey: "maintTitle",
           bodyKey: "maintBody",
           links: [
-            { href: "/contrat-entretien", label: "Contrat d'entretien" },
-            { href: "/entretien-climatisation-casablanca", label: "Entretien climatisation Casablanca" },
+            { href: "/contrat-entretien", label: t("contractLink") },
+            { href: "/entretien-climatisation-casablanca", label: t("maintLink") },
           ],
         },
       ]}

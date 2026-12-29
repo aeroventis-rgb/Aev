@@ -5,6 +5,7 @@ import { climatisationVrfPage } from "@/lib/landings/climatisation-vrf";
 import { contratEntretienPage } from "@/lib/landings/contrat-entretien";
 import { entretienClimatisationCasablancaPage } from "@/lib/landings/entretien-climatisation-casablanca";
 import { extraLandingPages } from "@/lib/landings/extra-pages";
+import { serviceTranslations } from "@/lib/landings/service-i18n";
 import { COMPARISON_ROWS, PROCESS_TITLES } from "@/lib/landings/shared";
 import { LANDING_ROUTES } from "@/lib/landings/slugs";
 import type { Crumb, LandingPage, LandingTranslation } from "@/lib/landings/types";
@@ -180,7 +181,7 @@ const home: Crumb = { name: "Accueil", pathname: "/" };
 const handwritten: LandingPage[] = [
   {
     slug: "climatisation",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     serviceId: "climatisation",
     serviceType: "Climatisation",
     areaServed: SERVICE_AREA_NAMES,
@@ -248,7 +249,7 @@ const handwritten: LandingPage[] = [
       {
         question: "Intervenez-vous en dehors de ces villes ?",
         answer:
-          "Les pages publiées couvrent Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Pour un autre secteur, la page contact permet de décrire le projet.",
+          "AEROVENTIS intervient à Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Pour un autre secteur, la page contact permet de décrire le projet.",
       },
       {
         question: "La ventilation est-elle incluse dans la climatisation ?",
@@ -285,7 +286,7 @@ const handwritten: LandingPage[] = [
   },
   {
     slug: "climatisation-gainable",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     serviceId: "climatisation-gainable",
     serviceType: "Climatisation gainable",
     areaServed: ["Casablanca", "Rabat", "Marrakech"],
@@ -301,7 +302,7 @@ const handwritten: LandingPage[] = [
     },
     lead: [
       "La climatisation gainable à Casablanca cache l'unité dans un faux plafond et distribue l'air par des gaines. Elle se justifie quand plusieurs pièces doivent être traitées sans multiplier les splits au mur. Elle ne se justifie pas si le plénum n'existe pas et ne peut pas être créé.",
-      "Le détail des quartiers casaouis — Anfa, Californie, Ain Diab et Bouskoura — est sur la page gainable de Casablanca. Rabat et Marrakech restent sur leurs pages climatisation tant qu'un texte gainable propre à chaque ville n'est pas publié.",
+      "Le détail des quartiers de Casablanca — Anfa, Californie, Ain Diab et Bouskoura — est sur la page gainable de Casablanca. Pour Rabat et Marrakech, le choix du système se lit sur les pages climatisation de chaque ville.",
     ],
     servicesIntro:
       "Une climatisation gainable à Casablanca n'est pas un split dissimulé. L'étude porte sur les gaines, les bouches, la reprise d'air et l'accès aux filtres.",
@@ -381,7 +382,7 @@ const handwritten: LandingPage[] = [
   },
   {
     slug: "climatisation-gainable-casablanca",
-    locales: ["fr"],
+    locales: ["fr", "en", "ar"],
     serviceId: "climatisation-gainable",
     serviceType: "Climatisation gainable",
     cityId: "casablanca",
@@ -392,7 +393,7 @@ const handwritten: LandingPage[] = [
     h1: "Climatisation gainable à Casablanca",
     lead: [
       "Le gainable à Casablanca se décide plafond par plafond. À Bouskoura, le neuf laisse souvent réserver un plénum dans les couloirs avant la plâtrerie. À Anfa, certaines villas ont déjà un faux plafond technique ; d'autres non. À Californie, une grande partie des appartements n'a pas la hauteur : le promettre sans visite serait faux. Ain Diab ajoute la corrosion du groupe, même s'il n'y en a qu'un.",
-      "Cette page ne reprend pas le texte de la climatisation toutes solutions. Elle ne parle que du réseau caché. Le principe national des gaines est sur le hub gainable.",
+      "Cette page traite uniquement le réseau caché à Casablanca. Le principe des gaines, pour l'ensemble des villes, est sur la page climatisation gainable.",
     ],
     servicesIntro:
       "L'installation porte sur l'unité intérieure, les gaines, les bouches, la reprise et le seul groupe extérieur.",
@@ -454,7 +455,7 @@ const handwritten: LandingPage[] = [
       {
         question: "Où lire l'entretien et les autres villes ?",
         answer:
-          "L'entretien climatisation Casablanca a sa page. Rabat et Marrakech sont sur leurs pages climatisation. Le hub gainable rappelle le principe, sans le détail des quartiers casaouis.",
+          "L'entretien climatisation Casablanca a sa page. Rabat et Marrakech sont sur leurs pages climatisation. La page climatisation gainable rappelle le principe, sans le détail des quartiers de Casablanca.",
       },
     ],
     links: [
@@ -482,7 +483,10 @@ const pages: LandingPage[] = [
   ...citySeoPages,
   ...extraLandingPages,
   ...addedServicePages,
-];
+].map((page) => {
+  const translations = serviceTranslations[page.slug];
+  return translations ? { ...page, translations } : page;
+});
 
 for (const page of pages) {
   assertLanding(page);

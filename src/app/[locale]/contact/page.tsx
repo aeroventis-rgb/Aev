@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { CONTACT_EMAIL, PHONE_E164 } from "@/lib/constants";
 import { localePageMetadata } from "@/lib/locale-page-metadata";
 import { generateContactQrDataUrl } from "@/lib/qr";
-import { BUSINESS_ADDRESS, filledAddress } from "@/lib/seo/profile";
+import { BUSINESS_ADDRESS, BUSINESS_ICE, filledAddress } from "@/lib/seo/profile";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/site";
 
@@ -46,6 +46,7 @@ export default async function ContactPage({ params }: Props) {
       name: "AEROVENTIS",
       telephone: PHONE_E164,
       email: CONTACT_EMAIL,
+      taxID: BUSINESS_ICE,
       url: absoluteUrl(loc, "/"),
       ...(postal ? { address: { "@type": "PostalAddress", ...postal } } : {}),
       areaServed: ["Casablanca", "Rabat", "Marrakech"],

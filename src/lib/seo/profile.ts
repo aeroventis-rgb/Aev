@@ -48,6 +48,9 @@ export const BUSINESS_ADDRESS: PostalAddress | null = {
 /** Visible line. The city stays in addressLocality for JSON-LD, not repeated inside streetAddress. */
 export const BUSINESS_ADDRESS_LINE = "10 rue Liberté, 3e étage, appt 5, Casablanca";
 
+/** ICE confirmed by the owner. */
+export const BUSINESS_ICE = "004022012000086";
+
 /** TODO(owner): latitude and longitude. Not rendered until both are finite numbers. */
 export const BUSINESS_GEO: GeoCoordinates | null = null;
 
