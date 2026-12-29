@@ -6,7 +6,13 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { ArrowRight, ChevronDown, FileText, MapPin, Menu, Phone, X } from "lucide-react";
 import Image from "next/image";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { BRAND_LOGO_SRC, PHONE_DISPLAY, PHONE_E164 } from "@/lib/constants";
+import {
+  BRAND_HEADER_LOGO_HEIGHT,
+  BRAND_HEADER_LOGO_SRC,
+  BRAND_HEADER_LOGO_WIDTH,
+  PHONE_DISPLAY,
+  PHONE_E164,
+} from "@/lib/constants";
 import type { Locale } from "@/i18n/routing";
 import { localesForPath } from "@/lib/routes";
 
@@ -139,13 +145,13 @@ export function SiteNav() {
 
   const itemClass = (active: boolean) =>
     active
-      ? "rounded-full bg-[#e7f1fb] px-3 py-1.5 text-sm font-semibold text-brand-navy"
-      : "rounded-full px-3 py-1.5 text-sm font-medium text-brand-navy/80 transition hover:bg-[#f4f8fc] hover:text-brand-blue";
+      ? "whitespace-nowrap rounded-full bg-[#e7f1fb] px-2.5 py-1.5 text-sm font-semibold text-brand-navy xl:px-2"
+      : "whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm font-medium text-brand-navy/80 transition hover:bg-[#f4f8fc] hover:text-brand-blue xl:px-2";
 
   return (
     <header className="sticky top-0 z-[70]">
       <div className="bg-brand-navy pt-[env(safe-area-inset-top)] text-white">
-        <div className="mx-auto flex h-11 max-w-7xl items-center justify-between gap-2 px-3 sm:h-auto sm:gap-3 sm:px-5 sm:py-0 lg:px-8">
+        <div className="mx-auto flex h-11 max-w-[90rem] items-center justify-between gap-2 px-3 sm:h-auto sm:gap-3 sm:px-5 sm:py-0 lg:px-8">
           <div className="flex min-w-0 flex-nowrap items-center gap-x-3 text-[11px] sm:flex-wrap sm:text-xs">
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -164,20 +170,21 @@ export function SiteNav() {
       </div>
 
       <div className="border-b border-[#e6eef6] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-nowrap items-center gap-2 px-3 py-1.5 sm:gap-3 sm:px-5 lg:px-8 lg:py-2">
+        <div className="mx-auto flex max-w-[90rem] flex-nowrap items-center gap-2 px-3 py-1.5 sm:gap-3 sm:px-5 lg:px-8 lg:py-2">
           <Link
             href="/"
-            className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+            className="relative block h-[3.35rem] w-[min(19.75rem,calc(100%-3.75rem))] shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 sm:h-12 sm:w-[min(17.5rem,calc(100%-18.5rem))] md:h-12 md:w-[min(16.5rem,calc(100%-32rem))] lg:h-[3.35rem] lg:w-[min(19.5rem,calc(100%-34rem))] xl:h-11 xl:w-[13.75rem] min-[1440px]:h-[3.15rem] min-[1440px]:w-[18.5rem]"
             aria-label={`${tb("name")} — ${tb("tagline")}. ${tb("motto")}`}
             onClick={() => setOpen(false)}
           >
             <Image
-              src={BRAND_LOGO_SRC}
+              src={BRAND_HEADER_LOGO_SRC}
               alt=""
-              width={1536}
-              height={1536}
+              width={BRAND_HEADER_LOGO_WIDTH}
+              height={BRAND_HEADER_LOGO_HEIGHT}
               priority
-              className="h-[4.25rem] w-auto bg-white lg:h-24"
+              sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
+              className="h-full w-full object-contain object-left rtl:object-right"
             />
           </Link>
 
@@ -193,7 +200,7 @@ export function SiteNav() {
             >
               <button
                 type="button"
-                className={`inline-flex items-center gap-1 ${itemClass(expertiseActive)}`}
+                className={`inline-flex items-center gap-1 whitespace-nowrap ${itemClass(expertiseActive)}`}
                 aria-expanded={expOpen}
                 aria-haspopup="menu"
                 aria-controls="expertise-menu"
@@ -236,14 +243,14 @@ export function SiteNav() {
             <Link
               href="/estimateur"
               aria-current={pathname === "/estimateur" ? "page" : undefined}
-              className="hidden min-h-11 items-center rounded-full border border-brand-navy bg-white px-4 text-sm font-semibold text-brand-navy transition hover:border-brand-blue hover:text-brand-blue sm:inline-flex"
+              className="hidden min-h-11 items-center whitespace-nowrap rounded-full border border-brand-navy bg-white px-3 text-sm font-semibold text-brand-navy transition hover:border-brand-blue hover:text-brand-blue md:inline-flex xl:px-3.5"
             >
               {tn("describeProject")}
             </Link>
             <Link
               href={pathname === "/" ? { pathname: "/", hash: "devis" } : "/contact#devis"}
               onClick={goToQuote}
-              className="hidden min-h-11 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-semibold text-white transition hover:bg-brand-blue sm:inline-flex"
+              className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-brand-navy px-3 text-sm font-semibold text-white transition hover:bg-brand-blue sm:inline-flex xl:px-3.5"
             >
               <FileText className="h-4 w-4" aria-hidden />
               {tn("quote")}
@@ -314,7 +321,7 @@ export function SiteNav() {
             </ul>
             <Link
               href="/estimateur"
-              className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-brand-navy px-4 text-sm font-semibold text-brand-navy sm:hidden"
+              className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-brand-navy px-4 text-sm font-semibold text-brand-navy md:hidden"
               aria-current={pathname === "/estimateur" ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
