@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/routing";
@@ -82,6 +83,7 @@ export default async function PolitiqueConfidentialitePage({ params }: Props) {
         </div>
       </article>
       </div>
+      <SiteFooter />
     </div>
   );
 }

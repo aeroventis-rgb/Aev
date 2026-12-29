@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getPublishedPosts } from "@/lib/blog";
@@ -80,6 +81,7 @@ export default async function PlanDuSitePage({ params }: Props) {
         </article>
         </div>
       </div>
+      <SiteFooter />
     </div>
   );
 }

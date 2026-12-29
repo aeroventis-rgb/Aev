@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { MarkdownBody } from "@/components/blog/MarkdownBody";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -147,6 +148,7 @@ export default async function BlogArticlePage({ params }: Props) {
           </p>
         </article>
       </div>
+      <SiteFooter />
     </div>
   );
 }

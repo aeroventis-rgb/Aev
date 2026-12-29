@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { QuoteForm } from "@/components/QuoteForm";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { CONTACT_EMAIL, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
 import { BUSINESS_ADDRESS_LINE } from "@/lib/seo/profile";
@@ -123,6 +124,7 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
           </div>
         </section>
       </div>
+      <SiteFooter />
     </div>
   );
 }

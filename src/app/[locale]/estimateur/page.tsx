@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { QuoteEstimator } from "@/components/QuoteEstimator";
 import { estimatorSystemById } from "@/lib/estimator";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/routing";
@@ -49,6 +50,7 @@ export default async function EstimateurPage({ params, searchParams }: Props) {
         </div>
         <QuoteEstimator defaultSystem={estimatorSystemById(systeme ?? "")?.id ?? null} />
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -12,6 +12,8 @@
     "home": "Home",
     "skipToContent": "Skip to main content",
     "backHome": "Back to home",
+    "notFoundTitle": "Page not found",
+    "whatsappSticky": "WhatsApp quote",
     "toolbar": "Main actions",
     "siteSections": "Page sections — swipe sideways on phones",
     "scrollDown": "Down",
@@ -51,13 +53,13 @@
     "describeProject": "Describe your project"
   },
   "footer": {
-    "about": "Qui sommes-nous",
-    "ourServices": "Nos services",
-    "coverage": "Zone d'intervention",
+    "about": "About us",
+    "ourServices": "Our services",
+    "coverage": "Service area",
     "contact": "Contact us",
-    "legal": "Mentions légales",
-    "privacy": "Politique de confidentialité",
-    "sitemap": "Plan du site",
+    "legal": "Legal notice",
+    "privacy": "Privacy policy",
+    "sitemap": "Sitemap",
     "blog": "Journal",
     "climatisation": "Air conditioning",
     "ventilation": "Ventilation",
@@ -68,7 +70,10 @@
     "underfloor": "Underfloor heating",
     "hammam": "Beldi hammam",
     "airTreatment": "Air handling",
-    "navLabel": "Pages du site"
+    "navLabel": "Site pages",
+    "vrf": "VRF / DRV air conditioning",
+    "contract": "Maintenance contract",
+    "zones": "Service areas"
   },
   "images": {
     "hero": "AEROVENTIS residential setting.",
@@ -238,7 +243,9 @@
     "serviceUnderfloor": "Underfloor heating",
     "servicePlumbing": "Plumbing",
     "serviceHammam": "Beldi hammam",
-    "serviceMaintenance": "Maintenance & after-sales"
+    "serviceMaintenance": "Maintenance & after-sales",
+    "planButton": "Choose a file",
+    "planNone": "No file chosen"
   },
   "Estimator": {
     "title": "Describe your project",
@@ -596,7 +603,11 @@
     "linkArticle": "Master your climate",
     "linkContact": "Contact",
     "workVentilation": "Ventilation",
-    "workInstall": "Installation"
+    "workInstall": "Installation",
+    "homeTopAlt": "AEROVENTIS home page: navigation, the headline about technical excellence in the service of comfort, cards for air conditioning, ventilation, plumbing and maintenance, and the cities Casablanca, Rabat and Marrakech. Technicians in front of a villa.",
+    "maintenanceLink": "Air-conditioning maintenance in Casablanca",
+    "contractTitle": "Maintenance contract",
+    "contractBody": "Air conditioning, heat pump, ventilation, underfloor heating and plumbing. Visits according to your needs, quoted on request."
   },
   "portfolio": {
     "eyebrow": "Site photographs",
@@ -646,5 +657,18 @@
       "description": "Hydraulic equipment and pipework.",
       "alt": "Hydraulic equipment and pipes in a technical room."
     }
+  },
+  "SiteMapPage": {
+    "metaTitle": "Sitemap",
+    "metaDescription": "AEROVENTIS sitemap: home, services, contact, service area, legal notice and privacy policy.",
+    "heading": "Sitemap",
+    "intro": "Find every page of the AEROVENTIS website.",
+    "linkHome": "Home",
+    "linkAbout": "About us",
+    "linkServices": "Our services",
+    "linkCoverage": "Service area",
+    "linkLegal": "Legal notice",
+    "linkPrivacy": "Privacy policy",
+    "linkContact": "Contact"
   }
 }

@@ -1,10 +1,13 @@
+import { getTranslations } from "next-intl/server";
 import { WHATSAPP_DEVIS_URL } from "@/lib/constants";
 
 /**
  * One mobile WhatsApp action for every page. There is no other viewport-fixed
  * WhatsApp button; the homepage marks stay in the page flow.
  */
-export function StickyWhatsapp() {
+export async function StickyWhatsapp() {
+  const t = await getTranslations("nav");
+
   return (
     <a
       href={WHATSAPP_DEVIS_URL}
@@ -13,7 +16,7 @@ export function StickyWhatsapp() {
       className="fixed inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(0,0,0,0.45)] transition hover:bg-[#1ebe5d] sm:hidden"
     >
       <WhatsAppIcon />
-      Devis WhatsApp
+      {t("whatsappSticky")}
     </a>
   );
 }
