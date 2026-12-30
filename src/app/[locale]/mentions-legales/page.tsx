@@ -6,6 +6,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/routing";
 import { localePageMetadata } from "@/lib/locale-page-metadata";
+import { LEGAL_IDENTITY } from "@/lib/seo/profile";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/site";
 
@@ -33,6 +34,12 @@ export default async function MentionsLegalesPage({ params }: Props) {
     { titleKey: "hostingTitle", bodyKey: "hostingBody" as const },
     { titleKey: "lawTitle", bodyKey: "lawBody" as const },
   ];
+  const identity = [
+    { label: t("formeTitle"), value: LEGAL_IDENTITY.formeJuridique },
+    { label: t("capitalTitle"), value: LEGAL_IDENTITY.capital },
+    { label: t("rcTitle"), value: LEGAL_IDENTITY.rc },
+    { label: t("ifTitle"), value: LEGAL_IDENTITY.identifiantFiscal },
+  ].filter((item) => item.value);
 
   return (
     <div className="min-h-screen bg-white text-brand-ink">
@@ -63,6 +70,19 @@ export default async function MentionsLegalesPage({ params }: Props) {
           </header>
 
           <div className="mt-10 flex flex-col gap-10">
+            {identity.length > 0 ? (
+              <section>
+                <h2 className="text-lg font-semibold text-brand-ink">{t("identityTitle")}</h2>
+                <dl className="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-brand-navy/75 md:text-base">
+                  {identity.map((item) => (
+                    <div key={item.label}>
+                      <dt className="font-semibold text-brand-ink">{item.label}</dt>
+                      <dd>{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
             {blocks.map(({ titleKey, bodyKey }) => (
               <section key={titleKey}>
                 <h2 className="text-lg font-semibold text-brand-ink">

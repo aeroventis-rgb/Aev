@@ -24,7 +24,7 @@ export function SiteFooter() {
   const footerNav = [
     { label: tn("home"), href: "/" as const },
     { label: tn("services"), href: serviceHref(locale, "/nos-services") ?? "/" },
-    { label: tn("projects"), href: { pathname: "/" as const, hash: "realisations" } },
+    { label: tn("projects"), href: "/realisations" as const },
     { label: tn("about"), href: serviceHref(locale, "/qui-sommes-nous") ?? "/" },
     { label: tn("coverage"), href: serviceHref(locale, "/zone-intervention") ?? "/" },
     { label: tn("contact"), href: "/contact" as const },

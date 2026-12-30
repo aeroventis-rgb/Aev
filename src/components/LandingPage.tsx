@@ -122,27 +122,15 @@ function PlanIllustration({ alt }: { alt: string }) {
 export function LandingPage(_props: Props) {
   const t = useTranslations("home");
   const tn = useTranslations("nav");
-  const tf = useTranslations("footer");
   const ti = useTranslations("images");
   const tp = useTranslations("portfolio");
-  const te = useTranslations("Estimator");
   const locale = useLocale() as Locale;
   const planUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(t("planMessage"))}`;
 
   const related = [
     { href: "/climatisation", label: t("linkClimatisation") },
-    { href: "/climatisation-marrakech", label: t("linkMarrakech") },
     { href: "/climatisation-gainable", label: t("linkGainable") },
-    { href: "/zone-intervention", label: t("linkZone") },
-    { href: "/blog/maitrisez-votre-climat", label: t("linkArticle") },
     { href: "/contact", label: t("linkContact") },
-    ...(locale === "fr"
-      ? [
-          { href: "/estimateur", label: te("title") },
-          { href: "/entretien-climatisation-casablanca", label: t("maintenanceLink") },
-          { href: "/contrat-entretien", label: tf("contract") },
-        ]
-      : []),
   ].flatMap((item) => {
     const href = serviceHref(locale, item.href);
     return href ? [{ href, label: item.label }] : [];
@@ -273,20 +261,22 @@ export function LandingPage(_props: Props) {
             </div>
           </div>
 
-          <figure className="relative z-0 mt-5 aspect-[4/3] overflow-hidden sm:mx-5 sm:mt-4 sm:aspect-[1.98/1] sm:rounded-2xl lg:absolute lg:inset-y-0 lg:end-0 lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-[58%] lg:rounded-none xl:w-[60%]">
+          <figure className="relative z-0 mt-5 aspect-[4/3] overflow-hidden bg-[#d5e3f0] sm:mx-5 sm:mt-4 sm:aspect-[1.98/1] sm:rounded-2xl lg:absolute lg:inset-y-0 lg:end-0 lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-[58%] lg:rounded-none xl:w-[60%]">
             <Image
               src={HOME_ILLUSTRATIONS.hero}
               alt={ti("heroVilla")}
               fill
               priority
+              placeholder="blur"
+              blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcPHuA+bB744qZowpweoOKqIIEjTFwJCD0VgKsCUOOHZue7VSnJkuKQpjUjI9M0Upj3xAF2Htvoo52HIj/2Q=="
               className="object-cover object-center"
               sizes="(max-width: 1024px) 100vw, 60vw"
             />
             <div className="pointer-events-none absolute inset-0 hidden lg:block ltr:bg-gradient-to-r rtl:bg-gradient-to-l from-white from-0% via-white via-[26%] to-transparent to-[58%]" />
             <ul className="absolute end-2 top-2 bottom-3 z-[1] flex w-14 flex-col gap-1.5 sm:end-3 sm:bottom-6 sm:w-[4.75rem] sm:gap-2 lg:bottom-24 lg:end-4 lg:w-[5.25rem]">
               {diffuserShots.map((shot) => (
-                <li key={shot.key} className="relative min-h-0 flex-1 overflow-hidden rounded-lg bg-white shadow-md ring-1 ring-white/80">
-                  <Image src={shot.src} alt={ti(shot.key)} fill className="object-cover" sizes="88px" />
+                <li key={shot.key} className="relative min-h-0 flex-1 overflow-hidden rounded-lg bg-[#e6eef6] shadow-md ring-1 ring-white/80">
+                  <Image src={shot.src} alt={ti(shot.key)} fill priority className="object-cover" sizes="88px" />
                 </li>
               ))}
             </ul>
@@ -480,22 +470,24 @@ export function LandingPage(_props: Props) {
             <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {realisationShots.map((shot) => (
                 <li key={shot.key} className="min-w-0">
-                  <figure className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-22px_rgba(2,47,112,0.45)] ring-1 ring-[#e6eef6]">
-                    <div className="relative aspect-[16/10] overflow-hidden">
-                      <Image
-                        src={shot.src}
-                        alt={tp(`${shot.key}.alt`)}
-                        fill
-                        loading="lazy"
-                        className="object-cover"
-                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
-                      />
-                    </div>
-                    <figcaption className="flex flex-1 flex-col p-5">
-                      <h3 className="text-base font-semibold leading-snug text-brand-navy">{tp(`${shot.key}.title`)}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{tp(`${shot.key}.description`)}</p>
-                    </figcaption>
-                  </figure>
+                  <Link href={`/realisations#${shot.key}`} className="block h-full">
+                    <figure className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-22px_rgba(2,47,112,0.45)] ring-1 ring-[#e6eef6]">
+                      <div className="relative aspect-[16/10] overflow-hidden bg-[#e6eef6]">
+                        <Image
+                          src={shot.src}
+                          alt={tp(`${shot.key}.alt`)}
+                          fill
+                          loading="lazy"
+                          className="object-cover"
+                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
+                        />
+                      </div>
+                      <figcaption className="flex flex-1 flex-col p-5">
+                        <h3 className="text-base font-semibold leading-snug text-brand-navy">{tp(`${shot.key}.title`)}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{tp(`${shot.key}.description`)}</p>
+                      </figcaption>
+                    </figure>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -202,6 +202,7 @@
     "message": "Message",
     "plan": "Attach a plan",
     "planHint": "PDF or image, optional.",
+    "addDetails": "Add details (optional)",
     "choose": "Choose",
     "requiredSr": " (required)",
     "submit": "Send my request",
@@ -329,7 +330,7 @@
     "step2": "Study",
     "step3": "Installation and commissioning",
     "step4": "Maintenance",
-    "related": "Related pages",
+    "related": "See also",
     "ctaTitle": "Talk about the project",
     "ctaBody": "Tell us the city, the district and the type of home. A technician arranges a visit to see the place.",
     "breadcrumb": "Breadcrumb",
@@ -361,7 +362,12 @@
     "intellectualTitle": "Intellectual property",
     "intellectualBody": "Site elements (texts, visuals, logo, layout) are protected. Unauthorized reproduction is prohibited.",
     "hostingTitle": "Hosting",
-    "hostingBody": "Hosting details are available on request or as specified in your services agreement.",
+    "hostingBody": "The site is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.",
+    "identityTitle": "Company identification",
+    "formeTitle": "Legal form",
+    "capitalTitle": "Share capital",
+    "rcTitle": "Trade register",
+    "ifTitle": "Tax ID",
     "lawTitle": "Applicable law",
     "lawBody": "These notices are governed by the laws applicable in the Kingdom of Morocco."
   },
@@ -490,6 +496,8 @@
     "hoursBody": "Monday to Saturday, 8:00–19:00 (closed Sunday)",
     "scanTitle": "Scan for WhatsApp",
     "responseTitle": "Fast response",
+    "mapTitle": "Map: 10 rue Liberté, Casablanca",
+    "directions": "Directions",
     "responseBody": "Technical survey, project scheduling and follow-up after commissioning."
   },
   "Blog": {
@@ -605,7 +613,7 @@
     "step6Title": "After-sales",
     "step6Body": "Follow-up, maintenance and support after commissioning.",
     "workGainable": "Ducted systems",
-    "relatedLabel": "Related pages",
+    "relatedLabel": "See also",
     "linkClimatisation": "Installation in Casablanca",
     "linkMarrakech": "Air conditioning in Marrakech",
     "linkGainable": "Ducted air conditioning in Casablanca",
@@ -687,5 +695,12 @@
     "linkLegal": "Legal notice",
     "linkPrivacy": "Privacy policy",
     "linkContact": "Contact"
+  },
+  "Realisations": {
+    "metaTitle": "Air-conditioning and ventilation projects",
+    "metaDescription": "AEROVENTIS site photos already published: Bahia Golf Beach, ALFA 55, Ibn Sina, Ibn Rochd, Al Omrane and residential work.",
+    "heading": "Our projects",
+    "intro": "The references already shown on the site, using the existing photos and captions. Detailed project pages are not published yet.",
+    "breadcrumbLabel": "Breadcrumb"
   }
 }

@@ -110,14 +110,14 @@ export default async function BlogArticlePage({ params }: Props) {
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-brand-navy/80 md:text-base">{post.description}</p>
             {post.image && post.imageAlt ? (
-              <figure className="mt-6 overflow-hidden rounded-md border border-brand-silver bg-white">
+              <figure className="mt-6 overflow-hidden rounded-md border border-brand-silver bg-[#e6eef6]">
                 <Image
                   src={post.image}
                   alt={post.imageAlt}
                   width={post.imageWidth ?? 1024}
                   height={post.imageHeight ?? 1024}
                   priority
-                  className="h-auto w-full"
+                  className="h-auto w-full bg-[#e6eef6]"
                   sizes="(max-width: 768px) 100vw, 768px"
                 />
                 {post.imageCaption ? (
