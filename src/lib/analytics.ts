@@ -207,3 +207,16 @@ export function trackFormSubmit(context: LeadContext) {
   if (typeof window === "undefined") return;
   callGtag("event", "form_submit", formEventParams(context));
 }
+
+/** Indicative range shown before the visitor leaves contact details. */
+export function trackEstimateShown(input: { system: string; surface: string; range: string; page?: string }) {
+  if (typeof window === "undefined") return;
+  const params: Record<string, string> = {
+    system: input.system,
+    surface: input.surface,
+    range: input.range,
+    transport_type: "beacon",
+  };
+  if (input.page) params.page = input.page;
+  callGtag("event", "estimate_shown", params);
+}

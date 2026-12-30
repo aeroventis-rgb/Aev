@@ -6,7 +6,6 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { WHATSAPP_URL } from "@/lib/constants";
 import {
-  ESTIMATOR_BESOIN_MAX,
   ESTIMATOR_CITIES,
   ESTIMATOR_PROPERTIES,
   ESTIMATOR_SYSTEMS,
@@ -14,32 +13,29 @@ import {
   type EstimatorSystem,
   type EstimatorSystemId,
 } from "@/lib/estimator";
+import {
+  estimateProject,
+  formatEstimateRange,
+  parsePositiveNumber,
+  parseRoomCount,
+} from "@/lib/estimator-prices";
 import { quoteFromFormData, validateQuote, type QuoteField } from "@/lib/quote";
-import { trackFormStart, trackFormSubmit } from "@/lib/analytics";
+import { trackEstimateShown, trackFormStart, trackFormSubmit } from "@/lib/analytics";
 
-type Screen = "bien" | "ville" | "systeme" | "surface" | "besoin" | "resume";
+type Screen = "bien" | "systeme" | "surface" | "resultat" | "contact";
 
 const STEP_OF: Record<Screen, 1 | 2 | 3> = {
   bien: 1,
-  ville: 1,
-  systeme: 2,
-  surface: 2,
-  besoin: 2,
-  resume: 3,
-};
-
-const GROUPS: Record<1 | 2 | 3, Screen[]> = {
-  1: ["bien", "ville"],
-  2: ["systeme", "surface", "besoin"],
-  3: ["resume"],
+  systeme: 1,
+  surface: 1,
+  resultat: 2,
+  contact: 3,
 };
 
 const ERROR_KEY: Record<string, string> = {
-  project: "errorProperty",
   city: "errorCity",
   system: "errorSystem",
   surface: "errorSurface",
-  message: "errorNeed",
   name: "errorName",
   phone: "errorPhone",
 };
@@ -55,6 +51,7 @@ const PROPERTY_KEY: Record<(typeof ESTIMATOR_PROPERTIES)[number], string> = {
 
 const SYSTEM_LABEL_KEY: Record<EstimatorSystemId, string> = {
   split: "systemSplit",
+  multisplit: "systemMultisplit",
   gainable: "systemDucted",
   cassette: "systemCassette",
   vrf: "systemVrf",
@@ -69,23 +66,19 @@ const fieldClass =
 
 type Props = {
   headingLevel?: "h1" | "h2";
-  /** When set, the section can be targeted by a #devis link. */
   anchorId?: string;
   defaultSystem?: EstimatorSystemId | null;
   embedded?: boolean;
 };
 
-function panelClass(screen: Screen, current: Screen): string {
-  const group = GROUPS[STEP_OF[current]];
-  if (!group.includes(screen)) return "hidden";
-  if (current === screen) return "block";
-  return "hidden sm:block";
-}
-
 function cropStyle(id: EstimatorSystemId): CSSProperties | undefined {
-  if (id === "split") return { objectFit: "cover", objectPosition: "96% 34%", transform: "scale(2.8)", transformOrigin: "96% 34%" };
+  if (id === "split" || id === "multisplit") return { objectFit: "cover", objectPosition: "96% 34%", transform: "scale(2.8)", transformOrigin: "96% 34%" };
   if (id === "unsure") return { objectFit: "contain", objectPosition: "center" };
   return { objectFit: "cover", objectPosition: "center" };
+}
+
+function needsSurface(systemId: EstimatorSystemId | ""): boolean {
+  return systemId === "split" || systemId === "multisplit" || systemId === "gainable" || systemId === "cassette" || systemId === "vrf";
 }
 
 export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = null, embedded = false }: Props) {
@@ -96,19 +89,14 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
   const originPage = `/${locale}${pathname === "/" ? "" : pathname}`;
   const formStarted = useRef(false);
   const mounted = useRef(false);
-  const [screen, setScreen] = useState<Screen>("bien");
+  const shownKey = useRef("");
+  const [screen, setScreen] = useState<Screen>(defaultSystem ? "surface" : "systeme");
   const [project, setProject] = useState("");
   const [city, setCity] = useState("");
   const [systemId, setSystemId] = useState<EstimatorSystemId | "">(defaultSystem ?? "");
-  const leadContext = { page: originPage, service: systemId || defaultSystem || "" };
-
-  function markFormStarted() {
-    if (formStarted.current) return;
-    formStarted.current = true;
-    trackFormStart(leadContext);
-  }
   const [surface, setSurface] = useState("");
-  const [besoin, setBesoin] = useState("");
+  const [rooms, setRooms] = useState("");
+  const [maintenance, setMaintenance] = useState<"split" | "gainable" | "">("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
@@ -118,12 +106,31 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
   const [emailError, setEmailError] = useState(false);
 
   const system = ESTIMATOR_SYSTEMS.find((item) => item.id === systemId) ?? null;
+  const surfaceValue = parsePositiveNumber(surface);
+  const roomValue = parseRoomCount(rooms);
+  const estimate = estimateProject({
+    system: systemId,
+    surface: surfaceValue,
+    rooms: roomValue,
+    maintenance,
+  });
+  const rangeLabel = formatEstimateRange(estimate, {
+    ttc: t("priceTtc"),
+    quote: t("priceQuote"),
+    visitQuote: t("priceVisitQuote"),
+    perVisit: t("pricePerVisit"),
+    perYear: t("pricePerYear"),
+  });
+  const surfaceSummary = [surfaceValue ? `${surfaceValue} m²` : "", roomValue ? `${roomValue} ${t("roomsShort")}` : ""]
+    .filter(Boolean)
+    .join(", ");
   const request = {
     project,
     city,
     system: system?.value ?? "",
-    surface: surface.trim(),
-    besoin: besoin.trim(),
+    surface: surfaceSummary,
+    besoin: "",
+    range: rangeLabel,
     name: name.trim(),
     phone: phone.trim(),
   };
@@ -131,6 +138,13 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
   const step = STEP_OF[screen];
   const Title = headingLevel;
   const Question = headingLevel === "h1" ? "h2" : "h3";
+  const leadContext = { page: originPage, service: systemId || defaultSystem || "" };
+
+  function markFormStarted() {
+    if (formStarted.current) return;
+    formStarted.current = true;
+    trackFormStart(leadContext);
+  }
 
   useEffect(() => {
     if (!mounted.current) {
@@ -139,6 +153,19 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
     }
     headingRef.current?.focus();
   }, [screen, sent]);
+
+  useEffect(() => {
+    if (screen !== "resultat" || !systemId) return;
+    const key = `${systemId}|${surfaceSummary}|${rangeLabel}`;
+    if (shownKey.current === key) return;
+    shownKey.current = key;
+    trackEstimateShown({
+      system: systemId,
+      surface: surfaceSummary || "—",
+      range: rangeLabel,
+      page: originPage,
+    });
+  }, [screen, systemId, surfaceSummary, rangeLabel, originPage]);
 
   function clearError(field: string) {
     setErrors((current) => current.filter((item) => item !== field));
@@ -156,9 +183,12 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
     data.set("phone", request.phone);
     data.set("city", request.city);
     data.set("project", request.project);
-    data.set("surface", request.surface);
+    data.set("surface", surface.trim());
+    data.set("rooms", rooms.trim());
     data.set("system", request.system);
-    data.set("message", request.besoin);
+    data.set("maintenance", maintenance);
+    data.set("range", request.range);
+    data.set("message", "");
     data.set("company", company);
     data.set("page", originPage);
     data.set("locale", locale);
@@ -169,81 +199,69 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
     const fields = validateQuote(quoteFromFormData(formData()));
     if (fields.length > 0) {
       show(fields);
-      if (fields.includes("project")) setScreen("bien");
-      else if (fields.includes("city")) setScreen("ville");
+      if (fields.includes("city")) setScreen("contact");
       else if (fields.includes("system")) setScreen("systeme");
       return false;
     }
     return true;
   }
 
-  function onContinue() {
-    const desktop = window.matchMedia("(min-width: 640px)").matches;
-    if (desktop) {
-      if (step === 1) {
-        if (!city) {
-          show(["city"]);
-          return;
-        }
-        setErrors([]);
-        setScreen("systeme");
-        return;
-      }
-      setErrors([]);
-      setScreen("resume");
+  function goToResult() {
+    if (!systemId) {
+      show(["system"]);
+      setScreen("systeme");
       return;
     }
+    if (needsSurface(systemId) && surfaceValue == null) {
+      show(["surface"]);
+      setScreen("surface");
+      return;
+    }
+    if (systemId === "entretien" && !maintenance) {
+      show(["surface"]);
+      setScreen("surface");
+      return;
+    }
+    setErrors([]);
+    setScreen("resultat");
+  }
 
+  function onContinue() {
     if (screen === "bien") {
-      setErrors([]);
-      setScreen("ville");
-      return;
-    }
-    if (screen === "ville") {
-      if (!city) {
-        show(["city"]);
-        return;
-      }
       setErrors([]);
       setScreen("systeme");
       return;
     }
     if (screen === "systeme") {
+      if (!systemId) {
+        show(["system"]);
+        return;
+      }
       setErrors([]);
       setScreen("surface");
       return;
     }
     if (screen === "surface") {
-      if (surface.trim().length > 120) {
-        show(["surface"]);
-        return;
-      }
+      goToResult();
+      return;
+    }
+    if (screen === "resultat") {
       setErrors([]);
-      setScreen("besoin");
-      return;
+      setScreen("contact");
     }
-    if (besoin.trim().length > ESTIMATOR_BESOIN_MAX) {
-      show(["message"]);
-      return;
-    }
-    setErrors([]);
-    setScreen("resume");
   }
 
   function goToStep(target: 1 | 2 | 3) {
+    setErrors([]);
     if (target === 1) {
-      setErrors([]);
-      setScreen("bien");
-      return;
-    }
-    if (!city) return;
-    if (target === 2) {
-      setErrors([]);
       setScreen("systeme");
       return;
     }
-    setErrors([]);
-    setScreen("resume");
+    if (target === 2) {
+      goToResult();
+      return;
+    }
+    if (screen === "resultat" || screen === "contact") setScreen("contact");
   }
 
   function onWhatsappClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -312,26 +330,15 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
             </a>
             {t("thanks").split("+212 660 98 96 98")[1] ?? ""}
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-brand-navy/80">
-            {t("planThanks")}{" "}
-            <a
-              href={`${WHATSAPP_URL}?text=${encodeURIComponent("Bonjour AEROVENTIS, je vous envoie mon plan.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-brand-blue underline-offset-4 hover:underline"
-            >
-              {t("sendPlan")}
-            </a>
-          </p>
         </div>
       ) : (
         <>
           <ol className="mt-6 grid grid-cols-3 gap-2" aria-label={t("steps")}>
             {(
               [
-                [1, t("stepProperty")],
-                [2, t("stepNeed")],
-                [3, t("stepSummary")],
+                [1, t("stepNeed")],
+                [2, t("stepEstimate")],
+                [3, t("stepContact")],
               ] as const
             ).map(([number, label]) => {
               const current = step === number;
@@ -354,165 +361,154 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
             })}
           </ol>
 
-          <div className={panelClass("bien", screen)}>
-            <Question ref={screen === "bien" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              {t("propertyQuestion")}
-            </Question>
-            <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label={t("propertyQuestion")}>
-              {ESTIMATOR_PROPERTIES.map((item) => (
-                <button
-                  key={item}
-                  id={item === "Villa" ? "estimator-project" : undefined}
-                  type="button"
-                  aria-pressed={project === item}
-                  onClick={() => {
-                    setProject(item);
-                    clearError("project");
-                  }}
-                  className={choiceClass(project === item)}
-                >
-                  {t(PROPERTY_KEY[item])}
-                </button>
-              ))}
+          {screen === "bien" ? (
+            <div>
+              <Question ref={headingRef} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
+                {t("propertyQuestion")}
+              </Question>
+              <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label={t("propertyQuestion")}>
+                {ESTIMATOR_PROPERTIES.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={project === item}
+                    onClick={() => setProject(item)}
+                    className={choiceClass(project === item)}
+                  >
+                    {t(PROPERTY_KEY[item])}
+                  </button>
+                ))}
+              </div>
             </div>
-            {invalid("project") ? <FieldError id="estimator-project-error">{t(ERROR_KEY.project)}</FieldError> : null}
-          </div>
+          ) : null}
 
-          <div className={panelClass("ville", screen)}>
-            <Question ref={screen === "ville" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              {t("cityQuestion")}
-            </Question>
-            {screen !== "bien" ? (
-              <button type="button" onClick={() => setScreen("bien")} className="mt-3 text-sm font-semibold text-brand-blue sm:hidden">
+          {screen === "systeme" ? (
+            <div>
+              <Question ref={headingRef} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
+                {t("systemQuestion")}
+              </Question>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {ESTIMATOR_SYSTEMS.map((item) => (
+                  <SystemChoice
+                    key={item.id}
+                    system={item}
+                    selected={systemId === item.id}
+                    label={t(SYSTEM_LABEL_KEY[item.id])}
+                    caption={item.id === "gainable" ? t("ductedCaption") : item.id === "unsure" ? t("systemUnsureCaption") : item.caption}
+                    viewPage={t("viewPage")}
+                    onSelect={() => {
+                      setSystemId(item.id);
+                      clearError("system");
+                    }}
+                  />
+                ))}
+              </div>
+              {invalid("system") ? <FieldError id="estimator-system-error">{t(ERROR_KEY.system)}</FieldError> : null}
+            </div>
+          ) : null}
+
+          {screen === "surface" ? (
+            <div>
+              <Question ref={headingRef} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
+                {systemId === "entretien" ? t("maintenanceQuestion") : t("surfaceQuestion")}
+              </Question>
+              <button type="button" onClick={() => setScreen("systeme")} className="mt-3 text-sm font-semibold text-brand-blue">
                 {t("back")}
               </button>
-            ) : null}
-            <label htmlFor="estimator-city" className="sr-only">
-              {t("cityQuestion")}
-            </label>
-            <select
-              id="estimator-city"
-              value={city}
-              onChange={(event) => {
-                setCity(event.target.value);
-                clearError("city");
-              }}
-              className={fieldClass}
-              aria-invalid={invalid("city") || undefined}
-            >
-              <option value="">{t("cityChoose")}</option>
-              {ESTIMATOR_CITIES.map((item) => (
-                <option key={item} value={item}>
-                  {item === "Autre" ? t("cityOther") : item}
-                </option>
-              ))}
-            </select>
-            {invalid("city") ? <FieldError id="estimator-city-error">{t(ERROR_KEY.city)}</FieldError> : null}
-          </div>
-
-          <div className={panelClass("systeme", screen)}>
-            <Question ref={screen === "systeme" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              {t("systemQuestion")}
-            </Question>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {ESTIMATOR_SYSTEMS.map((item) => (
-                <SystemChoice
-                  key={item.id}
-                  system={item}
-                  selected={systemId === item.id}
-                  label={t(SYSTEM_LABEL_KEY[item.id])}
-                  caption={item.id === "gainable" ? t("ductedCaption") : item.id === "unsure" ? t("systemUnsureCaption") : item.caption}
-                  viewPage={t("viewPage")}
-                  onSelect={() => {
-                    setSystemId(item.id);
-                    clearError("system");
-                  }}
-                />
-              ))}
+              {systemId === "entretien" ? (
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  <button type="button" aria-pressed={maintenance === "split"} onClick={() => setMaintenance("split")} className={choiceClass(maintenance === "split")}>
+                    {t("maintenanceSplit")}
+                  </button>
+                  <button type="button" aria-pressed={maintenance === "gainable"} onClick={() => setMaintenance("gainable")} className={choiceClass(maintenance === "gainable")}>
+                    {t("maintenanceDucted")}
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <label htmlFor="estimator-surface" className="mt-4 block text-sm font-semibold text-brand-navy">
+                    {t("surfaceLabel")}
+                    {needsSurface(systemId) ? <span aria-hidden="true"> *</span> : <span className="font-medium text-brand-navy/70"> ({t("optional")})</span>}
+                  </label>
+                  <input
+                    id="estimator-surface"
+                    inputMode="decimal"
+                    value={surface}
+                    placeholder={t("surfacePlaceholder")}
+                    onChange={(event) => {
+                      setSurface(event.target.value);
+                      clearError("surface");
+                    }}
+                    className={fieldClass}
+                    aria-invalid={invalid("surface") || undefined}
+                  />
+                  <label htmlFor="estimator-rooms" className="mt-4 block text-sm font-semibold text-brand-navy">
+                    {t("roomsLabel")} <span className="font-medium text-brand-navy/70">({t("optional")})</span>
+                  </label>
+                  <input
+                    id="estimator-rooms"
+                    inputMode="numeric"
+                    value={rooms}
+                    placeholder={t("roomsPlaceholder")}
+                    onChange={(event) => setRooms(event.target.value)}
+                    className={fieldClass}
+                  />
+                  <p className="mt-2 text-sm text-brand-navy/70">{t("surfaceHint")}</p>
+                </>
+              )}
+              {invalid("surface") ? <FieldError id="estimator-surface-error">{t("errorSurfaceNeeded")}</FieldError> : null}
             </div>
-            {invalid("system") ? <FieldError id="estimator-system-error">{t(ERROR_KEY.system)}</FieldError> : null}
-          </div>
+          ) : null}
 
-          <div className={panelClass("surface", screen)}>
-            <Question ref={screen === "surface" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              {t("surfaceQuestion")} <span className="font-medium text-brand-navy/70">({t("optional")})</span>
-            </Question>
-            <label htmlFor="estimator-surface" className="sr-only">
-              {t("surfaceQuestion")}
-            </label>
-            <input
-              id="estimator-surface"
-              value={surface}
-              maxLength={120}
-              placeholder={t("surfacePlaceholder")}
-              onChange={(event) => {
-                setSurface(event.target.value);
-                clearError("surface");
-              }}
-              className={fieldClass}
-              aria-invalid={invalid("surface") || undefined}
-            />
-            <p className="mt-2 text-sm text-brand-navy/70">{t("surfaceHint")}</p>
-            {invalid("surface") ? <FieldError id="estimator-surface-error">{t(ERROR_KEY.surface)}</FieldError> : null}
-          </div>
-
-          <div className={panelClass("besoin", screen)}>
-            <Question ref={screen === "besoin" ? headingRef : undefined} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-              {t("needQuestion")} <span className="font-medium text-brand-navy/70">({t("optional")})</span>
-            </Question>
-            <label htmlFor="estimator-message" className="sr-only">
-              {t("needQuestion")}
-            </label>
-            <textarea
-              id="estimator-message"
-              value={besoin}
-              maxLength={ESTIMATOR_BESOIN_MAX}
-              rows={3}
-              placeholder={t("needPlaceholder")}
-              onChange={(event) => {
-                setBesoin(event.target.value);
-                clearError("message");
-              }}
-              className={`${fieldClass} min-h-28 py-3`}
-              aria-invalid={invalid("message") || undefined}
-            />
-            {invalid("message") ? <FieldError id="estimator-message-error">{t(ERROR_KEY.message)}</FieldError> : null}
-          </div>
-
-          {screen !== "resume" ? (
+          {screen !== "resultat" && screen !== "contact" ? (
             <div className="fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[61] border-t border-brand-navy/10 bg-white px-4 py-3 sm:static sm:inset-auto sm:z-auto sm:mt-6 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0">
               <button
                 type="button"
                 onClick={onContinue}
-                className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-brand-navy px-6 text-base font-semibold text-white sm:hidden"
+                className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-brand-navy px-6 text-base font-semibold text-white sm:w-auto"
               >
-                {screen === "besoin" ? t("seeSummary") : t("continue")}
-              </button>
-              <button
-                type="button"
-                onClick={onContinue}
-                className="hidden min-h-14 items-center justify-center rounded-full bg-brand-navy px-6 text-base font-semibold text-white sm:inline-flex"
-              >
-                {step === 2 ? t("seeSummary") : t("continue")}
+                {screen === "surface" ? t("seeEstimate") : t("continue")}
               </button>
             </div>
           ) : null}
 
-          {screen === "resume" ? (
+          {screen === "resultat" ? (
             <div>
               <Question ref={headingRef} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
-                {t("summaryTitle")}
+                {t("estimateTitle")}
               </Question>
-              <dl className="mt-4 divide-y divide-brand-navy/10 rounded-2xl border border-brand-navy/15">
-                <SummaryRow label={t("summaryProperty")} value={project ? t(PROPERTY_KEY[project as keyof typeof PROPERTY_KEY] ?? "unspecified") : ""} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("bien")} />
-                <SummaryRow label={t("summaryCity")} value={city === "Autre" ? t("cityOther") : city} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("ville")} />
+              <p className="mt-4 text-3xl font-semibold tracking-tight text-brand-navy" dir="ltr">
+                {rangeLabel}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-brand-navy/80">{t("estimateDisclaimer")}</p>
+              <dl className="mt-6 divide-y divide-brand-navy/10 rounded-2xl border border-brand-navy/15">
                 <SummaryRow label={t("summarySystem")} value={system ? t(SYSTEM_LABEL_KEY[system.id]) : ""} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("systeme")} />
-                <SummaryRow label={t("summarySurface")} value={request.surface} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("surface")} />
-                <SummaryRow label={t("summaryNeed")} value={request.besoin} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("besoin")} />
+                <SummaryRow label={t("summarySurface")} value={surfaceSummary} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("surface")} />
               </dl>
+              <button
+                type="button"
+                onClick={() => setScreen("contact")}
+                className="mt-6 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-brand-navy px-6 text-base font-semibold text-white sm:w-auto"
+              >
+                {t("askQuote")}
+              </button>
+            </div>
+          ) : null}
 
-              <form className="mt-8" noValidate onSubmit={onEmail}>
-                <h3 className="text-lg font-semibold text-brand-navy">{t("contactTitle")}</h3>
+          {screen === "contact" ? (
+            <div>
+              <Question ref={headingRef} tabIndex={-1} className="mt-8 text-xl font-semibold text-brand-navy outline-none">
+                {t("contactTitle")}
+              </Question>
+              <p className="mt-2 text-sm font-semibold text-brand-navy" dir="ltr">
+                {rangeLabel}
+              </p>
+              <p className="mt-1 text-sm text-brand-navy/75">{t("estimateDisclaimer")}</p>
+              <button type="button" onClick={() => setScreen("resultat")} className="mt-3 text-sm font-semibold text-brand-blue">
+                {t("back")}
+              </button>
+
+              <form className="mt-4" noValidate onSubmit={onEmail}>
                 <div aria-hidden="true" className="fixed -left-[10000px] h-px w-px overflow-hidden">
                   <label htmlFor="estimator-company">{t("honeypot")}</label>
                   <input id="estimator-company" value={company} onChange={(event) => setCompany(event.target.value)} tabIndex={-1} autoComplete="off" />
@@ -561,6 +557,29 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                   className={fieldClass}
                 />
                 {invalid("phone") ? <FieldError id="estimator-phone-error">{t(ERROR_KEY.phone)}</FieldError> : null}
+
+                <label htmlFor="estimator-city" className="mt-4 block text-sm font-semibold text-brand-navy">
+                  {t("cityQuestion")}
+                  <span aria-hidden="true"> *</span>
+                </label>
+                <select
+                  id="estimator-city"
+                  value={city}
+                  onChange={(event) => {
+                    setCity(event.target.value);
+                    clearError("city");
+                  }}
+                  className={fieldClass}
+                  aria-invalid={invalid("city") || undefined}
+                >
+                  <option value="">{t("cityChoose")}</option>
+                  {ESTIMATOR_CITIES.map((item) => (
+                    <option key={item} value={item}>
+                      {item === "Autre" ? t("cityOther") : item}
+                    </option>
+                  ))}
+                </select>
+                {invalid("city") ? <FieldError id="estimator-city-error">{t(ERROR_KEY.city)}</FieldError> : null}
 
                 {emailError ? (
                   <p role="status" className="mt-4 text-sm font-semibold text-brand-navy">

@@ -4,9 +4,16 @@ import {
   ESTIMATOR_CITIES,
   ESTIMATOR_PROPERTIES,
   ESTIMATOR_SYSTEM_VALUES,
+  ESTIMATOR_SYSTEMS,
   estimatorRequestLines,
   estimatorServiceName,
 } from "@/lib/estimator";
+import {
+  estimateProject,
+  formatEstimateRange,
+  parsePositiveNumber,
+  parseRoomCount,
+} from "@/lib/estimator-prices";
 import type { ServiceId } from "@/lib/landings/slugs";
 
 /** Cities published on the contact page, plus Autre. */
@@ -109,6 +116,7 @@ export type QuoteInput = {
   source: string;
   system: string;
   rooms: string;
+  range: string;
   /** Path of the page that sent the request, such as /fr/contact. */
   page: string;
   locale: string;
@@ -140,6 +148,26 @@ export function quoteFromFormData(form: FormData): QuoteInput {
   const source = oneLine(String(form.get("source") ?? "")) === "estimateur" ? "estimateur" : "";
   const system = source ? asChoice(oneLine(String(form.get("system") ?? "")), ESTIMATOR_SYSTEM_VALUES) : "";
   const rooms = source ? oneLine(String(form.get("rooms") ?? "")) : "";
+  const maintenanceRaw = source ? oneLine(String(form.get("maintenance") ?? "")) : "";
+  const maintenance = maintenanceRaw === "split" || maintenanceRaw === "gainable" ? maintenanceRaw : "";
+  const systemId = ESTIMATOR_SYSTEMS.find((item) => item.value === system)?.id ?? "";
+  const computed = source
+    ? formatEstimateRange(
+        estimateProject({
+          system: systemId,
+          surface: parsePositiveNumber(oneLine(String(form.get("surface") ?? ""))),
+          rooms: parseRoomCount(rooms),
+          maintenance,
+        }),
+        {
+          ttc: "DH TTC",
+          quote: "Sur devis",
+          visitQuote: "Sur devis après visite",
+          perVisit: "/ visite",
+          perYear: "/ an",
+        }
+      )
+    : "";
   const cityRaw = oneLine(String(form.get("city") ?? ""));
   const projectRaw = oneLine(String(form.get("project") ?? ""));
   const originService = asChoice(oneLine(String(form.get("originService") ?? "")), QUOTE_SERVICES);
@@ -157,6 +185,7 @@ export function quoteFromFormData(form: FormData): QuoteInput {
     source,
     system,
     rooms,
+    range: computed,
     page: oneLine(String(form.get("page") ?? "")).slice(0, 200),
     locale: oneLine(String(form.get("locale") ?? "")).slice(0, 8),
     originService,
@@ -232,8 +261,9 @@ export function quoteEmailText(input: QuoteInput, planName: string | null): stri
         project: input.project,
         city: input.city,
         system: input.system,
-        surface: input.surface,
+        surface: input.rooms ? `${input.surface}${input.surface ? ", " : ""}${input.rooms} pièces` : input.surface,
         besoin: input.message,
+        range: input.range,
         name: input.name,
         phone: input.phone,
       }),

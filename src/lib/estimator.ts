@@ -27,6 +27,7 @@ export const ESTIMATOR_BESOIN_MAX = 500;
 
 export type EstimatorSystemId =
   | "split"
+  | "multisplit"
   | "gainable"
   | "cassette"
   | "vrf"
@@ -59,6 +60,17 @@ export const ESTIMATOR_SYSTEMS: readonly EstimatorSystem[] = [
     id: "split",
     label: "Split mural",
     value: "Split mural",
+    caption: "",
+    image: "/brand/13-unites-exterieures.webp",
+    imageAlt: "Groupe extérieur de climatisation",
+    videoSrc: null,
+    href: null,
+    service: "Climatisation",
+  },
+  {
+    id: "multisplit",
+    label: "Multi-split",
+    value: "Multi-split",
     caption: "",
     image: "/brand/13-unites-exterieures.webp",
     imageAlt: "Groupe extérieur de climatisation",
@@ -177,6 +189,7 @@ export type EstimatorRequest = {
   system: string;
   surface: string;
   besoin: string;
+  range: string;
   name: string;
   phone: string;
 };
@@ -187,6 +200,7 @@ export function estimatorRequestLines(input: EstimatorRequest): string[] {
   if (input.project) lines.unshift(`Bien : ${input.project}`);
   if (input.system) lines.push(`Système : ${input.system}`);
   if (input.surface) lines.push(`Surface / pièces : ${input.surface}`);
+  if (input.range) lines.push(`Estimation indicative : ${input.range}`);
   if (input.besoin) lines.push(`Besoin : ${input.besoin}`);
   lines.push(`Nom : ${input.name}`, `Téléphone : ${input.phone}`);
   return lines;
