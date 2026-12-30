@@ -522,7 +522,7 @@ const ventilationHub: LandingPage = hubShell({
   pads: ["De Casablanca à Marrakech, littoral compris.", "Le débit se mesure sur place."],
   lead: [
     "La ventilation renouvelle l'air intérieur. Elle ne refroidit pas une pièce à la place d'une climatisation, et elle ne désenfume pas un parking.",
-    "AEROVENTIS étudie l'apport d'air neuf, les gaines, les bouches et, quand le projet le demande, l'extraction des pièces humides. Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech n'ont pas le même air extérieur : l'étude s'adapte à chaque ville.",
+    "AEROVENTIS étudie l'apport d'air neuf, les gaines, les bouches et, quand le projet le demande, l'extraction des pièces humides. Le débit et les prises d'air se décident sur le bâtiment, pendant la visite.",
   ],
   servicesIntro: "Trois sujets reviennent sur chaque visite. Le site change le débit et les prises d'air.",
   services: [
@@ -617,7 +617,7 @@ const plomberieHub: LandingPage = hubShell({
   pads: ["Le relevé des colonnes précède le tracé."],
   lead: [
     "La plomberie couvre l'alimentation, les évacuations et les pièces d'eau, en neuf comme en rénovation. Elle ne se résume pas à un appareil posé sur une attente inconnue.",
-    "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata n'ont pas les mêmes colonnes. Les condensats d'une climatisation se raccordent quand une évacuation réelle existe.",
+    "Les colonnes et les attentes se relèvent sur place. Les condensats d'une climatisation se raccordent quand une évacuation réelle existe.",
   ],
   servicesIntro: "Trois familles de travaux. Le bâti change le parcours des gaines.",
   services: [

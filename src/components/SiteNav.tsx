@@ -7,12 +7,12 @@ import { ArrowRight, ChevronDown, FileText, MapPin, Menu, Phone, X } from "lucid
 import Image from "next/image";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
+  BRAND_HEADER_LOGO_CLEARED_SRC,
   BRAND_HEADER_LOGO_HEIGHT,
-  BRAND_HEADER_LOGO_NO_BASELINE_HEIGHT,
-  BRAND_HEADER_LOGO_NO_BASELINE_SRC,
   BRAND_HEADER_LOGO_SRC,
   BRAND_HEADER_LOGO_WIDTH,
   HEADER_BASELINE,
+  HEADER_TAGLINE,
   PHONE_DISPLAY,
   PHONE_E164,
 } from "@/lib/constants";
@@ -193,22 +193,31 @@ export function SiteNav() {
                 className="h-full w-full object-contain object-left rtl:object-right"
               />
             ) : (
-              <span className="flex h-full w-full flex-col justify-center">
+              <span className="relative block h-full w-full">
                 <Image
-                  src={BRAND_HEADER_LOGO_NO_BASELINE_SRC}
+                  src={BRAND_HEADER_LOGO_CLEARED_SRC}
                   alt=""
                   width={BRAND_HEADER_LOGO_WIDTH}
-                  height={BRAND_HEADER_LOGO_NO_BASELINE_HEIGHT}
+                  height={BRAND_HEADER_LOGO_HEIGHT}
                   priority
                   sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
-                  className={`${locale === "ar" ? "h-[70%]" : "h-[78%]"} w-full object-contain object-left rtl:object-right`}
+                  className="h-full w-full object-contain object-left rtl:object-right"
                 />
-                <span
-                  className={`mt-0.5 block text-center font-semibold leading-none text-[#0A5BAA] ${
-                    locale === "ar" ? "text-[12px] tracking-normal sm:text-[13px]" : "text-[8px] tracking-[0.16em] sm:text-[9px]"
-                  }`}
-                >
-                  {HEADER_BASELINE[locale]}
+                <span className="absolute inset-x-0 bottom-0 start-[22%] text-center">
+                  <span
+                    className={`block font-semibold leading-none text-[#0A5BAA] ${
+                      locale === "ar" ? "text-[11px] tracking-normal" : "text-[8px] tracking-[0.04em] sm:text-[9px]"
+                    }`}
+                  >
+                    {HEADER_TAGLINE[locale]}
+                  </span>
+                  <span
+                    className={`mt-0.5 block font-semibold leading-none text-[#0A5BAA] ${
+                      locale === "ar" ? "text-[12px] tracking-normal" : "text-[9px] tracking-[0.1em] sm:text-[10px]"
+                    }`}
+                  >
+                    {HEADER_BASELINE[locale]}
+                  </span>
                 </span>
               </span>
             )}

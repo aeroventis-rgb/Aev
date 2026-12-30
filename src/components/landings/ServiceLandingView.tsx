@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { quoteServiceFor } from "@/lib/quote";
 import { comparisonRowsFor } from "@/lib/landings/shared";
+import { IMAGE_BLUR_DATA_URL } from "@/lib/constants";
 import { compactSeeAlso } from "@/lib/see-also";
 import type { LandingPage, LandingSection } from "@/lib/landings/types";
 
@@ -176,19 +177,24 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
                 caption={page.image.caption}
                 width={page.image.width}
                 height={page.image.height}
-                priority={Boolean(page.gallery?.length)}
+                priority
               />
               {page.gallery && page.gallery.length > 0 ? (
                 <ul className="mt-3 grid grid-cols-2 items-start gap-3">
                   {page.gallery.map((shot) => (
-                    <li key={shot.src} className="overflow-hidden rounded-md border border-brand-silver bg-[#e6eef6]">
+                    <li
+                      key={shot.src}
+                      className="relative overflow-hidden rounded-md border border-brand-silver bg-[#d5e3f0]"
+                      style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+                    >
                       <Image
                         src={shot.src}
                         alt={shot.alt}
-                        width={shot.width}
-                        height={shot.height}
+                        fill
                         loading="lazy"
-                        className="h-auto w-full bg-[#e6eef6]"
+                        placeholder="blur"
+                        blurDataURL={IMAGE_BLUR_DATA_URL}
+                        className="object-cover"
                         sizes="(max-width: 768px) 45vw, 360px"
                       />
                     </li>

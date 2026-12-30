@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
+import { IMAGE_BLUR_DATA_URL } from "@/lib/constants";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/routing";
@@ -72,8 +73,10 @@ export default async function RealisationsPage({ params }: Props) {
                       src={shot.src}
                       alt={tp(`${shot.key}.alt`)}
                       fill
-                      priority={index < 2}
-                      loading={index < 2 ? "eager" : "lazy"}
+                      priority={index < 4}
+                      loading={index < 4 ? "eager" : "lazy"}
+                      placeholder="blur"
+                      blurDataURL={IMAGE_BLUR_DATA_URL}
                       className="object-cover"
                       sizes="(max-width: 639px) 100vw, 520px"
                     />

@@ -208,19 +208,19 @@ const handwritten: LandingPage[] = [
     serviceId: "climatisation",
     serviceType: "Climatisation",
     areaServed: SERVICE_AREA_NAMES,
-    title: "Installation climatisation Casablanca",
+    title: "Installation de climatisation",
     description:
-      "Installation de climatisation à Casablanca : split, gainable et VRF après étude du logement. Fourniture et pose de marques présentées sur l'accueil.",
-    h1: "Installation de climatisation à Casablanca",
+      "Installation de climatisation : split, gainable et VRF après étude du logement, des plafonds et de l'emplacement prévu pour les groupes extérieurs.",
+    h1: "Installation de climatisation",
     headings: {
       services: "Split, gainable et VRF",
       comparison: "Comparer les systèmes",
       process: "De la visite à l'entretien",
-      faq: "Questions sur l'installation à Casablanca",
+      faq: "Questions sur l'installation",
     },
     lead: [
-      "L'installation de climatisation à Casablanca part du logement, pas d'une puissance au mètre carré. Casablanca, Mohammedia, Tamaris et Rabat imposent l'humidité du littoral. Marrakech impose une chaleur sèche et des toitures très exposées. Bouskoura et Zenata ajoutent la poussière des lotissements et des chantiers. AEROVENTIS est une société de climatisation à Casablanca : elle étudie le site avant de proposer un split, un gainable ou un VRF.",
-      "La fourniture des appareils fait partie du chantier. Pour qui cherche un fournisseur de climatisation à Casablanca, AEROVENTIS installe les marques déjà affichées sur l'accueil. Ce n'est pas une activité de négoce. Le détail des quartiers se précise pendant la visite.",
+      "L'installation de climatisation part du logement, pas d'une puissance au mètre carré. Le split, le gainable et le VRF ne demandent pas le même plafond ni le même nombre de groupes extérieurs. AEROVENTIS étudie le site avant de proposer un système.",
+      "La fourniture des appareils fait partie du chantier. AEROVENTIS installe les marques déjà affichées sur l'accueil. Ce n'est pas une activité de négoce. Le détail du logement se précise pendant la visite.",
     ],
     servicesIntro:
       "Trois familles d'appareils couvrent l'installation, à Casablanca comme dans les autres villes : villas, appartements et petits ensembles tertiaires.",
@@ -313,22 +313,22 @@ const handwritten: LandingPage[] = [
     serviceId: "climatisation-gainable",
     serviceType: "Climatisation gainable",
     areaServed: ["Casablanca", "Rabat", "Marrakech"],
-    title: "Climatisation gainable Casablanca",
+    title: "Climatisation gainable",
     description:
-      "Climatisation gainable à Casablanca : étude des gaines, des bouches et du faux plafond pour villas et immeubles. Les quartiers se précisent pendant la visite.",
-    h1: "Climatisation gainable à Casablanca, Rabat et Marrakech",
+      "Climatisation gainable : étude des gaines, des bouches et du faux plafond pour répartir l'air dans plusieurs pièces, si la hauteur disponible le permet.",
+    h1: "Climatisation gainable",
     headings: {
       services: "Gaines, bouches et zoning",
       comparison: "Gainable, split ou VRF",
       process: "Du plafond à la mise en service",
-      faq: "Questions sur le gainable à Casablanca",
+      faq: "Questions sur le gainable",
     },
     lead: [
-      "La climatisation gainable à Casablanca cache l'unité dans un faux plafond et distribue l'air par des gaines. Elle se justifie quand plusieurs pièces doivent être traitées sans multiplier les splits au mur. Elle ne se justifie pas si le plénum n'existe pas et ne peut pas être créé.",
-      "À Casablanca, Anfa, Californie, Ain Diab et Bouskoura n'ont pas le même plafond. À Rabat et Marrakech, le choix du système dépend aussi du logement.",
+      "La climatisation gainable cache l'unité dans un faux plafond et distribue l'air par des gaines. Elle se justifie quand plusieurs pièces doivent être traitées sans multiplier les splits au mur. Elle ne se justifie pas si le plénum n'existe pas et ne peut pas être créé.",
+      "Le choix dépend du logement : hauteur libre, accès aux filtres et place pour le groupe extérieur. Ces points se mesurent pendant la visite.",
     ],
     servicesIntro:
-      "Une climatisation gainable à Casablanca n'est pas un split dissimulé. L'étude porte sur les gaines, les bouches, la reprise d'air et l'accès aux filtres.",
+      "Une climatisation gainable n'est pas un split dissimulé. L'étude porte sur les gaines, les bouches, la reprise d'air et l'accès aux filtres.",
     services: [
       {
         title: "Réseau de gaines",
@@ -392,7 +392,7 @@ const handwritten: LandingPage[] = [
     ],
     links: [
       { href: "/climatisation-gainable-casablanca", label: "Gainable à Casablanca" },
-      { href: "/climatisation", label: "Installation de climatisation à Casablanca" },
+      { href: "/climatisation", label: "Installation de climatisation" },
       { href: "/climatisation-casablanca", label: "Climatisation à Casablanca" },
       { href: "/climatisation-rabat", label: "Climatisation à Rabat" },
       { href: "/climatisation-marrakech", label: "Climatisation à Marrakech" },

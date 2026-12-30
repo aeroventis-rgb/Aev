@@ -34,9 +34,21 @@ export default async function ZoneInterventionPage({ params }: Props) {
           bodyKey: "mohammediaBody",
           links: [{ href: "/climatisation-mohammedia", label: t("climMohammedia") }],
         },
-        { titleKey: "bouskouraTitle", bodyKey: "bouskouraBody", href: "/climatisation-bouskoura" },
-        { titleKey: "tamarisTitle", bodyKey: "tamarisBody", href: "/climatisation-tamaris" },
-        { titleKey: "zenataTitle", bodyKey: "zenataBody", href: "/climatisation-zenata" },
+        {
+          titleKey: "bouskouraTitle",
+          bodyKey: "bouskouraBody",
+          links: [{ href: "/climatisation-bouskoura", label: t("climBouskoura") }],
+        },
+        {
+          titleKey: "tamarisTitle",
+          bodyKey: "tamarisBody",
+          links: [{ href: "/climatisation-tamaris", label: t("climTamaris") }],
+        },
+        {
+          titleKey: "zenataTitle",
+          bodyKey: "zenataBody",
+          links: [{ href: "/climatisation-zenata", label: t("climZenata") }],
+        },
         {
           titleKey: "rabatTitle",
           bodyKey: "rabatBody",

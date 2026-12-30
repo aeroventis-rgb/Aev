@@ -144,6 +144,7 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
         },
       ],
       links: [
+        link("/climatisation", "Air-conditioning installation"),
         link("/climatisation-gainable-casablanca", "Ducted AC in Casablanca"),
         link("/entretien-climatisation-casablanca", "AC maintenance in Casablanca"),
         link("/climatisation-bouskoura", "Air conditioning in Bouskoura"),
@@ -295,6 +296,7 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
         },
       ],
       links: [
+        link("/climatisation", "تركيب أجهزة التكييف"),
         link("/climatisation-gainable-casablanca", "النظام بالقنوات في الدار البيضاء"),
         link("/entretien-climatisation-casablanca", "صيانة التكييف في الدار البيضاء"),
         link("/climatisation-bouskoura", "التكييف في بوسكورة"),

@@ -12,20 +12,20 @@ const ductedAr = { name: "التكييف بالقنوات", pathname: "/climatis
 export const serviceTranslations: Record<string, { en: LandingTranslation; ar: LandingTranslation }> = {
   climatisation: {
     en: {
-      title: "AC installation in Casablanca",
+      title: "Air-conditioning installation",
       description:
-        "Air-conditioning installation in Casablanca: split, ducted and VRF after a survey of the home. Supply and fitting of brands shown on the homepage.",
+        "Air-conditioning installation: split, ducted and VRF after a survey of the home, the ceilings and the place planned for the outdoor units on site.",
       serviceType: "Air conditioning",
-      h1: "Air-conditioning installation in Casablanca",
+      h1: "Air-conditioning installation",
       headings: {
         services: "Split, ducted and VRF",
         comparison: "Compare the systems",
         process: "From the visit to maintenance",
-        faq: "Questions on installation in Casablanca",
+        faq: "Questions on installation",
       },
       lead: [
-        "Air-conditioning installation in Casablanca starts from the home, not from a capacity per square metre. Casablanca, Mohammedia, Tamaris and Rabat bring coastal humidity. Marrakech brings dry heat and roofs that take the full sun. Bouskoura and Zenata add dust from new estates and building sites. AEROVENTIS is an air-conditioning company in Casablanca: the site is studied before a split, a ducted system or a VRF is proposed.",
-        "Supply of the units is part of the job. For anyone looking for an air-conditioning supplier in Casablanca, AEROVENTIS installs the brands already shown on the homepage. This is installation work, not a resale counter. Neighbourhood detail is confirmed during the visit.",
+        "Air-conditioning installation starts from the home, not from a capacity per square metre. A split, a ducted system and a VRF do not need the same ceiling or the same number of outdoor units. AEROVENTIS studies the site before proposing a system.",
+        "Supply of the units is part of the job. AEROVENTIS installs the brands already shown on the homepage. This is installation work, not a resale counter. The detail of the home is confirmed during the visit.",
       ],
       servicesIntro:
         "Three families of units cover the installation, in Casablanca as in the other cities: villas, apartments and small commercial premises.",
@@ -114,20 +114,20 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       breadcrumbs: [homeEn, { name: "Air conditioning" }],
     },
     ar: {
-      title: "تركيب التكييف في الدار البيضاء",
+      title: "تركيب أجهزة التكييف",
       description:
-        "تركيب التكييف في الدار البيضاء: سبليت ونظام بالقنوات وVRF بعد دراسة المسكن. توريد وتركيب العلامات المعروضة في الصفحة الرئيسية، بعد المعاينة.",
+        "تركيب التكييف: سبليت ونظام بالقنوات وVRF بعد دراسة المسكن والأسقف والمكان المعد للوحدات الخارجية، مع التوريد والتركيب بعد المعاينة في الموقع.",
       serviceType: "التكييف",
-      h1: "تركيب التكييف في الدار البيضاء",
+      h1: "تركيب أجهزة التكييف",
       headings: {
         services: "سبليت ونظام بالقنوات وVRF",
         comparison: "مقارنة الأنظمة",
         process: "من الزيارة إلى الصيانة",
-        faq: "أسئلة حول التركيب في الدار البيضاء",
+        faq: "أسئلة حول التركيب",
       },
       lead: [
-        "تركيب التكييف في الدار البيضاء ينطلق من المسكن، لا من قدرة بالمتر المربع. الدار البيضاء والمحمدية وتماريس والرباط تفرض رطوبة الساحل. مراكش تفرض حرارة جافة وأسطحاً شديدة التعرض. بوسكورة وزناتة تضيفان غبار التجزئات والأوراش. AEROVENTIS شركة تكييف في الدار البيضاء: تدرس الموقع قبل اقتراح سبليت أو نظام بالقنوات أو VRF.",
-        "توريد الأجهزة جزء من الورشة. لمن يبحث عن مورّد تكييف في الدار البيضاء، تركّب AEROVENTIS العلامات المعروضة أصلاً في الصفحة الرئيسية. هذا عمل تركيب، لا نشاط تجارة. تفصيل الأحياء يتحدد أثناء الزيارة.",
+        "تركيب التكييف ينطلق من المسكن، لا من قدرة بالمتر المربع. السبليت والنظام بالقنوات وVRF لا تحتاج السقف نفسه ولا العدد نفسه من الوحدات الخارجية. تدرس AEROVENTIS الموقع قبل اقتراح نظام.",
+        "توريد الأجهزة جزء من الورشة. تركّب AEROVENTIS العلامات المعروضة أصلاً في الصفحة الرئيسية. هذا عمل تركيب، لا نشاط تجارة. تفصيل المسكن يتحدد أثناء الزيارة.",
       ],
       servicesIntro:
         "ثلاث عائلات من الأجهزة تغطي التركيب، في الدار البيضاء كما في المدن الأخرى: فيلات وشقق ومجموعات خدمات صغيرة.",
@@ -218,23 +218,23 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
 
   "climatisation-gainable": {
     en: {
-      title: "Ducted AC across three cities",
+      title: "Ducted air conditioning",
       description:
-        "Ducted air conditioning in Casablanca: study of ducts, grilles and the ceiling void for villas and buildings. Neighbourhoods are confirmed during the visit.",
+        "Ducted air conditioning: study of ducts, grilles and the ceiling void so air can reach several rooms, when the available height allows it on site.",
       serviceType: "Ducted air conditioning",
-      h1: "Ducted air conditioning in Casablanca, Rabat and Marrakech",
+      h1: "Ducted air conditioning",
       headings: {
         services: "Ducts, grilles and zoning",
         comparison: "Ducted, split or VRF",
         process: "From the ceiling to commissioning",
-        faq: "Questions on ducted systems in Casablanca",
+        faq: "Questions on ducted systems",
       },
       lead: [
-        "Ducted air conditioning in Casablanca hides the unit in a ceiling void and distributes air through ducts. It is justified when several rooms must be treated without multiplying wall splits. It is not justified if the ceiling void does not exist and cannot be created.",
-        "In Casablanca, Anfa, California, Ain Diab and Bouskoura do not have the same ceiling. In Rabat and Marrakech, the system also depends on the home.",
+        "Ducted air conditioning hides the unit in a ceiling void and distributes air through ducts. It is justified when several rooms must be treated without multiplying wall splits. It is not justified if the ceiling void does not exist and cannot be created.",
+        "The choice depends on the home: free height, access to the filters and room for the outdoor unit. These points are measured during the visit.",
       ],
       servicesIntro:
-        "Ducted air conditioning in Casablanca is not a hidden split. The study covers the ducts, the grilles, the return air and access to the filters.",
+        "Ducted air conditioning is not a hidden split. The study covers the ducts, the grilles, the return air and access to the filters.",
       services: [
         {
           title: "Duct network",
@@ -299,7 +299,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       ],
       links: [
         { href: "/climatisation-gainable-casablanca", label: "Ducted AC in Casablanca" },
-        { href: "/climatisation", label: "AC installation in Casablanca" },
+        { href: "/climatisation", label: "Air-conditioning installation" },
         { href: "/climatisation-casablanca", label: "Air conditioning in Casablanca" },
         { href: "/climatisation-rabat", label: "Air conditioning in Rabat" },
         { href: "/climatisation-marrakech", label: "Air conditioning in Marrakech" },
@@ -311,23 +311,23 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       breadcrumbs: [homeEn, { name: "Ducted air conditioning" }],
     },
     ar: {
-      title: "تكييف بالقنوات في ثلاث مدن",
+      title: "التكييف بالقنوات",
       description:
-        "تكييف بالقنوات في الدار البيضاء: دراسة القنوات والفتحات وفراغ السقف للفيلات والعمارات. تفصيل الأحياء يتحدد بعد زيارة المسكن في المكان، لا قبلها.",
+        "التكييف بالقنوات: دراسة القنوات والفتحات وفراغ السقف لتوزيع الهواء في عدة غرف، عندما يسمح الارتفاع المتاح بذلك بعد القياس أثناء الزيارة في الموقع.",
       serviceType: "التكييف بالقنوات",
-      h1: "التكييف بالقنوات في الدار البيضاء والرباط ومراكش",
+      h1: "التكييف بالقنوات",
       headings: {
         services: "القنوات والفتحات والتقسيم",
         comparison: "قنوات أو سبليت أو VRF",
         process: "من السقف إلى التشغيل",
-        faq: "أسئلة حول النظام بالقنوات في الدار البيضاء",
+        faq: "أسئلة حول النظام بالقنوات",
       },
       lead: [
-        "التكييف بالقنوات في الدار البيضاء يخفي الوحدة في سقف مستعار ويوزع الهواء عبر قنوات. يُبرَّر حين يجب معالجة عدة غرف من دون تكثير السبليت على الجدار. لا يُبرَّر إذا لم يوجد فراغ السقف ولا يمكن إنشاؤه.",
-        "في الدار البيضاء، أنفا وكاليفورنيا وعين الذئاب وبوسكورة ليس لها السقف نفسه. في الرباط ومراكش يعتمد اختيار النظام أيضاً على المسكن.",
+        "التكييف بالقنوات يخفي الوحدة في سقف مستعار ويوزع الهواء عبر قنوات. يُبرَّر حين يجب معالجة عدة غرف من دون تكثير السبليت على الجدار. لا يُبرَّر إذا لم يوجد فراغ السقف ولا يمكن إنشاؤه.",
+        "يعتمد الاختيار على المسكن: الارتفاع الحر، والوصول إلى الفلاتر، ومكان الوحدة الخارجية. تُقاس هذه النقاط أثناء الزيارة.",
       ],
       servicesIntro:
-        "التكييف بالقنوات في الدار البيضاء ليس سبليت مخفياً. الدراسة تخص القنوات والفتحات وراجع الهواء والوصول إلى الفلاتر.",
+        "التكييف بالقنوات ليس سبليت مخفياً. الدراسة تخص القنوات والفتحات وراجع الهواء والوصول إلى الفلاتر.",
       services: [
         {
           title: "شبكة القنوات",
@@ -390,7 +390,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       ],
       links: [
         { href: "/climatisation-gainable-casablanca", label: "النظام بالقنوات في الدار البيضاء" },
-        { href: "/climatisation", label: "تركيب التكييف في الدار البيضاء" },
+        { href: "/climatisation", label: "تركيب أجهزة التكييف" },
         { href: "/climatisation-casablanca", label: "التكييف في الدار البيضاء" },
         { href: "/climatisation-rabat", label: "التكييف في الرباط" },
         { href: "/climatisation-marrakech", label: "التكييف في مراكش" },
