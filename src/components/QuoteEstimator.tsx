@@ -20,7 +20,7 @@ import {
   parseRoomCount,
 } from "@/lib/estimator-prices";
 import { quoteFromFormData, validateQuote, type QuoteField } from "@/lib/quote";
-import { trackEstimateShown, trackFormStart, trackFormSubmit } from "@/lib/analytics";
+import { trackEstimateShown, trackFormLeadConversion, trackFormStart, trackFormSubmit } from "@/lib/analytics";
 
 type Screen = "bien" | "systeme" | "surface" | "resultat" | "contact";
 
@@ -303,6 +303,7 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
         return;
       }
       trackFormSubmit(leadContext);
+      trackFormLeadConversion();
       setSent(true);
     } catch {
       setEmailError(true);

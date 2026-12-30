@@ -39,8 +39,8 @@ assert.equal(
   "AW-18127900372/phoneLeadLabel1",
 );
 
-assert.equal(leadConversionSendTo("phone"), null);
-assert.equal(leadConversionSendTo("whatsapp"), null);
+assert.equal(leadConversionSendTo("phone"), "AW-18127900372/fuHXCMb8xtgdENSdh8RD");
+assert.equal(leadConversionSendTo("whatsapp"), "AW-18127900372/sBEwCK_3xtgdENSdh8RD");
 
 for (const signal of ["ad_storage", "ad_user_data", "ad_personalization", "analytics_storage"]) {
   assert.match(GOOGLE_CONSENT_BOOTSTRAP, new RegExp(`"${signal}":"denied"`));
@@ -74,9 +74,20 @@ assert.equal(analytics.includes('"form_start"'), true);
 assert.equal(analytics.includes('"form_submit"'), true);
 assert.equal(analytics.includes("params.page"), true);
 assert.equal(analytics.includes("params.service"), true);
+assert.equal(analytics.includes("AW-18127900372/ijRwCKz3xtgdENSdh8RD"), true);
+assert.equal(analytics.includes("window.gtag?.("), true);
+assert.equal(analytics.includes("trackFormLeadConversion"), true);
 
 const quoteForm = readFileSync(new URL("../src/components/QuoteForm.tsx", import.meta.url), "utf8");
 assert.equal(quoteForm.includes("trackFormStart"), true);
 assert.equal(quoteForm.includes("trackFormSubmit"), true);
+assert.equal(quoteForm.includes("trackFormLeadConversion"), true);
+
+const estimator = readFileSync(new URL("../src/components/QuoteEstimator.tsx", import.meta.url), "utf8");
+assert.equal(estimator.includes("trackFormLeadConversion"), true);
+assert.equal(estimator.includes("onWhatsappClick"), true);
+
+const clicks = readFileSync(new URL("../src/components/LeadClickTracking.tsx", import.meta.url), "utf8");
+assert.equal(clicks.includes("estimatorWhatsappReady"), true);
 
 console.log("lead tracking checks passed");
