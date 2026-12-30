@@ -1518,7 +1518,7 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
         {
           question: "Is underfloor heating systematic in Rabat?",
           answer:
-            "No. The humid winter makes it useful when the screed is not done. In an apartment already tiled, height is often missing. The underfloor heating page says how the loops are laid.",
+            "No. The humid winter makes it useful when the screed is not done. In an apartment already tiled, height is often missing. The loops are laid in the screed, before the floor is finished.",
         },
         {
           question: "Who looks after the air of bathrooms?",

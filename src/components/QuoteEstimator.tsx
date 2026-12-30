@@ -588,17 +588,6 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-brand-navy/75">{t("privacyNote")}</p>
                 <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{t("responseTime")}</p>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">
-                  <a
-                    href="https://wa.me/212660989698"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-brand-blue underline-offset-4 hover:underline"
-                    dir="ltr"
-                  >
-                    {t("whatsappAlt")}
-                  </a>
-                </p>
               </form>
             </div>
           ) : null}

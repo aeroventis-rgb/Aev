@@ -127,7 +127,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       },
       lead: [
         "تركيب التكييف في الدار البيضاء ينطلق من المسكن، لا من قدرة بالمتر المربع. الدار البيضاء والمحمدية وتماريس والرباط تفرض رطوبة الساحل. مراكش تفرض حرارة جافة وأسطحاً شديدة التعرض. بوسكورة وزناتة تضيفان غبار التجزئات والأوراش. AEROVENTIS شركة تكييف في الدار البيضاء: تدرس الموقع قبل اقتراح سبليت أو نظام بالقنوات أو VRF.",
-        "توريد الأجهزة جزء من الورشة. لمن يبحث عن مورّد تكييف في الدار البيضاء، تركّب AEROVENTIS العلامات المعروضة أصلاً في الصفحة الرئيسية. هذا عمل تركيب، لا نشاط تجارة. تفصيل الأحياء موجود في صفحة كل مدينة.",
+        "توريد الأجهزة جزء من الورشة. لمن يبحث عن مورّد تكييف في الدار البيضاء، تركّب AEROVENTIS العلامات المعروضة أصلاً في الصفحة الرئيسية. هذا عمل تركيب، لا نشاط تجارة. تفصيل الأحياء يتحدد أثناء الزيارة.",
       ],
       servicesIntro:
         "ثلاث عائلات من الأجهزة تغطي التركيب، في الدار البيضاء كما في المدن الأخرى: فيلات وشقق ومجموعات خدمات صغيرة.",
@@ -324,7 +324,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       },
       lead: [
         "التكييف بالقنوات في الدار البيضاء يخفي الوحدة في سقف مستعار ويوزع الهواء عبر قنوات. يُبرَّر حين يجب معالجة عدة غرف من دون تكثير السبليت على الجدار. لا يُبرَّر إذا لم يوجد فراغ السقف ولا يمكن إنشاؤه.",
-        "تفصيل أحياء الدار البيضاء — أنفا وكاليفورنيا وعين الذئاب وبوسكورة — في صفحة النظام بالقنوات للدار البيضاء. للرباط ومراكش، يُقرأ اختيار النظام في صفحات التكييف لكل مدينة.",
+        "في الدار البيضاء، أنفا وكاليفورنيا وعين الذئاب وبوسكورة ليس لها السقف نفسه. في الرباط ومراكش يعتمد اختيار النظام أيضاً على المسكن.",
       ],
       servicesIntro:
         "التكييف بالقنوات في الدار البيضاء ليس سبليت مخفياً. الدراسة تخص القنوات والفتحات وراجع الهواء والوصول إلى الفلاتر.",
@@ -412,7 +412,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       h1: "Ducted air conditioning in Casablanca",
       lead: [
         "Ducted air conditioning in Casablanca is decided ceiling by ceiling. In Bouskoura, a new build often lets a ceiling void be reserved in the corridors before plastering. In Anfa, some villas already have a service ceiling; others do not. In California, a large share of apartments lack the height: promising it without a visit would be false. Ain Diab adds corrosion of the outdoor unit, even when there is only one.",
-        "This page covers only the hidden network in Casablanca. The principle of the ducts, for all the cities, is on the ducted air-conditioning page.",
+        "In Casablanca, the hidden network is decided ceiling by ceiling. The duct principle stays the same in the other cities.",
       ],
       servicesIntro:
         "The installation covers the indoor unit, the ducts, the grilles, the return and the single outdoor unit.",
@@ -496,7 +496,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       h1: "التكييف بالقنوات في الدار البيضاء",
       lead: [
         "النظام بالقنوات في الدار البيضاء يُحسم سقفاً بسقف. في بوسكورة يسمح البناء الجديد غالباً بحجز فراغ في الممرات قبل الجبس. في أنفا لبعض الفيلات سقف تقني قائم؛ ولغيرها لا. في كاليفورنيا يفتقر جزء كبير من الشقق إلى الارتفاع: الوعد به من دون زيارة يكون غير صحيح. عين الذئاب تضيف تآكل الوحدة، حتى إن لم يكن هناك سوى واحدة.",
-        "تعالج هذه الصفحة الشبكة المخفية في الدار البيضاء فقط. مبدأ القنوات، لمجموع المدن، في صفحة التكييف بالقنوات.",
+        "في الدار البيضاء تُحسم الشبكة المخفية سقفاً بسقف. مبدأ القنوات يبقى نفسه في المدن الأخرى.",
       ],
       servicesIntro: "يشمل التركيب الوحدة الداخلية والقنوات والفتحات والراجع والوحدة الخارجية الوحيدة.",
       services: [
@@ -1102,7 +1102,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         faq: "Questions on maintenance in Casablanca",
       },
       lead: [
-        "This page describes AC maintenance in Casablanca: a visit to a unit already in place, to check and clean what is reachable. It does not describe a new installation. The choice of a split, a ducted system or a VRF is made on the city's air-conditioning pages.",
+        "This page describes AC maintenance in Casablanca: a visit to a unit already in place, to check and clean what is reachable. It does not describe a new installation. The choice of a split, a ducted system or a VRF is made after the visit.",
         "In Casablanca, coastal humidity fills condensate trays and salt settles on the outdoor unit. In Bouskoura, Zenata or near a building site, dust is more likely to clog the filters. Mohammedia and Tamaris stay on the same sea air as the Casablanca coast.",
         "The visit can be a one-off, for example before summer, or sit inside a maintenance contract. The contract can group other equipment and other cities. It is described separately. Here, the subject is air conditioning in Casablanca and nearby areas.",
       ],
@@ -1181,7 +1181,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         {
           question: "Which areas around Casablanca are covered?",
           answer:
-            "Casablanca, Bouskoura, Mohammedia, Tamaris and Zenata. For Rabat or Marrakech, start from the city's air-conditioning page, or from the maintenance contract if you want planned visits.",
+            "Casablanca, Bouskoura, Mohammedia, Tamaris and Zenata. For Rabat or Marrakech, the climate changes the visit. A maintenance contract is useful if you want planned visits.",
         },
         {
           question: "How do I write on WhatsApp?",

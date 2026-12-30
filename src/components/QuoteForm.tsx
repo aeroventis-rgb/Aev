@@ -436,17 +436,6 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
             </div>
             <p className="text-sm leading-relaxed text-brand-navy/75 sm:col-span-2">{tQuote("privacyNote")}</p>
             <p className="text-sm leading-relaxed text-brand-navy/75 sm:col-span-2">{tQuote("responseTime")}</p>
-            <p className="text-sm leading-relaxed text-brand-navy/75 sm:col-span-2">
-              <a
-                href="https://wa.me/212660989698"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-brand-blue underline-offset-4 hover:underline"
-                dir="ltr"
-              >
-                {tQuote("whatsappAlt")}
-              </a>
-            </p>
           </form>
         )}
       </div>
