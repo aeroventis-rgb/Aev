@@ -97,4 +97,4 @@ C'est fortement conseillé, car le gainable a besoin d'un faux plafond suffisant
 Le choix du matériel, son emplacement (à l'abri des embruns directs si possible) et un entretien régulier sont essentiels en bord de mer. L'étude en tient compte dès le départ.
 
 ### Comment demander une étude à AEROVENTIS ?
-Contactez-nous via WhatsApp ou le formulaire du site [aeroventis.ma](https://www.aeroventis.ma/fr) avec vos plans. Nous vous proposons ensuite un échange pour comprendre votre projet.
+Contactez-nous via WhatsApp ou le formulaire du site [site AEROVENTIS](https://www.aeroventis.ma/fr) avec vos plans. Nous vous proposons ensuite un échange pour comprendre votre projet.

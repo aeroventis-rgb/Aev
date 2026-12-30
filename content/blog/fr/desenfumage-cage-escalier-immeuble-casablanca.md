@@ -95,7 +95,7 @@ Prévoir ces points au départ coûte moins cher que de corriger une installatio
 
 AEROVENTIS intervient à Casablanca et dans la région sur la **ventilation**, l'**extraction** et le **désenfumage**, de l'étude à l'installation et à la maintenance. Nous pouvons faire le point sur l'état du désenfumage de votre cage d'escalier, réaliser les essais, remettre en état les éléments défaillants et vous proposer un suivi régulier.
 
-Vous êtes syndic ou gestionnaire d'une résidence à Casablanca ? [Contactez-nous](/fr/contact) pour un diagnostic de votre installation.
+Vous êtes syndic ou gestionnaire d'une résidence à Casablanca ? [demander un devis à AEROVENTIS](/fr/contact) pour un diagnostic de votre installation.
 
 ## FAQ
 

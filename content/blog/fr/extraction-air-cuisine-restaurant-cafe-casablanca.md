@@ -74,7 +74,7 @@ Un variateur de vitesse bien réglé est aussi un vrai plus : il permet de tourn
 
 L'extraction d'air s'anticipe avant la pose du faux plafond et du carrelage. Vérifier la possibilité de passage en gaine technique ou en façade, la puissance électrique disponible, le besoin en air neuf et les contraintes de la copropriété évite des reprises coûteuses une fois le chantier lancé.
 
-Basée à Casablanca, l'équipe AEROVENTIS accompagne les restaurateurs, gérants de cafés, snacks, boulangeries et cuisines professionnelles pour l'étude, la fourniture, la pose et la maintenance de leurs systèmes d'extraction et de ventilation. Pour parler de votre projet ou planifier une visite technique, contactez-nous sur [www.aeroventis.ma](https://www.aeroventis.ma).
+Basée à Casablanca, l'équipe AEROVENTIS accompagne les restaurateurs, gérants de cafés, snacks, boulangeries et cuisines professionnelles pour l'étude, la fourniture, la pose et la maintenance de leurs systèmes d'extraction et de ventilation. Pour parler de votre projet ou planifier une visite technique, contactez-nous sur [site AEROVENTIS](https://www.aeroventis.ma).
 
 ## FAQ
 

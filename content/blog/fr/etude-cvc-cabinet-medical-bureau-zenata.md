@@ -85,4 +85,4 @@ Oui, la proximité de l'océan expose les unités extérieures à l'air marin et
 
 ---
 
-Vous préparez l'aménagement d'un cabinet médical, d'un centre de soins ou de bureaux à Zenata, Mohammedia ou Casablanca ? **AEROVENTIS** vous accompagne de l'étude CVC jusqu'à l'installation, la mise en service et la maintenance. Contactez notre équipe sur [www.aeroventis.ma](https://www.aeroventis.ma) pour étudier votre projet.
+Vous préparez l'aménagement d'un cabinet médical, d'un centre de soins ou de bureaux à Zenata, Mohammedia ou Casablanca ? **AEROVENTIS** vous accompagne de l'étude CVC jusqu'à l'installation, la mise en service et la maintenance. Contactez notre équipe sur [site AEROVENTIS](https://www.aeroventis.ma) pour étudier votre projet.

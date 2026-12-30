@@ -85,7 +85,7 @@ Pour un appartement neuf à Zenata, pensez aussi à faire vérifier l'installati
 
 ## AEROVENTIS à vos côtés à Zenata
 
-AEROVENTIS accompagne les particuliers et les professionnels à Zenata, Casablanca, Mohammedia et dans toute la région pour l'installation, l'entretien et le dépannage de la climatisation. Vous avez une fuite d'eau sur votre climatiseur ou vous voulez planifier son entretien ? Contactez-nous via le site [www.aeroventis.ma](https://www.aeroventis.ma/fr) pour un diagnostic.
+AEROVENTIS accompagne les particuliers et les professionnels à Zenata, Casablanca, Mohammedia et dans toute la région pour l'installation, l'entretien et le dépannage de la climatisation. Vous avez une fuite d'eau sur votre climatiseur ou vous voulez planifier son entretien ? Contactez-nous via le site [site AEROVENTIS](https://www.aeroventis.ma/fr) pour un diagnostic.
 
 ## FAQ
 

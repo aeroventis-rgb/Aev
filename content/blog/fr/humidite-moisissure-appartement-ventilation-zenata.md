@@ -103,7 +103,7 @@ Une ventilation efficace demande peu d'entretien, mais un entretien régulier : 
 
 ## Faites le point avec AEROVENTIS
 
-Depuis 2017, AEROVENTIS accompagne les particuliers et les professionnels pour la climatisation, la ventilation et l'extraction à Casablanca, Zenata, Mohammedia, Bouskoura, Tamaris, Rabat et Marrakech. Si votre appartement souffre d'humidité ou de moisissures, nous pouvons étudier votre logement et vous proposer une solution de ventilation adaptée : extracteur, hotte avec évacuation ou VMC. Contactez-nous via [www.aeroventis.ma](https://www.aeroventis.ma/fr) pour en parler.
+Depuis 2017, AEROVENTIS accompagne les particuliers et les professionnels pour la climatisation, la ventilation et l'extraction à Casablanca, Zenata, Mohammedia, Bouskoura, Tamaris, Rabat et Marrakech. Si votre appartement souffre d'humidité ou de moisissures, nous pouvons étudier votre logement et vous proposer une solution de ventilation adaptée : extracteur, hotte avec évacuation ou VMC. Contactez-nous via [site AEROVENTIS](https://www.aeroventis.ma/fr) pour en parler.
 
 ## FAQ
 

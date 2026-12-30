@@ -91,7 +91,7 @@ Une ventilation encrassée perd vite son efficacité. Pensez à :
 
 ## AEROVENTIS à vos côtés à Casablanca
 
-AEROVENTIS accompagne les particuliers et les professionnels à Casablanca, Bouskoura, Mohammedia, Rabat et Marrakech pour l'étude, l'installation et l'entretien de la ventilation, de la VMC, de l'extraction et de la climatisation. Votre salle de bain sans fenêtre garde la buée ou l'odeur d'humidité ? Contactez-nous via le site [www.aeroventis.ma](https://www.aeroventis.ma/fr) pour un diagnostic et une solution adaptée à votre logement.
+AEROVENTIS accompagne les particuliers et les professionnels à Casablanca, Bouskoura, Mohammedia, Rabat et Marrakech pour l'étude, l'installation et l'entretien de la ventilation, de la VMC, de l'extraction et de la climatisation. Votre salle de bain sans fenêtre garde la buée ou l'odeur d'humidité ? Contactez-nous via le site [site AEROVENTIS](https://www.aeroventis.ma/fr) pour un diagnostic et une solution adaptée à votre logement.
 
 ## FAQ
 

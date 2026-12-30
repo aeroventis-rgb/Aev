@@ -14,6 +14,7 @@ import {
   type EstimatorSystemId,
 } from "@/lib/estimator";
 import {
+  estimatePower,
   estimateProject,
   formatEstimateRange,
   parsePositiveNumber,
@@ -121,6 +122,8 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
     perVisit: t("pricePerVisit"),
     perYear: t("pricePerYear"),
   });
+  const power = estimate.kind === "range" ? estimatePower({ system: systemId, surface: surfaceValue, rooms: roomValue, maintenance }) : null;
+  const powerLabel = power ? formatPowerLabel(power, locale, t) : null;
   const surfaceSummary = [surfaceValue ? `${surfaceValue} m²` : "", roomValue ? `${roomValue} ${t("roomsShort")}` : ""]
     .filter(Boolean)
     .join(", ");
@@ -396,7 +399,7 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                     selected={systemId === item.id}
                     label={t(SYSTEM_LABEL_KEY[item.id])}
                     caption={item.id === "gainable" ? t("ductedCaption") : item.id === "unsure" ? t("systemUnsureCaption") : item.caption}
-                    viewPage={t("viewPage")}
+                    viewPage={item.href === "/pompe-a-chaleur-air-eau" ? t("viewHeatPump") : item.href === "/ventilation" ? t("viewVentilation") : t(SYSTEM_LABEL_KEY[item.id])}
                     onSelect={() => {
                       setSystemId(item.id);
                       clearError("system");
@@ -481,6 +484,14 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
               <p className="mt-4 text-3xl font-semibold tracking-tight text-brand-navy" dir="ltr">
                 {rangeLabel}
               </p>
+              {powerLabel ? (
+                <p className="mt-3 text-base font-semibold text-brand-navy" dir="ltr">
+                  {powerLabel}
+                </p>
+              ) : null}
+              {power ? (
+                <p className="mt-1 text-sm leading-relaxed text-brand-navy/75">{t("estimatePowerRule", { watts: power.wattsPerM2 })}</p>
+              ) : null}
               <p className="mt-3 text-sm leading-relaxed text-brand-navy/80">{t("estimateDisclaimer")}</p>
               <dl className="mt-6 divide-y divide-brand-navy/10 rounded-2xl border border-brand-navy/15">
                 <SummaryRow label={t("summarySystem")} value={system ? t(SYSTEM_LABEL_KEY[system.id]) : ""} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("systeme")} />
@@ -504,6 +515,11 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
               <p className="mt-2 text-sm font-semibold text-brand-navy" dir="ltr">
                 {rangeLabel}
               </p>
+              {powerLabel ? (
+                <p className="mt-1 text-sm font-semibold text-brand-navy" dir="ltr">
+                  {powerLabel}
+                </p>
+              ) : null}
               <p className="mt-1 text-sm text-brand-navy/75">{t("estimateDisclaimer")}</p>
               <button type="button" onClick={() => setScreen("resultat")} className="mt-3 text-sm font-semibold text-brand-blue">
                 {t("back")}
@@ -707,6 +723,21 @@ function SystemMedia({ system }: { system: EstimatorSystem }) {
       ) : null}
     </span>
   );
+}
+
+function formatPowerLabel(
+  power: { kw: number; btu: number; unitBtu: number | null; rooms: number | null },
+  locale: string,
+  t: (key: string, values?: Record<string, string | number>) => string
+) {
+  const kw = power.kw.toFixed(1).replace(".", locale === "en" ? "." : ",");
+  const btu = String(power.btu).replace(/\B(?=(\d{3})+(?!\d))/g, locale === "en" ? "," : " ");
+  const base = t("estimatePower", { kw, btu });
+  if (power.unitBtu && power.rooms) {
+    const unit = String(power.unitBtu).replace(/\B(?=(\d{3})+(?!\d))/g, locale === "en" ? "," : " ");
+    return `${base} ${t("estimatePowerRooms", { rooms: power.rooms, unit })}`;
+  }
+  return base;
 }
 
 function FieldError({ id, children }: { id: string; children: string }) {

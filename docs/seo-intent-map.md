@@ -46,3 +46,18 @@ These are proposals only. Do not treat them as live rules.
 | Homepage `#realisations` | `/realisations` as the indexable URL | The new page is the crawlable projects URL. The homepage section can stay as an in-page anchor. |
 
 Search Console (`sc-domain:aeroventis.ma`) should be checked before any of the “do not redirect” rows is changed. This pull request does not add redirects.
+
+## Remaining blog overlaps, no redirect applied
+
+Blog articles stay guides. Each published article now links to the matching service page with a descriptive anchor. These titles still sit close to a master intent and should be reviewed in Search Console before any redirect:
+
+| Blog URL | Nearby master page | Why it stays |
+| --- | --- | --- |
+| `/blog/climatisation-gainable-appartement-casablanca` | `/climatisation-gainable-casablanca` | Apartment guide, not the city ducted service page. |
+| `/blog/climatisation-gainable-villa-marrakech` | `/climatisation-gainable` | Villa guide. No Marrakech ducted master page exists. |
+| `/blog/depannage-climatisation-rabat` | `/climatisation-rabat` | Repair guide, while the master page is installation in Rabat. |
+| `/blog/entretien-climatisation-hiver-bouskoura` | `/entretien-climatisation-casablanca` | Seasonal maintenance guide. The master maintenance page is Casablanca. |
+| `/blog/ventilation-riad-marrakech` | `/ventilation-marrakech` | Riad guide, not the city ventilation service page. |
+| `/blog/prix-installation-climatisation-casablanca` | `/climatisation-casablanca` | Price guide. The file is still a draft while a placeholder remains. |
+
+Candidate redirects, not applied: none of these guides should 301 to the master page unless Search Console shows the article ranking for the service query and the owner approves.

@@ -97,7 +97,7 @@ Pour le syndic, tenir un registre de ces visites est une bonne pratique : il per
 
 ## AEROVENTIS vous accompagne
 
-Depuis 2017, AEROVENTIS intervient en climatisation, ventilation, extraction et désenfumage à Casablanca et dans sa région, dont Bouskoura. Nous accompagnons les syndics et les gestionnaires de résidences pour l'étude, l'installation, la mise en service et l'entretien des systèmes de ventilation et de désenfumage de parkings. Vous souhaitez faire le point sur l'installation de votre résidence ? Contactez-nous via [www.aeroventis.ma](https://www.aeroventis.ma/fr) pour une visite technique.
+Depuis 2017, AEROVENTIS intervient en climatisation, ventilation, extraction et désenfumage à Casablanca et dans sa région, dont Bouskoura. Nous accompagnons les syndics et les gestionnaires de résidences pour l'étude, l'installation, la mise en service et l'entretien des systèmes de ventilation et de désenfumage de parkings. Vous souhaitez faire le point sur l'installation de votre résidence ? Contactez-nous via [site AEROVENTIS](https://www.aeroventis.ma/fr) pour une visite technique.
 
 ## FAQ
 

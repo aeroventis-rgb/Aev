@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "Climatisation à Mohammedia : bien choisir pour votre appartement ou votre villa"
-seo_title: "Climatisation à Mohammedia : appartement, villa | AEROVENTIS"
+title: "Bien choisir la climatisation d'un appartement ou d'une villa à Mohammedia"
+seo_title: "Choisir une clim pour appartement ou villa à Mohammedia | AEROVENTIS"
 meta_description: "Installer une clim à Mohammedia ? Split, multisplit ou gainable, bord de mer, humidité, emplacement et entretien : nos conseils pour choisir la bonne solution."
 slug: climatisation-mohammedia-appartement-villa
 lang: fr
@@ -91,7 +91,7 @@ Un entretien régulier aide à garder de bonnes performances, à limiter les ode
 
 ## Pourquoi faire appel à AEROVENTIS à Mohammedia
 
-AEROVENTIS travaille en climatisation, ventilation, plomberie et maintenance pour les villas, les immeubles et les projets neufs, à [Casablanca](/fr/climatisation-casablanca), Mohammedia, Rabat, Marrakech et dans les environs. Notre approche est simple : écouter votre besoin, venir voir sur place, proposer une solution claire et l'installer proprement. Après l'installation, nous pouvons aussi assurer [l'entretien](/fr/contrat-entretien) et le SAV de votre climatisation.
+AEROVENTIS travaille en climatisation, ventilation, plomberie et maintenance pour les villas, les immeubles et les projets neufs, à [Casablanca pour la climatisation](/fr/climatisation-casablanca), Mohammedia, Rabat, Marrakech et dans les environs. Notre approche est simple : écouter votre besoin, venir voir sur place, proposer une solution claire et l'installer proprement. Après l'installation, nous pouvons aussi assurer [le contrat d'entretien](/fr/contrat-entretien) et le SAV de votre climatisation.
 
 Vous avez un projet de climatisation à Mohammedia ? Contactez-nous sur [WhatsApp](https://wa.me/212660989698) pour en parler et organiser une visite technique.
 
