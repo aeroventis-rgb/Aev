@@ -84,7 +84,7 @@
     "galleryPlumbing": "Industrial ventilation pipework — drainage and fluid networks",
     "galleryFinish": "Wall-mounted smart thermostat — precise indoor climate regulation",
     "plan": "Architectural floor plan with a pencil.",
-    "heroVilla": "Contemporary villa with a pool, outdoor units and a duct overlay.",
+    "heroVilla": "Residence around the pool at Bahia Golf Beach.",
     "cardClimate": "Linear ceiling supply grille.",
     "cardVent": "Metal ventilation ducts.",
     "cardPlumb": "Blue, red and grey pipes.",
@@ -245,7 +245,10 @@
     "serviceHammam": "Beldi hammam",
     "serviceMaintenance": "Maintenance & after-sales",
     "planButton": "Choose a file",
-    "planNone": "No file chosen"
+    "planNone": "No file chosen",
+    "privacyNote": "Your contact details are used only to handle your request.",
+    "responseTime": "Reply within 2 hours (Monday–Saturday, 8am–7pm).",
+    "whatsappAlt": "Message on WhatsApp"
   },
   "Estimator": {
     "title": "Describe your project",
@@ -311,7 +314,10 @@
     "systemMaintenance": "Maintenance & after-sales",
     "systemUnsure": "I am not sure",
     "systemUnsureCaption": "AEROVENTIS can advise me",
-    "ductedCaption": "No visible indoor unit: cool air comes from a discreet slot in the false ceiling, room by room."
+    "ductedCaption": "No visible indoor unit: cool air comes from a discreet slot in the false ceiling, room by room.",
+    "privacyNote": "Your contact details are used only to handle your request.",
+    "responseTime": "Reply within 2 hours (Monday–Saturday, 8am–7pm).",
+    "whatsappAlt": "Message on WhatsApp"
   },
   "serviceLanding": {
     "services": "Services",
@@ -351,7 +357,7 @@
     "heading": "Legal notice",
     "intro": "These legal notices govern use of the website published by AEROVENTIS.",
     "editorTitle": "Publisher",
-    "editorBody": "AEROVENTIS — company specializing in air conditioning, ventilation and plumbing. Address: 10 rue Liberté, 3e étage, appt 5, Casablanca. ICE: 004022012000086. Contact: phone 06 60 98 96 98 (calling from Morocco), email contact@aeroventis.ma. Services in Casablanca, Rabat and Marrakech.",
+    "editorBody": "AEROVENTIS — company specializing in air conditioning, ventilation and plumbing. Address: 10 rue Liberté, 3rd floor, apt 5, Casablanca. ICE: 004022012000086. Contact: phone 06 60 98 96 98 (calling from Morocco), email contact@aeroventis.ma. Services in Casablanca, Rabat and Marrakech.",
     "intellectualTitle": "Intellectual property",
     "intellectualBody": "Site elements (texts, visuals, logo, layout) are protected. Unauthorized reproduction is prohibited.",
     "hostingTitle": "Hosting",
@@ -497,7 +503,11 @@
     "next": "Next page",
     "pagination": "Journal pagination",
     "pageStatus": "Page {page} of {total}",
-    "breadcrumbLabel": "Breadcrumb"
+    "breadcrumbLabel": "Breadcrumb",
+    "author": "AEROVENTIS team",
+    "ctaTitle": "Request a quote",
+    "ctaQuote": "Request a quote",
+    "ctaWhatsapp": "Message on WhatsApp"
   },
   "home": {
     "heroTitleLead": "Air conditioning in Casablanca",
@@ -514,7 +524,7 @@
     "planMessage": "Hello AEROVENTIS, I would like to send the plan of my home for a study.",
     "heroCities": "Casablanca · Rabat · Marrakech",
     "trustExpertise": "Proven expertise",
-    "trustQuality": "Quality assured",
+    "trustQuality": "Labour guarantee: 1 year",
     "trustSupport": "Personal support",
     "trustService": "Responsive after-sales",
     "discover": "Discover our expertise",
@@ -607,7 +617,14 @@
     "homeTopAlt": "AEROVENTIS home page: navigation, the headline about technical excellence in the service of comfort, cards for air conditioning, ventilation, plumbing and maintenance, and the cities Casablanca, Rabat and Marrakech. Technicians in front of a villa.",
     "maintenanceLink": "Air-conditioning maintenance in Casablanca",
     "contractTitle": "Maintenance contract",
-    "contractBody": "Air conditioning, heat pump, ventilation, underfloor heating and plumbing. Visits according to your needs, quoted on request."
+    "contractBody": "Air conditioning, heat pump, ventilation, underfloor heating and plumbing. Visits according to your needs, quoted on request.",
+    "trustLabour": "Labour guarantee: 1 year",
+    "proofLabel": "AEROVENTIS facts",
+    "proofSince": "Since 2017",
+    "proofProjects": "150+ projects completed",
+    "proofReply": "Reply within 2 hours",
+    "proofLabour": "Labour guarantee: 1 year",
+    "proofZones": "Casablanca, Rabat, Marrakech"
   },
   "portfolio": {
     "eyebrow": "Site photographs",

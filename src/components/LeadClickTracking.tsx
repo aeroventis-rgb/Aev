@@ -40,7 +40,12 @@ export function LeadClickTracking() {
       if (previous !== undefined && now - previous < DEDUPE_MS) return;
       lastFired.set(key, now);
 
-      trackLeadClick(lead.method, lead.href, anchor.textContent ?? undefined);
+      const serviceField = document.querySelector<HTMLInputElement>('input[name="originService"]');
+      const service = serviceField?.value || window.location.pathname.split("/").filter(Boolean)[1] || "";
+      trackLeadClick(lead.method, lead.href, anchor.textContent ?? undefined, {
+        page: window.location.pathname,
+        service,
+      });
     };
 
     document.addEventListener("click", onClick, true);

@@ -9,6 +9,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { getPublishedPost, getPublishedPosts, markdownToPlain, publishedLocalesForSlug } from "@/lib/blog";
+import { formatArticleDate } from "@/lib/format-date";
 import { isLocale } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/schema";
@@ -100,7 +101,9 @@ export default async function BlogArticlePage({ params }: Props) {
           />
           <header className="border-b border-brand-silver pb-8">
             <p className="text-sm text-brand-navy/60">
-              <time dateTime={post.date}>{post.date}</time>
+              <time dateTime={post.date}>{formatArticleDate(post.date, post.locale)}</time>
+              <span aria-hidden> · </span>
+              <span>{t("author")}</span>
             </p>
             <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-brand-ink sm:text-3xl md:text-4xl">
               {post.title}
@@ -141,6 +144,27 @@ export default async function BlogArticlePage({ params }: Props) {
               </div>
             </section>
           ) : null}
+          <section className="mt-12 rounded-md border border-brand-silver bg-[#f4f8fc] p-6" aria-labelledby="article-cta-heading">
+            <h2 id="article-cta-heading" className="text-xl font-semibold tracking-tight text-brand-ink">
+              {t("ctaTitle")}
+            </h2>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href={{ pathname: "/", hash: "contact" }}
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-navy px-5 text-sm font-semibold text-white"
+              >
+                {t("ctaQuote")}
+              </Link>
+              <a
+                href="https://wa.me/212660989698"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-navy bg-white px-5 text-sm font-semibold text-brand-navy"
+              >
+                {t("ctaWhatsapp")}
+              </a>
+            </div>
+          </section>
           <p className="mt-12">
             <Link href="/blog" className="inline-flex min-h-11 items-center font-bold text-brand-blue underline-offset-4 hover:underline">
               ← {t("heading")}

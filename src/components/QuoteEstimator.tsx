@@ -15,6 +15,7 @@ import {
   type EstimatorSystemId,
 } from "@/lib/estimator";
 import { quoteFromFormData, validateQuote, type QuoteField } from "@/lib/quote";
+import { trackFormStart, trackFormSubmit } from "@/lib/analytics";
 
 type Screen = "bien" | "ville" | "systeme" | "surface" | "besoin" | "resume";
 
@@ -93,11 +94,19 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
   const t = useTranslations("Estimator");
   const pathname = usePathname() || "/";
   const originPage = `/${locale}${pathname === "/" ? "" : pathname}`;
+  const formStarted = useRef(false);
   const mounted = useRef(false);
   const [screen, setScreen] = useState<Screen>("bien");
   const [project, setProject] = useState("");
   const [city, setCity] = useState("");
   const [systemId, setSystemId] = useState<EstimatorSystemId | "">(defaultSystem ?? "");
+  const leadContext = { page: originPage, service: systemId || defaultSystem || "" };
+
+  function markFormStarted() {
+    if (formStarted.current) return;
+    formStarted.current = true;
+    trackFormStart(leadContext);
+  }
   const [surface, setSurface] = useState("");
   const [besoin, setBesoin] = useState("");
   const [name, setName] = useState("");
@@ -248,6 +257,7 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
     }
     const body = formData();
     void fetch("/api/devis", { method: "POST", body, keepalive: true }).catch(() => {});
+    trackFormSubmit(leadContext);
     window.setTimeout(() => setSent(true), 0);
   }
 
@@ -274,6 +284,7 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
         else setEmailError(true);
         return;
       }
+      trackFormSubmit(leadContext);
       setSent(true);
     } catch {
       setEmailError(true);
@@ -285,7 +296,7 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
   const invalid = (field: string) => errors.includes(field);
 
   return (
-    <section id={anchorId} tabIndex={-1} className={`scroll-mt-36 outline-none ${embedded ? "pb-36 pt-4 sm:pb-4" : "mx-auto max-w-3xl px-4 pb-40 pt-6 sm:px-6 sm:pb-16 sm:pt-10"}`}>
+    <section id={anchorId} tabIndex={-1} onFocusCapture={markFormStarted} className={`scroll-mt-36 outline-none ${embedded ? "pb-36 pt-4 sm:pb-4" : "mx-auto max-w-3xl px-4 pb-40 pt-6 sm:px-6 sm:pb-16 sm:pt-10"}`}>
       <p className="text-sm font-semibold text-brand-blue">AEROVENTIS</p>
       <Title className="mt-2 text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">{t("title")}</Title>
 
@@ -575,6 +586,19 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                     {pending ? t("sending") : t("sendEmail")}
                   </button>
                 </div>
+                <p className="mt-4 text-sm leading-relaxed text-brand-navy/75">{t("privacyNote")}</p>
+                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">{t("responseTime")}</p>
+                <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">
+                  <a
+                    href="https://wa.me/212660989698"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-brand-blue underline-offset-4 hover:underline"
+                    dir="ltr"
+                  >
+                    {t("whatsappAlt")}
+                  </a>
+                </p>
               </form>
             </div>
           ) : null}

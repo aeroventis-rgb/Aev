@@ -217,7 +217,13 @@ function ventilationCity(area: Area): LandingPage {
         body: `Filtres et ventilateurs doivent rester accessibles : ${area.soil} les encrasse.`,
       },
     ],
-    image: slide(BRAND_SLIDES.ventilation, "ventilation et qualité d'air, y compris l'extraction"),
+    image: {
+      src: "/realisations/ibn-rochd.webp",
+      alt: "Gaines de ventilation en toiture.",
+      caption: "Gaines de ventilation en toiture.",
+      width: 1200,
+      height: 679,
+    },
     processIntro: `Le déroulé est le même partout. Le contenu de la visite, ${area.inCity}, ne l'est pas.`,
     process: [
       `Voir ${area.buildings}, les prises d'air possibles et les rejets. ${area.works}`,
@@ -518,7 +524,7 @@ const ventilationHub: LandingPage = hubShell({
     "La ventilation renouvelle l'air intérieur. Elle ne refroidit pas une pièce à la place d'une climatisation, et elle ne désenfume pas un parking.",
     "AEROVENTIS étudie l'apport d'air neuf, les gaines, les bouches et, quand le projet le demande, l'extraction des pièces humides. Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat et Marrakech n'ont pas le même air extérieur : chaque page locale le précise.",
   ],
-  servicesIntro: "Trois sujets reviennent sur chaque visite. La page de la ville ajoute ce que le site change.",
+  servicesIntro: "Trois sujets reviennent sur chaque visite. Le site change le débit et les prises d'air.",
   services: [
     {
       title: "Air neuf",
@@ -548,8 +554,14 @@ const ventilationHub: LandingPage = hubShell({
       body: "Humidité du littoral ou poussière de Marrakech : le même débit ne se protège pas de la même façon.",
     },
   ],
-  image: slide(BRAND_SLIDES.ventilation, "ventilation et qualité d'air, y compris l'extraction"),
-  processIntro: "Le détail par ville est sur les pages locales. Ici, l'ordre des étapes.",
+  image: {
+    src: "/realisations/ibn-rochd.webp",
+    alt: "Gaines de ventilation en toiture.",
+    caption: "Gaines de ventilation en toiture.",
+    width: 1200,
+    height: 679,
+  },
+  processIntro: "Le détail dépend de la ville. Ici, l'ordre des étapes.",
   process: [
     "Visiter le bâtiment, les prises d'air possibles et les pièces à traiter.",
     "Dimensionner l'air neuf et l'extraction utile, sans copier un débit d'une autre ville.",
@@ -558,9 +570,9 @@ const ventilationHub: LandingPage = hubShell({
   ],
   faqs: [
     {
-      question: "Quelle page lire selon le secteur ?",
+      question: "La ventilation change-t-elle selon le secteur ?",
       answer:
-        "Chaque ville ou secteur a une page ventilation : Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Cette page présente l'ensemble.",
+        "Oui. Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata n'ont pas le même air extérieur.",
     },
     {
       question: "En quoi l'extraction est-elle différente ?",
@@ -607,7 +619,7 @@ const plomberieHub: LandingPage = hubShell({
     "La plomberie couvre l'alimentation, les évacuations et les pièces d'eau, en neuf comme en rénovation. Elle ne se résume pas à un appareil posé sur une attente inconnue.",
     "Les pages locales décrivent Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Les condensats d'une climatisation s'y raccordent quand une évacuation réelle existe.",
   ],
-  servicesIntro: "Trois familles de travaux. La page de la ville dit ce que le bâti change.",
+  servicesIntro: "Trois familles de travaux. Le bâti change le parcours des gaines.",
   services: [
     {
       title: "Alimentation",
@@ -647,9 +659,9 @@ const plomberieHub: LandingPage = hubShell({
   ],
   faqs: [
     {
-      question: "Où sont les pages par secteur ?",
+      question: "La plomberie change-t-elle selon le secteur ?",
       answer:
-        "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata ont chacune une page plomberie. Cette page les relie.",
+        "Oui. Les colonnes ne sont pas les mêmes à Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata.",
     },
     {
       question: "Travaillez-vous avec la climatisation ?",

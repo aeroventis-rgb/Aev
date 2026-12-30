@@ -1,4 +1,3 @@
-import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BrandSlide } from "@/components/BrandSlide";
@@ -9,7 +8,6 @@ import { SiteNav } from "@/components/SiteNav";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { WHATSAPP_URL } from "@/lib/constants";
 import { quoteServiceFor } from "@/lib/quote";
 import { comparisonRowsFor } from "@/lib/landings/shared";
 import type { LandingPage, LandingSection } from "@/lib/landings/types";
@@ -135,7 +133,6 @@ function ExtraSections({ sections }: { sections: readonly LandingSection[] }) {
 
 export async function ServiceLandingView({ page }: { page: LandingPage }) {
   const locale = await getLocale();
-  const tc = await getTranslations("cta");
   const tn = await getTranslations("nav");
   const t = await getTranslations("serviceLanding");
   const servicesHeading = page.headings?.services ?? t("services");
@@ -147,7 +144,6 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
   const processTitles = page.processTitles ?? [t("step1"), t("step2"), t("step3"), t("step4")];
   const ctaTitle = page.cta?.title ?? t("ctaTitle");
   const ctaBody = page.cta?.body ?? t("ctaBody");
-  const whatsappLabel = page.cta?.whatsapp ?? tc("whatsapp");
   const systems = [
     { key: "split" as const, label: t("split") },
     { key: "gainable" as const, label: t("gainable") },
@@ -304,23 +300,6 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
               {ctaTitle}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brand-navy/75">{ctaBody}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#devis"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-brand-navy px-5 text-center text-sm font-semibold text-white sm:w-auto"
-              >
-                {tn("quote")}
-              </a>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-brand-silver bg-white px-5 text-center text-sm font-semibold text-brand-navy sm:w-auto"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
-                {whatsappLabel}
-              </a>
-            </div>
           </section>
 
           <QuoteForm

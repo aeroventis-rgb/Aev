@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { BLOG_PAGE_SIZE, getPublishedPosts } from "@/lib/blog";
+import { formatArticleDate } from "@/lib/format-date";
 import { isLocale, localesForPath } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
@@ -135,10 +136,11 @@ export default async function BlogIndexPage({ params, searchParams }: Props) {
                       width={post.imageWidth ?? 1024}
                       height={post.imageHeight ?? 1024}
                       className="mb-4 h-auto w-full rounded-md border border-brand-silver"
+                      sizes="(max-width: 768px) 100vw, 768px"
                     />
                   ) : null}
                   <p className="text-sm text-brand-navy/60">
-                    <time dateTime={post.date}>{post.date}</time>
+                    <time dateTime={post.date}>{formatArticleDate(post.date, locale as Locale)}</time>
                   </p>
                   <h2 className="mt-2 text-xl font-semibold leading-snug text-brand-ink">
                     <Link href={`/blog/${post.slug}`} className="inline-flex min-h-11 items-center hover:text-brand-blue">

@@ -49,7 +49,7 @@ export const IMAGES = {
  * column, réalisations strip). Not identified AEROVENTIS job sites.
  */
 export const HOME_ILLUSTRATIONS = {
-  hero: "/home/illustration-hero.webp",
+  hero: "/realisations/bahia-golf-beach.webp",
   climate: "/home/illustration-climatisation.webp",
   ventilation: "/home/illustration-ventilation.webp",
   plumbing: "/home/illustration-plomberie.webp",

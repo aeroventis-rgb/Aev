@@ -25,7 +25,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       },
       lead: [
         "Air-conditioning installation in Casablanca starts from the home, not from a capacity per square metre. Casablanca, Mohammedia, Tamaris and Rabat bring coastal humidity. Marrakech brings dry heat and roofs that take the full sun. Bouskoura and Zenata add dust from new estates and building sites. AEROVENTIS is an air-conditioning company in Casablanca: the site is studied before a split, a ducted system or a VRF is proposed.",
-        "Supply of the units is part of the job. For anyone looking for an air-conditioning supplier in Casablanca, AEROVENTIS installs the brands already shown on the homepage. This is installation work, not a resale counter. Neighbourhood detail sits on each city page.",
+        "Supply of the units is part of the job. For anyone looking for an air-conditioning supplier in Casablanca, AEROVENTIS installs the brands already shown on the homepage. This is installation work, not a resale counter. Neighbourhood detail is confirmed during the visit.",
       ],
       servicesIntro:
         "Three families of units cover the installation, in Casablanca as in the other cities: villas, apartments and small commercial premises.",
@@ -57,13 +57,13 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         "Survey of the home, the orientation and the possible place for the outdoor units.",
         "Choice of the system from that survey, room by room, with no single ratio.",
         "Pipework, condensate drains, vacuum and a check of supply-air temperatures.",
-        "Filters and periodic checks, with a dedicated page for Casablanca.",
+        "Filters and periodic checks, with follow-up planned for Casablanca.",
       ],
       faqs: [
         {
-          question: "Which page should I read for my city?",
+          question: "Which cities do you cover?",
           answer:
-            "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata each have a page. VRF, ducted air conditioning in Casablanca and maintenance in Casablanca also have their own pages.",
+            "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata. VRF, ducted air conditioning and maintenance are confirmed for the city and the home.",
         },
         {
           question: "Does the same unit suit the three cities?",
@@ -73,7 +73,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         {
           question: "Where does an air-conditioning installation in Casablanca start?",
           answer:
-            "With the number of rooms and the height available in the ceiling. A split serves few rooms. A ducted system needs a ceiling void. VRF is for a set of rooms. Casablanca neighbourhoods are detailed on the city page.",
+            "With the number of rooms and the height available in the ceiling. A split serves few rooms. A ducted system needs a ceiling void. VRF is for a set of rooms. Casablanca neighbourhoods are confirmed during the visit.",
         },
         {
           question: "Do you work outside these cities?",
@@ -158,13 +158,13 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         "معاينة المسكن والاتجاه والمكان الممكن للوحدات الخارجية.",
         "اختيار النظام من هذه المعاينة، غرفة بغرفة، من دون نسبة واحدة.",
         "الوصلات وتصريف المكثفات والتفريغ ومراقبة درجات حرارة الدفع.",
-        "الفلاتر والمراقبة الدورية، مع صفحة مخصصة للدار البيضاء.",
+        "الفلاتر والمراقبة الدورية، مع متابعة مخططة للدار البيضاء.",
       ],
       faqs: [
         {
-          question: "أي صفحة أقرأ حسب المدينة؟",
+          question: "في أي مدن تعملون؟",
           answer:
-            "للدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة صفحة لكل منها. لـ VRF وللنظام بالقنوات في الدار البيضاء وللصيانة في الدار البيضاء صفحاتها أيضاً.",
+            "الدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة. يُحدَّد VRF والنظام بالقنوات والصيانة حسب المدينة والمسكن.",
         },
         {
           question: "هل يناسب الجهاز نفسه المدن الثلاث؟",
@@ -174,7 +174,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         {
           question: "من أين يبدأ تركيب التكييف في الدار البيضاء؟",
           answer:
-            "من عدد الغرف والارتفاع المتاح في السقف. السبليت يجهّز غرفاً قليلة. النظام بالقنوات يفترض فراغ سقف. VRF يستهدف مجموعة محلات. أحياء الدار البيضاء مفصّلة في صفحة المدينة.",
+            "من عدد الغرف والارتفاع المتاح في السقف. السبليت يجهّز غرفاً قليلة. النظام بالقنوات يفترض فراغ سقف. VRF يستهدف مجموعة محلات. أحياء الدار البيضاء تتحدد أثناء الزيارة.",
         },
         {
           question: "هل تتدخلون خارج هذه المدن؟",
@@ -220,7 +220,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
     en: {
       title: "Ducted AC across three cities",
       description:
-        "Ducted air conditioning in Casablanca: study of ducts, grilles and the ceiling void for villas and buildings. Neighbourhoods are on the city page.",
+        "Ducted air conditioning in Casablanca: study of ducts, grilles and the ceiling void for villas and buildings. Neighbourhoods are confirmed during the visit.",
       serviceType: "Ducted air conditioning",
       h1: "Ducted air conditioning in Casablanca, Rabat and Marrakech",
       headings: {
@@ -231,7 +231,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
       },
       lead: [
         "Ducted air conditioning in Casablanca hides the unit in a ceiling void and distributes air through ducts. It is justified when several rooms must be treated without multiplying wall splits. It is not justified if the ceiling void does not exist and cannot be created.",
-        "Neighbourhood detail for Casablanca — Anfa, California, Ain Diab and Bouskoura — is on the Casablanca ducted page. For Rabat and Marrakech, the choice of system is on each city's air-conditioning page.",
+        "In Casablanca, Anfa, California, Ain Diab and Bouskoura do not have the same ceiling. In Rabat and Marrakech, the system also depends on the home.",
       ],
       servicesIntro:
         "Ducted air conditioning in Casablanca is not a hidden split. The study covers the ducts, the grilles, the return air and access to the filters.",
@@ -282,9 +282,9 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
             "That is the usual advantage for a villa. Capacity and placement depend on the duct length and the exposure, not on one standard model.",
         },
         {
-          question: "Where can I read ducted air conditioning in Casablanca, neighbourhood by neighbourhood?",
+          question: "Does ducted air conditioning in Casablanca change by neighbourhood?",
           answer:
-            "The ducted air-conditioning page for Casablanca covers Anfa, California, Ain Diab and Bouskoura. It points to the city's all-systems air-conditioning page.",
+            "In Casablanca, Anfa, California, Ain Diab and Bouskoura do not have the same ceiling or the same access to the outdoor unit.",
         },
         {
           question: "Does a ducted system heat?",
@@ -313,7 +313,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
     ar: {
       title: "تكييف بالقنوات في ثلاث مدن",
       description:
-        "تكييف بالقنوات في الدار البيضاء: دراسة القنوات والفتحات وفراغ السقف للفيلات والعمارات. تفصيل الأحياء في صفحة المدينة، بعد زيارة المسكن في المكان.",
+        "تكييف بالقنوات في الدار البيضاء: دراسة القنوات والفتحات وفراغ السقف للفيلات والعمارات. تفصيل الأحياء يتحدد بعد زيارة المسكن في المكان، لا قبلها.",
       serviceType: "التكييف بالقنوات",
       h1: "التكييف بالقنوات في الدار البيضاء والرباط ومراكش",
       headings: {
@@ -373,9 +373,9 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
             "هذه هي الفائدة المعتادة للفيلا. القدرة والموضع يعتمدان على طول القنوات والتعرض، لا على نموذج واحد.",
         },
         {
-          question: "أين أقرأ التكييف بالقنوات في الدار البيضاء، حياً بحياً؟",
+          question: "هل يتغير النظام بالقنوات في الدار البيضاء حسب الحي؟",
           answer:
-            "صفحة التكييف بالقنوات في الدار البيضاء تعالج أنفا وكاليفورنيا وعين الذئاب وبوسكورة. وتحيل إلى تكييف المدينة بكل الحلول.",
+            "في الدار البيضاء، أنفا وكاليفورنيا وعين الذئاب وبوسكورة لا تملك السقف نفسه ولا الوصول نفسه إلى الوحدة الخارجية.",
         },
         {
           question: "هل النظام بالقنوات يدفئ؟",
@@ -427,7 +427,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         },
         {
           title: "California and Ain Diab",
-          body: "Apartments: the real ceiling void is measured. If it is missing, a split remains, as described on the city air-conditioning page. Near the sea, the single outdoor unit is protected from salt.",
+          body: "Apartments: the real ceiling void is measured. If it is missing, a split remains. Near the sea, the single outdoor unit is protected from salt.",
         },
       ],
       comparisonIntro:
@@ -443,7 +443,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         "Measure the clear height in Anfa, California, Ain Diab or Bouskoura, and the condensate route to an existing stack.",
         "Draw ducts, grilles and return. Plan zoning only if the rooms have different uses.",
         "Install before finishes in Bouskoura, or in a ceiling opened in Anfa, then balance the airflows.",
-        "Show the hatch to the client: without it, the maintenance on the dedicated page cannot be done.",
+        "Show the hatch to the client: without it, the filter cannot be maintained.",
       ],
       faqs: [
         {
@@ -472,9 +472,9 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
             "The unit must sit outside the bedrooms and the ducts must be insulated. A network that is too fast is heard. Balancing at commissioning is for that.",
         },
         {
-          question: "Where can I read about maintenance and the other cities?",
+          question: "Are maintenance and the other cities handled in the same way?",
           answer:
-            "AC maintenance in Casablanca has its page. Rabat and Marrakech are on their air-conditioning pages. The ducted air-conditioning page restates the principle, without Casablanca neighbourhood detail.",
+            "Maintenance in Casablanca follows the coastal visit. In Rabat and Marrakech, the climate changes the check. The ducted principle stays the same; in Casablanca the detail is judged neighbourhood by neighbourhood.",
         },
       ],
       links: [
@@ -510,7 +510,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         },
         {
           title: "كاليفورنيا وعين الذئاب",
-          body: "الشقق: يُقاس فراغ السقف الحقيقي. إن غاب، يبقى السبليت، الموصوف في صفحة تكييف المدينة. قرب البحر تُحمى الوحدة الوحيدة من الملح.",
+          body: "الشقق: يُقاس فراغ السقف الحقيقي. إن غاب، يبقى السبليت. قرب البحر تُحمى الوحدة الوحيدة من الملح.",
         },
       ],
       comparisonIntro:
@@ -554,9 +554,9 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
             "يجب أن تكون الوحدة خارج غرف النوم وأن تُعزل القنوات. الشبكة السريعة جداً تُسمع. الموازنة عند التشغيل لهذا الغرض.",
         },
         {
-          question: "أين أقرأ الصيانة والمدن الأخرى؟",
+          question: "هل تُعالَج الصيانة والمدن الأخرى بالطريقة نفسها؟",
           answer:
-            "لصيانة التكييف في الدار البيضاء صفحتها. الرباط ومراكش في صفحات التكييف الخاصة بهما. صفحة التكييف بالقنوات تذكّر بالمبدأ، من دون تفصيل أحياء الدار البيضاء.",
+            "الصيانة في الدار البيضاء تتبع الزيارة على الساحل. في الرباط ومراكش يغيّر المناخ المراقبة. مبدأ النظام بالقنوات واحد، والتفصيل يُحكم حياً بحياً في الدار البيضاء.",
         },
       ],
       links: [
@@ -590,7 +590,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         "The outdoor unit sits on a roof, a terrace or in a ventilated plant room. Maintenance must stay possible. Indoor units are chosen room by room: wall-mounted if the ceiling cannot drop, cassette in a false ceiling of an office or a hall, ducted when a service corridor exists. These forms can share the same circuit.",
         "Some VRF systems offer heat recovery. A room that needs cooling and a room that needs heating then run at the same time, the circuit reusing part of the heat taken out. That is not the base arrangement. It is kept only if rooms truly have opposite needs at the same moment. Otherwise a reversible VRF is enough: it cools or it heats the whole.",
         "VRF suits buildings, hotels, offices, clinics, large villas and other commercial buildings, when many rooms must be treated without multiplying outdoor units on the facade. A small apartment stays simpler with a split. A villa with one continuous false ceiling is often better treated with a ducted system.",
-        "AEROVENTIS starts from the building: heat-load study, sizing, indoor units, refrigerant networks, central control and commissioning. Maintenance is then framed on the maintenance-contract page. No price is shown. Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata each have a page. Local climate changes where the outdoor unit sits, not the VRF principle.",
+        "AEROVENTIS starts from the building: heat-load study, sizing, indoor units, refrigerant networks, central control and commissioning. Maintenance is then framed on the maintenance-contract page. No price is shown. Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata. Local climate changes where the outdoor unit sits, not the VRF principle.",
       ],
       servicesIntro:
         "Six subjects are settled during the study, before the equipment is ordered. None of them is deduced from a floor area.",
@@ -711,7 +711,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         "توضع الوحدة على سطح أو تراس أو في محل تقني مهوى. يجب أن تبقى الصيانة ممكنة. تُختار الوحدات الداخلية محلاً بمحل: جدارية إذا لم ينزل السقف، كاسيت في سقف مستعار لمكتب أو بهو، بالقنوات حين يوجد ممر تقني. يمكن أن تجتمع هذه الأشكال على الدائرة نفسها.",
         "بعض أنظمة VRF تقترح استرجاع الحرارة. غرفة تطلب البرد وغرفة تطلب الحر تعملان حينئذ في الوقت نفسه، وتعيد الدائرة جزءاً من الحرارة المسحوبة. هذا ليس التركيب الأساسي. لا يُعتمد إلا إذا كانت لمحلات حاجات متعارضة فعلاً في اللحظة نفسها. وإلا يكفي VRF عكسي: يكيّف أو يدفئ المجموع.",
         "يناسب VRF العمارات والفنادق والمكاتب والعيادات والفيلات الكبيرة والمباني الخدمية الأخرى، حين يجب معالجة محلات كثيرة من دون تكثير الوحدات على الواجهة. الشقة الصغيرة تبقى أبسط بسبليت. الفيلا ذات سقف مستعار متصل واحد تُعالَج غالباً أفضل بنظام بالقنوات.",
-        "تنطلق AEROVENTIS من المبنى: الميزان الحراري والتحجيم والوحدات الداخلية وشبكات وسيط التبريد والتنظيم المركزي والتشغيل. تُؤطَّر الصيانة بعد ذلك في صفحة عقد الصيانة. لا يُعرض أي سعر. للدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة صفحة لكل منها. المناخ المحلي يغيّر موضع الوحدة، لا مبدأ VRF.",
+        "تنطلق AEROVENTIS من المبنى: الميزان الحراري والتحجيم والوحدات الداخلية وشبكات وسيط التبريد والتنظيم المركزي والتشغيل. تُؤطَّر الصيانة بعد ذلك في صفحة عقد الصيانة. لا يُعرض أي سعر. الدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة. المناخ المحلي يغيّر موضع الوحدة، لا مبدأ VRF.",
       ],
       servicesIntro: "ستة مواضيع تُحسم أثناء الدراسة، قبل طلب المعدات. لا يُستنتج أي منها من مساحة بالمتر المربع.",
       services: [
@@ -1383,7 +1383,7 @@ export const serviceTranslations: Record<string, { en: LandingTranslation; ar: L
         {
           question: "أي قطاعات حول الدار البيضاء مشمولة؟",
           answer:
-            "الدار البيضاء وبوسكورة والمحمدية وتماريس وزناتة. للرباط أو مراكش، انطلقوا من صفحة تكييف المدينة، أو من عقد الصيانة إذا أردتم زيارات مخططة.",
+            "الدار البيضاء وبوسكورة والمحمدية وتماريس وزناتة. للرباط أو مراكش يغيّر المناخ الزيارة. عقد الصيانة يفيد إذا أردتم زيارات مخططة.",
         },
         {
           question: "كيف أكتب على واتساب؟",

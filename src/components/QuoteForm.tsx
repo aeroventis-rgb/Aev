@@ -15,6 +15,7 @@ import {
   type QuoteService,
 } from "@/lib/quote";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { trackFormStart, trackFormSubmit } from "@/lib/analytics";
 
 type Delivery = "email" | "whatsapp";
 
@@ -110,7 +111,16 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
   const [result, setResult] = useState<{ delivery: Delivery; url: string } | null>(null);
   const [emailReady, setEmailReady] = useState<boolean | null>(null);
   const [planName, setPlanName] = useState("");
+  const planRef = useRef<HTMLInputElement>(null);
+  const formStarted = useRef(false);
   const originPage = `/${locale}${pathname === "/" ? "" : pathname}`;
+  const leadContext = { page: originPage, service: defaultService ?? "" };
+
+  function markFormStarted() {
+    if (formStarted.current) return;
+    formStarted.current = true;
+    trackFormStart(leadContext);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -168,6 +178,7 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
     if (emailReady === false) {
       const url = quoteWhatsappUrl(quote);
       openInNewTab(url);
+      trackFormSubmit(leadContext);
       showWhatsapp(url);
       return;
     }
@@ -201,11 +212,13 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
         const url = quoteWhatsappUrl(quote);
         if (popup) popup.location.href = url;
         else openInNewTab(url);
+        trackFormSubmit(leadContext);
         showWhatsapp(url);
         return;
       }
 
       popup?.close();
+      trackFormSubmit(leadContext);
       setResult({ delivery: "email", url: "" });
     } catch {
       const url = quoteWhatsappUrl(quote);
@@ -249,7 +262,7 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
             ) : null}
           </div>
         ) : (
-          <form className="relative mt-8 grid gap-5 sm:grid-cols-2" noValidate onSubmit={onSubmit}>
+          <form className="relative mt-8 grid gap-5 sm:grid-cols-2" noValidate onSubmit={onSubmit} onFocusCapture={markFormStarted}>
             <input type="hidden" name="page" value={originPage} />
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="originService" value={defaultService ?? ""} />
@@ -382,6 +395,7 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
             >
               <div className="mt-1.5 flex flex-wrap items-center gap-3">
                 <input
+                  ref={planRef}
                   id={FIELD_ID.plan}
                   name="plan"
                   type="file"
@@ -389,14 +403,16 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
                   aria-invalid={invalid("plan") || undefined}
                   aria-describedby={invalid("plan") ? `${FIELD_ID.plan}-hint ${FIELD_ID.plan}-error` : `${FIELD_ID.plan}-hint`}
                   className="sr-only"
+                  tabIndex={-1}
                   onChange={(event) => setPlanName(event.currentTarget.files?.[0]?.name ?? "")}
                 />
-                <label
-                  htmlFor={FIELD_ID.plan}
+                <button
+                  type="button"
                   className="inline-flex min-h-11 cursor-pointer items-center rounded-md bg-brand-navy px-4 text-sm font-semibold text-white"
+                  onClick={() => planRef.current?.click()}
                 >
                   {tQuote("planButton")}
-                </label>
+                </button>
                 <span className="text-sm text-brand-navy/75">{planName || tQuote("planNone")}</span>
               </div>
             </Field>
@@ -418,6 +434,19 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
                 {tQuote("whatsappDirect")}
               </a>
             </div>
+            <p className="text-sm leading-relaxed text-brand-navy/75 sm:col-span-2">{tQuote("privacyNote")}</p>
+            <p className="text-sm leading-relaxed text-brand-navy/75 sm:col-span-2">{tQuote("responseTime")}</p>
+            <p className="text-sm leading-relaxed text-brand-navy/75 sm:col-span-2">
+              <a
+                href="https://wa.me/212660989698"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-brand-blue underline-offset-4 hover:underline"
+                dir="ltr"
+              >
+                {tQuote("whatsappAlt")}
+              </a>
+            </p>
           </form>
         )}
       </div>

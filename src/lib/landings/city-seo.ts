@@ -704,9 +704,9 @@ const plombCasablanca = cityPage({
   ],
   faqs: [
     {
-      question: "Plombier ou plomberie : quelle page lire ?",
+      question: "Plombier ou plomberie : quelle est la différence ?",
       answer:
-        "Celle-ci. Elle répond aux deux recherches pour Casablanca. La page plomberie présente l'ensemble des villes. Les autres villes ont leur page, parce que les colonnes n'y sont pas les mêmes.",
+        "À Casablanca, les deux mots désignent le même métier. Les colonnes ne sont pas les mêmes d'une ville à l'autre.",
     },
     {
       question: "Intervenez-vous dans les immeubles d'Anfa ?",
@@ -833,9 +833,9 @@ const plombMarrakech = cityPage({
         "Non. Il répond aux nuits fraîches, pas à la chaleur du jour. Cette chaleur se traite en climatisation. Le plancher se décide seulement si la chape n'est pas faite.",
     },
     {
-      question: "Où lire le hammam en détail ?",
+      question: "Que comprend un hammam beldi ?",
       answer:
-        "Sur la page hammam beldi, pour le chauffage, la vapeur et l'eau. Ici, on dit seulement dans quel type de villa marrakchie la pièce a une chance d'exister.",
+        "Le chauffage, la vapeur et l'eau. À Marrakech, la pièce a une chance d'exister surtout dans certains types de villa.",
     },
     {
       question: "Faut-il prévoir la climatisation en même temps ?",

@@ -30,6 +30,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { QuoteForm } from "@/components/QuoteForm";
+import { ProofBand } from "@/components/ProofBand";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { PartnerLogos } from "@/components/PartnerLogos";
@@ -149,7 +150,7 @@ export function LandingPage(_props: Props) {
 
   const trust = [
     { key: "expertise", label: t("trustExpertise"), Icon: Gem },
-    { key: "quality", label: t("trustQuality"), Icon: ShieldCheck },
+    { key: "quality", label: t("trustLabour"), Icon: ShieldCheck },
     { key: "support", label: t("trustSupport"), Icon: Users },
     { key: "service", label: t("trustService"), Icon: Headphones },
   ];
@@ -278,7 +279,7 @@ export function LandingPage(_props: Props) {
               alt={ti("heroVilla")}
               fill
               priority
-              className="object-cover object-[46%_center] sm:object-center"
+              className="object-cover object-center"
               sizes="(max-width: 1024px) 100vw, 60vw"
             />
             <div className="pointer-events-none absolute inset-0 hidden lg:block ltr:bg-gradient-to-r rtl:bg-gradient-to-l from-white from-0% via-white via-[26%] to-transparent to-[58%]" />
@@ -292,6 +293,8 @@ export function LandingPage(_props: Props) {
           </figure>
         </section>
         </div>
+
+        <ProofBand />
 
         <div>
         <section id="expertises" className="scroll-mt-36 relative z-20 mx-auto mt-6 max-w-7xl px-4 sm:mt-8 sm:px-5 lg:px-8">
@@ -312,6 +315,7 @@ export function LandingPage(_props: Props) {
                         src={item.src}
                         alt={item.alt}
                         fill
+                        loading="lazy"
                         className={`object-cover ${item.focus}`}
                         sizes="(max-width: 640px) 50vw, (max-width: 1280px) 50vw, 280px"
                       />
@@ -500,24 +504,7 @@ export function LandingPage(_props: Props) {
 
         <PartnerLogos title={t("partnersTitle")} />
 
-        <section className="bg-brand-navy text-white">
-          <div className="mx-auto flex max-w-7xl flex-col items-stretch justify-between gap-6 px-4 py-10 sm:px-5 md:flex-row md:items-center lg:px-8 lg:py-12">
-            <h2 className="max-w-xl text-xl font-semibold leading-snug sm:text-2xl md:text-3xl">
-              {t("bandTitle")} {t("bandAccent")}
-            </h2>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#1fad5a] px-5 text-sm font-semibold text-white"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden />
-              {t("whatsapp")}
-            </a>
-          </div>
-        </section>
-
-        <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+        <div id="contact" className="mx-auto max-w-7xl scroll-mt-36 px-4 sm:px-5 lg:px-8">
           <QuoteForm id="devis" heading={tn("quote")} />
         </div>
 

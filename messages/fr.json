@@ -84,7 +84,7 @@
     "galleryPlumbing": "Ventilation industrielle et collecteurs — réseaux fluides",
     "galleryFinish": "Thermostat connecté mural — régulation précise du confort intérieur",
     "plan": "Plan d'architecte avec un crayon.",
-    "heroVilla": "Villa contemporaine avec piscine, unités extérieures et schéma de gaines.",
+    "heroVilla": "Résidence autour de la piscine à Bahia Golf Beach.",
     "cardClimate": "Bouche de soufflage linéaire au plafond.",
     "cardVent": "Gaines de ventilation métalliques.",
     "cardPlumb": "Canalisations bleues, rouges et grises.",
@@ -245,7 +245,10 @@
     "serviceHammam": "Hammam beldi",
     "serviceMaintenance": "Maintenance & SAV",
     "planButton": "Choisir un fichier",
-    "planNone": "Aucun fichier choisi"
+    "planNone": "Aucun fichier choisi",
+    "privacyNote": "Vos coordonnées servent uniquement à traiter votre demande.",
+    "responseTime": "Réponse sous 2 heures (lundi–samedi, 8h–19h).",
+    "whatsappAlt": "Écrire sur WhatsApp"
   },
   "Estimator": {
     "title": "Décrivez votre projet",
@@ -311,7 +314,10 @@
     "systemMaintenance": "Entretien & SAV",
     "systemUnsure": "Je ne sais pas",
     "systemUnsureCaption": "AEROVENTIS me conseille",
-    "ductedCaption": "Le confort invisible : aucune unité apparente, l'air frais est diffusé par une fente discrète dans le faux plafond, pièce par pièce."
+    "ductedCaption": "Le confort invisible : aucune unité apparente, l'air frais est diffusé par une fente discrète dans le faux plafond, pièce par pièce.",
+    "privacyNote": "Vos coordonnées servent uniquement à traiter votre demande.",
+    "responseTime": "Réponse sous 2 heures (lundi–samedi, 8h–19h).",
+    "whatsappAlt": "Écrire sur WhatsApp"
   },
   "serviceLanding": {
     "services": "Services",
@@ -510,7 +516,11 @@
     "next": "Page suivante",
     "pagination": "Pagination des actualités",
     "pageStatus": "Page {page} sur {total}",
-    "breadcrumbLabel": "Fil d'Ariane"
+    "breadcrumbLabel": "Fil d'Ariane",
+    "author": "Équipe AEROVENTIS",
+    "ctaTitle": "Demander un devis",
+    "ctaQuote": "Demander un devis",
+    "ctaWhatsapp": "Écrire sur WhatsApp"
   },
   "home": {
     "heroTitleLead": "Climatisation à Casablanca",
@@ -528,7 +538,7 @@
     "heroCities": "Casablanca · Rabat · Marrakech",
     "homeTopAlt": "Accueil AEROVENTIS : navigation, accroche « L'excellence technique au service du confort », cartes climatisation, ventilation, plomberie et maintenance, et les villes Casablanca, Rabat et Marrakech. Techniciens devant une villa.",
     "trustExpertise": "Expertise confirmée",
-    "trustQuality": "Qualité garantie",
+    "trustQuality": "Garantie main-d'œuvre 1 an",
     "trustSupport": "Accompagnement personnalisé",
     "trustService": "SAV réactif",
     "discover": "Découvrir notre savoir-faire",
@@ -620,7 +630,14 @@
     "linkArticle": "Maîtrisez votre climat",
     "linkContact": "Contact",
     "workVentilation": "Ventilation",
-    "workInstall": "Installation"
+    "workInstall": "Installation",
+    "trustLabour": "Garantie main-d'œuvre 1 an",
+    "proofLabel": "Repères AEROVENTIS",
+    "proofSince": "Depuis 2017",
+    "proofProjects": "Plus de 150 projets réalisés",
+    "proofReply": "Réponse sous 2 heures",
+    "proofLabour": "Garantie main-d'œuvre 1 an",
+    "proofZones": "Casablanca, Rabat, Marrakech"
   },
   "portfolio": {
     "eyebrow": "Photos de chantier",

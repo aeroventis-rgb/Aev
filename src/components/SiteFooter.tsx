@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BRAND_LOGO_SRC, CONTACT_EMAIL, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
-import { BUSINESS_ADDRESS_LINE } from "@/lib/seo/profile";
+import { businessAddressLine } from "@/lib/seo/profile";
 import type { Locale } from "@/i18n/routing";
 import { localesForPath } from "@/lib/routes";
 
@@ -118,7 +118,7 @@ export function SiteFooter() {
                 {t("whatsapp")}
               </a>
             </li>
-            <li>{BUSINESS_ADDRESS_LINE}</li>
+            <li>{businessAddressLine(locale)}</li>
             <li>{t("footerCity")}</li>
             <li>{t("footerAlso")}</li>
             <li>{t("footerHours")}</li>

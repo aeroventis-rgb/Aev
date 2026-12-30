@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { CONTACT_EMAIL, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
-import { BUSINESS_ADDRESS_LINE } from "@/lib/seo/profile";
+import { businessAddressLine } from "@/lib/seo/profile";
 
 type Props = {
   contactQrDataUrl: string;
@@ -16,6 +16,7 @@ const CITY_KEYS = ["casa", "mohammedia", "bouskoura", "tamaris", "zenata", "raba
 export async function ContactPageView({ contactQrDataUrl }: Props) {
   const t = await getTranslations("ContactPage");
   const tc = await getTranslations("cta");
+  const locale = await getLocale();
 
   return (
     <div className="min-h-screen bg-white pb-16">
@@ -74,7 +75,7 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
             <MapPin className="h-6 w-6 text-brand-blue" aria-hidden />
             <p className="mt-4 text-sm text-brand-navy/70">{t("addressLabel")}</p>
             <p className="mt-1 text-lg font-semibold leading-snug tracking-tight text-brand-ink" dir="ltr">
-              {BUSINESS_ADDRESS_LINE}
+              {businessAddressLine(locale)}
             </p>
           </address>
         </section>
