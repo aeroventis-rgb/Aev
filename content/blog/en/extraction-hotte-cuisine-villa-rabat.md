@@ -86,7 +86,7 @@ During **construction**, the duct route is planned with the drawings: hob positi
 
 During **renovation**, a duct can often run in a false ceiling or a boxed enclosure. A site visit helps choose the shortest and most discreet route.
 
-AEROVENTIS supports homeowners in Rabat and nearby cities for the study, installation and maintenance of their ventilation and extraction systems. For advice suited to your kitchen, [contact us](/en/contact).
+AEROVENTIS supports homeowners in Rabat and nearby cities for the study, installation and maintenance of their ventilation and extraction systems. For advice suited to your kitchen, [request a quote from AEROVENTIS](/en/contact).
 
 ## FAQ
 

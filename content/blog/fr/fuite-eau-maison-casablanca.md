@@ -100,7 +100,7 @@ Pour aller plus loin sur la conception d'un réseau d'eau, lisez notre [guide de
 
 ## AEROVENTIS, votre plombier à Casablanca
 
-AEROVENTIS intervient en plomberie à Casablanca et dans les environs, pour les villas, les appartements, les immeubles et les constructions neuves : recherche et réparation de fuites, remplacement d'équipements, rénovation de réseaux d'eau et installations neuves. Nous intervenons aussi à Bouskoura, Mohammedia, Tamaris, Zenata, Rabat et Marrakech. Découvrez notre page [plomberie à Casablanca](/fr/plomberie-casablanca) et nos services de [plomberie](/fr/plomberie). Pour un suivi régulier de vos équipements, voyez aussi notre [contrat d'entretien](/fr/contrat-entretien).
+AEROVENTIS intervient en plomberie à Casablanca et dans les environs, pour les villas, les appartements, les immeubles et les constructions neuves : recherche et réparation de fuites, remplacement d'équipements, rénovation de réseaux d'eau et installations neuves. Nous intervenons aussi à Bouskoura, Mohammedia, Tamaris, Zenata, Rabat et Marrakech. Découvrez notre page [plomberie à Casablanca](/fr/plomberie-casablanca) et nos services de [plomberie résidentielle et tertiaire](/fr/plomberie). Pour un suivi régulier de vos équipements, voyez aussi notre [contrat d'entretien](/fr/contrat-entretien).
 
 Vous avez un doute sur une fuite ? Envoyez-nous un message sur WhatsApp avec quelques photos et une description du problème : nous vous répondons pour organiser un diagnostic et vous proposer un devis.
 

@@ -66,7 +66,7 @@ Sur le littoral, la déshumidification est primordiale et l'unité extérieure d
 ## Bien concevoir son installation
 
 ### Le meilleur moment : pendant la construction
-Le gainable s'intègre idéalement en construction neuve ou en rénovation lourde : réservations dans le faux plafond, passages de gaines, local technique et évacuation des condensats sont prévus dès les plans. Promoteurs et architectes : [nos services](/fr/nos-services).
+Le gainable s'intègre idéalement en construction neuve ou en rénovation lourde : réservations dans le faux plafond, passages de gaines, local technique et évacuation des condensats sont prévus dès les plans. Promoteurs et architectes : [services de climatisation, ventilation et plomberie](/fr/nos-services).
 
 ### En rénovation : c'est possible
 Dans une villa existante, il faut créer ou abaisser un faux plafond, souvent dans les couloirs. Une visite technique permet de vérifier la faisabilité.

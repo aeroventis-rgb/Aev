@@ -86,7 +86,7 @@ En **construction**, le passage du conduit se prévoit avec les plans : emplacem
 
 En **rénovation**, on peut souvent passer un conduit dans un faux plafond ou un coffrage. Une visite sur place permet de choisir le trajet le plus court et le plus discret.
 
-AEROVENTIS accompagne les particuliers à Rabat et dans les villes voisines pour l'étude, l'installation et l'entretien de leurs systèmes de ventilation et d'extraction. Pour un conseil adapté à votre cuisine, [contactez-nous](/fr/contact).
+AEROVENTIS accompagne les particuliers à Rabat et dans les villes voisines pour l'étude, l'installation et l'entretien de leurs systèmes de ventilation et d'extraction. Pour un conseil adapté à votre cuisine, [demander un devis à AEROVENTIS](/fr/contact).
 
 ## FAQ
 

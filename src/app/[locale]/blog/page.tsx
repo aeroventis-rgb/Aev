@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { BLOG_PAGE_SIZE, getPublishedPosts } from "@/lib/blog";
+import { IMAGE_BLUR_DATA_URL } from "@/lib/constants";
 import { formatArticleDate } from "@/lib/format-date";
 import { isLocale, localesForPath } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -127,17 +128,24 @@ export default async function BlogIndexPage({ params, searchParams }: Props) {
             </div>
           ) : (
             <ul className="mt-10 flex flex-col gap-6">
-              {slice.map((post) => (
+              {slice.map((post, index) => {
+                const lcp = current === 1 && index === 0;
+                return (
                 <li key={post.slug} className="border-b border-brand-silver py-8">
                   {post.image && post.imageAlt ? (
-                    <Image
-                      src={post.image}
-                      alt={post.imageAlt}
-                      width={post.imageWidth ?? 1024}
-                      height={post.imageHeight ?? 1024}
-                      className="mb-4 h-auto w-full rounded-md border border-brand-silver"
-                      sizes="(max-width: 768px) 100vw, 768px"
-                    />
+                    <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-md border border-brand-silver bg-[#d5e3f0]">
+                      <Image
+                        src={post.image}
+                        alt={post.imageAlt}
+                        fill
+                        priority={lcp}
+                        loading={lcp ? "eager" : "lazy"}
+                        placeholder="blur"
+                        blurDataURL={IMAGE_BLUR_DATA_URL}
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 768px"
+                      />
+                    </div>
                   ) : null}
                   <p className="text-sm text-brand-navy/60">
                     <time dateTime={post.date}>{formatArticleDate(post.date, locale as Locale)}</time>
@@ -152,10 +160,11 @@ export default async function BlogIndexPage({ params, searchParams }: Props) {
                     href={`/blog/${post.slug}`}
                     className="mt-2 inline-flex min-h-11 items-center font-bold text-brand-blue underline-offset-4 hover:underline"
                   >
-                    {t("read")}
+                    {post.title}
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
 

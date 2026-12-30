@@ -93,7 +93,7 @@ Pour les villas, les immeubles et les locaux professionnels, un [contrat de main
 
 ## AEROVENTIS à Rabat : installation, maintenance et SAV
 
-AEROVENTIS accompagne les particuliers et les professionnels pour la [climatisation](/fr/climatisation-rabat), la [ventilation](/fr/ventilation-rabat) et la [plomberie](/fr/plomberie-rabat), à Rabat comme à Casablanca, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Pour une panne, un [entretien](/fr/contrat-entretien) ou un conseil, envoyez-nous un message sur [WhatsApp](https://wa.me/212660989698) avec quelques photos de votre installation : nous vous répondons et organisons l'intervention.
+AEROVENTIS accompagne les particuliers et les professionnels pour la [climatisation à Rabat](/fr/climatisation-rabat), la [ventilation à Rabat](/fr/ventilation-rabat) et la [plomberie à Rabat](/fr/plomberie-rabat), à Rabat comme à Casablanca, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Pour une panne, un [contrat d'entretien](/fr/contrat-entretien) ou un conseil, envoyez-nous un message sur [WhatsApp](https://wa.me/212660989698) avec quelques photos de votre installation : nous vous répondons et organisons l'intervention.
 
 ## FAQ
 

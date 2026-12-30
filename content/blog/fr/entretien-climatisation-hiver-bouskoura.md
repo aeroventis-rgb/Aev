@@ -80,7 +80,7 @@ Un contrat de maintenance peut aussi être une solution pratique : les visites s
 
 ## AEROVENTIS vous accompagne à Bouskoura
 
-AEROVENTIS installe et entretient des systèmes de climatisation et de ventilation à Bouskoura, Casablanca et dans les villes voisines : climatiseurs muraux, climatisation gainable, systèmes réversibles. Nos techniciens contrôlent votre installation, la nettoient et vous expliquent simplement les gestes utiles au quotidien. Pour un entretien, un contrôle ou un dépannage, contactez-nous via [www.aeroventis.ma](https://www.aeroventis.ma/fr).
+AEROVENTIS installe et entretient des systèmes de climatisation et de ventilation à Bouskoura, Casablanca et dans les villes voisines : climatiseurs muraux, climatisation gainable, systèmes réversibles. Nos techniciens contrôlent votre installation, la nettoient et vous expliquent simplement les gestes utiles au quotidien. Pour un entretien, un contrôle ou un dépannage, contactez-nous via [site AEROVENTIS](https://www.aeroventis.ma/fr).
 
 ## FAQ
 

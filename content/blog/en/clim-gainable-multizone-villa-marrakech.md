@@ -118,4 +118,4 @@ Some controls allow it, with a module and an internet connection. Check this fun
 
 ---
 
-Are you building or renovating a villa in Marrakech? **AEROVENTIS** studies your ducted air-conditioning project, from zone layout to duct routes. Contact our team on [www.aeroventis.ma](https://www.aeroventis.ma) to talk about it.
+Are you building or renovating a villa in Marrakech? **AEROVENTIS** studies your ducted air-conditioning project, from zone layout to duct routes. Contact our team on [site AEROVENTIS](https://www.aeroventis.ma) to talk about it.

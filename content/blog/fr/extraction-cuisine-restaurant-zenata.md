@@ -88,7 +88,7 @@ Un **contrat de maintenance** permet de planifier ces interventions sans y pense
 
 ## Extraction de cuisine à Zenata avec AEROVENTIS
 
-AEROVENTIS accompagne les restaurateurs, porteurs de projets, architectes et promoteurs dans l'étude, l'installation et l'entretien des systèmes de ventilation et d'[extraction](https://www.aeroventis.ma/fr/extraction), ainsi que de la climatisation et du [traitement d'air](https://www.aeroventis.ma/fr/traitement-air) des salles. Nous intervenons à Zenata, Mohammedia, Casablanca, Bouskoura, Tamaris, Rabat, Marrakech et dans les villes voisines. Le plus simple est de nous contacter avec vos plans ou une description de votre projet : nous vous proposons ensuite une visite pour comprendre vos besoins.
+AEROVENTIS accompagne les restaurateurs, porteurs de projets, architectes et promoteurs dans l'étude, l'installation et l'entretien des systèmes de ventilation et d'[extraction d'air](https://www.aeroventis.ma/fr/extraction), ainsi que de la climatisation et du [traitement d'air](https://www.aeroventis.ma/fr/traitement-air) des salles. Nous intervenons à Zenata, Mohammedia, Casablanca, Bouskoura, Tamaris, Rabat, Marrakech et dans les villes voisines. Le plus simple est de nous contacter avec vos plans ou une description de votre projet : nous vous proposons ensuite une visite pour comprendre vos besoins.
 
 ## FAQ
 
@@ -105,4 +105,4 @@ Cela dépend du volume et du type de cuisson. Dans une cuisine très active, un 
 Oui, dans la plupart des cas, mais le tracé des gaines et l'emplacement du rejet peuvent être plus contraignants. Une visite technique permet de proposer la solution la plus adaptée au local.
 
 ### Comment demander une étude à AEROVENTIS ?
-Contactez-nous via WhatsApp ou le formulaire du site [aeroventis.ma](https://www.aeroventis.ma/fr), en indiquant le type de cuisine et l'adresse du local. Nous revenons vers vous pour organiser une visite.
+Contactez-nous via WhatsApp ou le formulaire du site [site AEROVENTIS](https://www.aeroventis.ma/fr), en indiquant le type de cuisine et l'adresse du local. Nous revenons vers vous pour organiser une visite.

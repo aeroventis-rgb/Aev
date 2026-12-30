@@ -7,6 +7,7 @@ import { Montserrat, Noto_Sans_Arabic } from "next/font/google";
 import Script from "next/script";
 import { routing, type Locale } from "@/i18n/routing";
 import { getSiteUrl } from "@/lib/site";
+import { BRAND_HEADER_LOGO_CLEARED_SRC, BRAND_HEADER_LOGO_SRC } from "@/lib/constants";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { LeadClickTracking } from "@/components/LeadClickTracking";
 import { StickyWhatsapp } from "@/components/StickyWhatsapp";
@@ -90,6 +91,9 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dir}>
+      <head>
+        <link rel="preload" as="image" href={locale === "fr" ? BRAND_HEADER_LOGO_SRC : BRAND_HEADER_LOGO_CLEARED_SRC} />
+      </head>
       <body
         className={`${montserrat.variable} ${notoArabic.variable} ${
           locale === "ar" ? "font-arabic" : "font-sans"

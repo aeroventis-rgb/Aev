@@ -78,7 +78,7 @@ L'extraction d'air sert au confort et à la qualité de l'air au quotidien. Le d
 
 AEROVENTIS accompagne depuis 2017 les particuliers et les professionnels en climatisation, ventilation, extraction, désenfumage et plomberie, à Mohammedia, Casablanca, Rabat, Marrakech, Bouskoura, Tamaris et Zenata. Pour un atelier ou un entrepôt, nous pouvons étudier votre local, proposer une solution adaptée à votre activité, l'installer puis l'entretenir.
 
-Pour en savoir plus, consultez notre page [extraction](/fr/extraction), notre page [ventilation à Mohammedia](/fr/ventilation-mohammedia) et notre article sur le [désenfumage d'immeuble et de parking à Mohammedia](/fr/blog/desenfumage-immeuble-parking-mohammedia). Vous pouvez aussi utiliser notre [estimateur](/fr/estimateur) ou nous [contacter](/fr/contact) pour une visite.
+Pour en savoir plus, consultez notre page [extraction d'air](/fr/extraction), notre page [ventilation à Mohammedia](/fr/ventilation-mohammedia) et notre article sur le [désenfumage d'immeuble et de parking à Mohammedia](/fr/blog/desenfumage-immeuble-parking-mohammedia). Vous pouvez aussi utiliser notre [estimateur](/fr/estimateur) ou [contacter AEROVENTIS](/fr/contact) pour une visite.
 
 ## FAQ
 

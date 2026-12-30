@@ -95,7 +95,7 @@ Planning these points at the start costs less than correcting a poorly designed 
 
 AEROVENTIS works in Casablanca and the surrounding area on **ventilation**, **extraction** and **smoke control**, from the study through installation and maintenance. We can review the condition of your stairwell smoke-control system, carry out the tests, repair failed parts and propose regular follow-up.
 
-Are you a property manager or building manager of a residence in Casablanca? [Contact us](/en/contact) for a diagnosis of your installation.
+Are you a property manager or building manager of a residence in Casablanca? [request a quote from AEROVENTIS](/en/contact) for a diagnosis of your installation.
 
 ## FAQ
 

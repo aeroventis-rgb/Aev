@@ -9,6 +9,8 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { getPublishedPost, getPublishedPosts, markdownToPlain, publishedLocalesForSlug } from "@/lib/blog";
+import { blogServiceLink } from "@/lib/blog-service-link";
+import { IMAGE_BLUR_DATA_URL } from "@/lib/constants";
 import { formatArticleDate } from "@/lib/format-date";
 import { isLocale } from "@/lib/routes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -54,6 +56,7 @@ export default async function BlogArticlePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const post = getPublishedPost(locale, slug);
   if (!post) notFound();
+  const serviceLink = blogServiceLink(post.slug, locale);
 
   const t = await getTranslations({ locale, namespace: "Blog" });
   const nav = await getTranslations({ locale, namespace: "nav" });
@@ -110,16 +113,20 @@ export default async function BlogArticlePage({ params }: Props) {
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-brand-navy/80 md:text-base">{post.description}</p>
             {post.image && post.imageAlt ? (
-              <figure className="mt-6 overflow-hidden rounded-md border border-brand-silver bg-[#e6eef6]">
-                <Image
-                  src={post.image}
-                  alt={post.imageAlt}
-                  width={post.imageWidth ?? 1024}
-                  height={post.imageHeight ?? 1024}
-                  priority
-                  className="h-auto w-full bg-[#e6eef6]"
-                  sizes="(max-width: 768px) 100vw, 768px"
-                />
+              <figure className="mt-6 overflow-hidden rounded-md border border-brand-silver bg-[#d5e3f0]">
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    fill
+                    priority
+                    loading="eager"
+                    placeholder="blur"
+                    blurDataURL={IMAGE_BLUR_DATA_URL}
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 768px"
+                  />
+                </div>
                 {post.imageCaption ? (
                   <figcaption className="border-t border-brand-silver px-4 py-3 text-xs leading-relaxed text-brand-navy/70">
                     {post.imageCaption}
@@ -129,6 +136,13 @@ export default async function BlogArticlePage({ params }: Props) {
             ) : null}
           </header>
           <MarkdownBody markdown={post.body} />
+          {serviceLink ? (
+            <p className="mt-8 text-sm leading-relaxed text-brand-navy/80 md:text-base">
+              <Link href={serviceLink.href} className="font-bold text-brand-blue underline-offset-4 hover:underline">
+                {serviceLink.label}
+              </Link>
+            </p>
+          ) : null}
           {post.faqs.length ? (
             <section className="mt-12" aria-labelledby="faq-heading">
               <h2 id="faq-heading" className="text-xl font-semibold tracking-tight text-brand-ink">

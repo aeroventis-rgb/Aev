@@ -261,7 +261,7 @@ export function LandingPage(_props: Props) {
             </div>
           </div>
 
-          <figure className="relative z-0 mt-5 aspect-[4/3] overflow-hidden bg-[#d5e3f0] sm:mx-5 sm:mt-4 sm:aspect-[1.98/1] sm:rounded-2xl lg:absolute lg:inset-y-0 lg:end-0 lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-[58%] lg:rounded-none xl:w-[60%]">
+          <figure className="relative z-0 mt-5 aspect-[4/3] overflow-hidden bg-[#9fc0dc] sm:mx-5 sm:mt-4 sm:aspect-[1.98/1] sm:rounded-2xl lg:absolute lg:inset-y-0 lg:end-0 lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-[58%] lg:rounded-none xl:w-[60%]">
             <Image
               src={HOME_ILLUSTRATIONS.hero}
               alt={ti("heroVilla")}

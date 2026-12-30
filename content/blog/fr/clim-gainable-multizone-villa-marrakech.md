@@ -118,4 +118,4 @@ Certaines régulations le permettent, avec un module et une connexion internet. 
 
 ---
 
-Vous construisez ou rénovez une villa à Marrakech ? **AEROVENTIS** étudie votre projet de climatisation gainable, du découpage des zones au passage des gaines. Contactez notre équipe sur [www.aeroventis.ma](https://www.aeroventis.ma) pour en parler.
+Vous construisez ou rénovez une villa à Marrakech ? **AEROVENTIS** étudie votre projet de climatisation gainable, du découpage des zones au passage des gaines. Contactez notre équipe sur [site AEROVENTIS](https://www.aeroventis.ma) pour en parler.

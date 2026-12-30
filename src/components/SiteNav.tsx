@@ -13,6 +13,7 @@ import {
   BRAND_HEADER_LOGO_WIDTH,
   HEADER_BASELINE,
   HEADER_TAGLINE,
+  IMAGE_BLUR_DATA_URL,
   PHONE_DISPLAY,
   PHONE_E164,
 } from "@/lib/constants";
@@ -61,6 +62,7 @@ export function SiteNav() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [expOpen, setExpOpen] = useState(false);
+  const [logoReady, setLogoReady] = useState(false);
 
   useEffect(() => {
     setOpen(false);
@@ -182,6 +184,11 @@ export function SiteNav() {
             aria-label={`${tb("name")} — ${tb("tagline")}. ${tb("motto")}`}
             onClick={() => setOpen(false)}
           >
+            {!logoReady ? (
+              <span className="absolute inset-y-0 start-0 flex items-center text-lg font-extrabold tracking-tight text-brand-navy sm:text-xl">
+                AEROVENTIS
+              </span>
+            ) : null}
             {locale === "fr" ? (
               <Image
                 src={BRAND_HEADER_LOGO_SRC}
@@ -189,8 +196,14 @@ export function SiteNav() {
                 width={BRAND_HEADER_LOGO_WIDTH}
                 height={BRAND_HEADER_LOGO_HEIGHT}
                 priority
+                placeholder="blur"
+                blurDataURL={IMAGE_BLUR_DATA_URL}
                 sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
-                className="h-full w-full object-contain object-left rtl:object-right"
+                className={`relative h-full w-full object-contain object-left rtl:object-right ${logoReady ? "opacity-100" : "opacity-0"}`}
+                onLoad={() => setLogoReady(true)}
+                ref={(node) => {
+                  if (node?.complete) setLogoReady(true);
+                }}
               />
             ) : (
               <span className="relative block h-full w-full">
@@ -200,8 +213,14 @@ export function SiteNav() {
                   width={BRAND_HEADER_LOGO_WIDTH}
                   height={BRAND_HEADER_LOGO_HEIGHT}
                   priority
+                  placeholder="blur"
+                  blurDataURL={IMAGE_BLUR_DATA_URL}
                   sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
-                  className="h-full w-full object-contain object-left rtl:object-right"
+                  className={`relative h-full w-full object-contain object-left rtl:object-right ${logoReady ? "opacity-100" : "opacity-0"}`}
+                  onLoad={() => setLogoReady(true)}
+                  ref={(node) => {
+                    if (node?.complete) setLogoReady(true);
+                  }}
                 />
                 <span className="absolute inset-x-0 bottom-0 start-[22%] text-center">
                   <span

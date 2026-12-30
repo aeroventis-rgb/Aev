@@ -10,7 +10,7 @@ image: /blog/ventilation-riad-marrakech.jpg
 imageAlt: "Technicien en tenue bleue qui contrôle une grille de ventilation sur le mur du patio d'un riad traditionnel à Marrakech, avec zellige et fontaine"
 ---
 
-Un riad à Marrakech, c'est un patio central, des murs épais, des pièces tournées vers l'intérieur et souvent un hammam. Ce charme a un revers : l'air circule mal dans certaines pièces. Odeurs de renfermé, murs qui « suintent », peinture qui cloque, salpêtre au bas des murs, miroirs embués après le hammam… Ce sont des signes fréquents d'une ventilation insuffisante. Dans ce guide, AEROVENTIS vous explique simplement pourquoi un riad a besoin d'une [ventilation](/fr/ventilation) adaptée, quelles solutions existent et comment préparer un projet sans abîmer le caractère de la maison.
+Un riad à Marrakech, c'est un patio central, des murs épais, des pièces tournées vers l'intérieur et souvent un hammam. Ce charme a un revers : l'air circule mal dans certaines pièces. Odeurs de renfermé, murs qui « suintent », peinture qui cloque, salpêtre au bas des murs, miroirs embués après le hammam… Ce sont des signes fréquents d'une ventilation insuffisante. Dans ce guide, AEROVENTIS vous explique simplement pourquoi un riad a besoin d'une [ventilation et qualité d'air](/fr/ventilation) adaptée, quelles solutions existent et comment préparer un projet sans abîmer le caractère de la maison.
 
 ## Pourquoi la ventilation est un vrai sujet dans un riad
 
@@ -24,7 +24,7 @@ Les murs en terre, en pisé ou en briques pleines gardent bien la fraîcheur en 
 
 ### Le hammam, la cuisine et les salles de bain
 
-Un hammam produit énormément de vapeur. Une cuisine produit de la vapeur, des graisses et des odeurs. Les salles de bain ajoutent leur part d'humidité. Sans [extraction](/fr/extraction) adaptée, cette vapeur se répand dans le reste du riad, surtout quand le patio est couvert par une verrière ou une toile.
+Un hammam produit énormément de vapeur. Une cuisine produit de la vapeur, des graisses et des odeurs. Les salles de bain ajoutent leur part d'humidité. Sans [extraction d'air](/fr/extraction) adaptée, cette vapeur se répand dans le reste du riad, surtout quand le patio est couvert par une verrière ou une toile.
 
 ### Un usage souvent intensif
 
@@ -88,7 +88,7 @@ Une ventilation n'est efficace que si elle est entretenue. Il faut nettoyer les 
 
 ## AEROVENTIS à Marrakech
 
-AEROVENTIS intervient à Marrakech ainsi qu'à Casablanca, Rabat, Mohammedia, Bouskoura, Tamaris et Zenata pour la [ventilation](/fr/ventilation-marrakech), l'[extraction](/fr/extraction), la [climatisation](/fr/climatisation-marrakech), le [hammam](/fr/hammam-beldi), la [plomberie](/fr/plomberie-marrakech) et l'[entretien](/fr/contrat-entretien). Nous étudions votre riad, maison ou maison d'hôtes, et nous vous proposons une solution discrète et adaptée. Pour une visite ou un devis, écrivez-nous sur [WhatsApp](https://wa.me/212660989698).
+AEROVENTIS intervient à Marrakech ainsi qu'à Casablanca, Rabat, Mohammedia, Bouskoura, Tamaris et Zenata pour la [ventilation à Marrakech](/fr/ventilation-marrakech), l'[extraction d'air](/fr/extraction), la [climatisation à Marrakech](/fr/climatisation-marrakech), l'[installation technique d'un hammam beldi](/fr/hammam-beldi), la [plomberie à Marrakech](/fr/plomberie-marrakech) et le [contrat d'entretien](/fr/contrat-entretien). Nous étudions votre riad, maison ou maison d'hôtes, et nous vous proposons une solution discrète et adaptée. Pour une visite ou un devis, écrivez-nous sur [WhatsApp](https://wa.me/212660989698).
 
 ## FAQ
 

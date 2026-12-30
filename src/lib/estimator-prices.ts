@@ -190,6 +190,69 @@ export function estimateProject(input: EstimateInput): EstimateResult {
   return quote("visit");
 }
 
+const BTU_PER_KW = 3412;
+
+/** Casablanca cooling-load rule of thumb, in watts per m². */
+export const COOLING_WATTS_PER_M2 = {
+  split: 100,
+  multisplit: 100,
+  cassette: 110,
+  gainable: 115,
+  vrf: 125,
+} as const;
+
+export type PowerEstimate = {
+  kw: number;
+  btu: number;
+  unitBtu: number | null;
+  rooms: number | null;
+  wattsPerM2: number;
+};
+
+function roundKw(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
+function roundBtu(value: number): number {
+  return Math.round(value / 100) * 100;
+}
+
+/** Indicative cooling power. Does not change the price range. */
+export function estimatePower(input: EstimateInput): PowerEstimate | null {
+  const surface = input.surface;
+  if (surface == null && input.system !== "multisplit") return null;
+
+  if (input.system === "split" || input.system === "cassette") {
+    if (surface == null) return null;
+    const rooms = input.system === "split" ? splitRooms(surface, input.rooms) : (input.rooms ?? 1);
+    const area = surface / rooms;
+    const band = input.system === "split" ? splitBand(area) : cassetteBand(area);
+    if (!band) return null;
+    const unitBtu = band.btu;
+    const btu = rooms * unitBtu;
+    return { kw: roundKw(btu / BTU_PER_KW), btu, unitBtu, rooms, wattsPerM2: COOLING_WATTS_PER_M2[input.system] };
+  }
+
+  if (input.system === "multisplit") {
+    const rooms = multisplitRooms(surface, input.rooms);
+    if (!rooms) return null;
+    const watts = COOLING_WATTS_PER_M2.multisplit;
+    /** Without a surface, use 20 m² per room, the same room size as the split rule. */
+    const area = surface ?? rooms * 20;
+    const kw = roundKw((area * watts) / 1000);
+    return { kw, btu: roundBtu(kw * BTU_PER_KW), unitBtu: roundBtu((kw * BTU_PER_KW) / rooms), rooms, wattsPerM2: watts };
+  }
+
+  if (input.system === "gainable" || input.system === "vrf") {
+    if (surface == null) return null;
+    const watts = COOLING_WATTS_PER_M2[input.system];
+    const kw = roundKw((surface * watts) / 1000);
+    return { kw, btu: roundBtu(kw * BTU_PER_KW), unitBtu: null, rooms: null, wattsPerM2: watts };
+  }
+
+  return null;
+}
+
 export function formatEstimateRange(result: EstimateResult, labels: { ttc: string; quote: string; visitQuote: string; perVisit: string; perYear: string }): string {
   if (result.kind !== "range" || result.low == null || result.high == null) {
     return result.quoteLabel === "devis" ? labels.quote : labels.visitQuote;

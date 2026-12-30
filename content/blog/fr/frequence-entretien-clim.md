@@ -37,7 +37,7 @@ Un technicien doit contrôler l'installation au moins une fois par an, idéaleme
 ### Selon le type d'installation
 - **Split mural / multi-split** : filtres réguliers + visite annuelle.
 - **Gainable** : filtres réguliers, contrôle des bouches et du réseau de gaines lors de la visite. Voir [guide de la clim gainable en villa](/fr/blog/clim-gainable-villa-maroc).
-- **Locaux professionnels et froid commercial** : entretien plus fréquent selon l'usage. Voir [nos services](/fr/nos-services).
+- **Locaux professionnels et froid commercial** : entretien plus fréquent selon l'usage. Voir [services de climatisation, ventilation et plomberie](/fr/nos-services).
 
 ### Calendrier type sur une année
 | Période | Action |

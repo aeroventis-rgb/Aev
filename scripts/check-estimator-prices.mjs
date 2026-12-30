@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { estimateProject, formatEstimateRange, roundEstimate } from "../src/lib/estimator-prices.ts";
+import { estimatePower, estimateProject, formatEstimateRange, roundEstimate } from "../src/lib/estimator-prices.ts";
 
 const labels = {
   ttc: "DH TTC",
@@ -45,6 +45,14 @@ assert.equal(estimateProject({ system: "gainable", surface: 40, rooms: null }).k
 assert.equal(estimateProject({ system: "vrf", surface: 120, rooms: null }).kind, "quote");
 assert.equal(estimateProject({ system: "entretien", surface: null, rooms: null, maintenance: "split" }).low, 300);
 assert.equal(estimateProject({ system: "entretien", surface: null, rooms: null, maintenance: "gainable" }).high, 3500);
+
+const splitPower = estimatePower({ system: "split", surface: 60, rooms: 3 });
+assert.equal(splitPower?.unitBtu, 12000);
+assert.equal(splitPower?.btu, 36000);
+assert.equal(estimatePower({ system: "gainable", surface: 120, rooms: null })?.kw, 13.8);
+assert.equal(estimatePower({ system: "vrf", surface: 250, rooms: null })?.kw, 31.3);
+assert.equal(estimatePower({ system: "multisplit", surface: null, rooms: 3 })?.rooms, 3);
+assert.equal(estimateProject({ system: "gainable", surface: 120, rooms: null }).low, 49000);
 
 console.log("estimator price checks passed");
 console.log("gainable 120", shown({ system: "gainable", surface: 120, rooms: null }));

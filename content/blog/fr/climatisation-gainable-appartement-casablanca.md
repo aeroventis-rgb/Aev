@@ -87,7 +87,7 @@ C'est pour cela qu'une **trappe de visite** dans le faux plafond est indispensab
 
 ## AEROVENTIS vous accompagne à Casablanca
 
-AEROVENTIS accompagne les particuliers à Casablanca et dans les environs, de l'étude à l'installation de la climatisation gainable, puis pour la maintenance. Nous vérifions avec vous la place disponible, l'emplacement de l'unité extérieure, l'évacuation des condensats et le confort recherché dans chaque pièce. Pour parler de votre projet, contactez-nous depuis [www.aeroventis.ma](https://www.aeroventis.ma/fr).
+AEROVENTIS accompagne les particuliers à Casablanca et dans les environs, de l'étude à l'installation de la climatisation gainable, puis pour la maintenance. Nous vérifions avec vous la place disponible, l'emplacement de l'unité extérieure, l'évacuation des condensats et le confort recherché dans chaque pièce. Pour parler de votre projet, contactez-nous depuis [site AEROVENTIS](https://www.aeroventis.ma/fr).
 
 ## FAQ
 
