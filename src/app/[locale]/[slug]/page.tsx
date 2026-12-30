@@ -52,6 +52,9 @@ export default async function LandingRoute({ params }: Props) {
 
   return (
     <>
+      {page.slug === "climatisation-gainable" ? (
+        <link rel="preload" as="image" href={GAINABLE_VIDEO_POSTER} fetchPriority="high" />
+      ) : null}
       <JsonLd
         data={[
           serviceJsonLd({

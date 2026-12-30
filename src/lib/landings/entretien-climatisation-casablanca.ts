@@ -197,7 +197,7 @@ export const entretienClimatisationCasablancaPage: LandingPage = {
     {
       question: "Quels secteurs autour de Casablanca sont couverts ?",
       answer:
-        "Casablanca, Bouskoura, Mohammedia, Tamaris et Zenata. Pour Rabat ou Marrakech, partez de la page climatisation de la ville, ou du contrat d'entretien si vous voulez des visites planifiées.",
+        "Casablanca, Bouskoura, Mohammedia, Tamaris et Zenata. Pour Rabat ou Marrakech, le climat change la visite. Un contrat d'entretien sert si vous voulez des visites planifiées.",
     },
     {
       question: "Comment écrire sur WhatsApp ?",

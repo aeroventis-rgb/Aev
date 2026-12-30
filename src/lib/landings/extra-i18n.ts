@@ -290,7 +290,7 @@ function ventilationCity(locale: LocaleCopy, id: CityId): LandingTranslation {
           body: `Filters and fans must stay reachable: ${area.soil} dirties them.`,
         },
       ],
-      image: slideCopy("en", "ventilation and air quality, including extraction", ""),
+      image: { alt: "Ventilation ducts on a rooftop.", caption: "Ventilation ducts on a rooftop." },
       processIntro: `The order is the same everywhere. What the visit looks at ${area.inCity} is not.`,
       process: [
         `See ${area.buildings}, the possible air intakes and the exhausts. ${area.works}`,
@@ -370,7 +370,7 @@ function ventilationCity(locale: LocaleCopy, id: CityId): LandingTranslation {
         body: `يجب أن تبقى الفلاتر والمراوح في المتناول: ${area.soil} يوسّخها.`,
       },
     ],
-    image: slideCopy("ar", "", "التهوية وجودة الهواء، بما في ذلك الشفط"),
+    image: { alt: "قنوات تهوية على السطح.", caption: "قنوات تهوية على السطح." },
     processIntro: `الترتيب واحد في كل مكان. ما تراه الزيارة ${area.inCity} ليس كذلك.`,
     process: [
       `رؤية ${area.buildings} ومآخذ الهواء الممكنة والمصارف. ${area.works}`,
@@ -815,9 +815,9 @@ const ventilationHubEn: LandingTranslation = {
   h1: "Ventilation and air quality",
   lead: [
     "Ventilation renews indoor air. It does not cool a room in place of air conditioning, and it does not extract smoke from a car park.",
-    "AEROVENTIS studies the fresh-air supply, the ducts, the grilles and, when the project needs it, extraction from wet rooms. Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat and Marrakech do not share the same outdoor air: each local page says how.",
+    "AEROVENTIS studies the fresh-air supply, the ducts, the grilles and, when the project needs it, extraction from wet rooms. Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat and Marrakech do not share the same outdoor air: the study adapts to each city.",
   ],
-  servicesIntro: "Three subjects come up on every visit. The city page adds what the site changes.",
+  servicesIntro: "Three subjects come up on every visit. The site changes the airflow and the air intakes.",
   services: [
     {
       title: "Fresh air",
@@ -847,8 +847,8 @@ const ventilationHubEn: LandingTranslation = {
       body: "Coastal humidity or Marrakech dust: the same airflow is not protected in the same way.",
     },
   ],
-  image: slideCopy("en", "ventilation and air quality, including extraction", ""),
-  processIntro: "The city detail is on the local pages. Here, the order of the steps.",
+  image: { alt: "Ventilation ducts on a rooftop.", caption: "Ventilation ducts on a rooftop." },
+  processIntro: "The detail depends on the city. Here, the order of the steps.",
   process: [
     "Visit the building, the possible air intakes and the rooms to be treated.",
     "Size the fresh air and the useful extraction, without copying a flow from another city.",
@@ -857,9 +857,9 @@ const ventilationHubEn: LandingTranslation = {
   ],
   faqs: [
     {
-      question: "Which page should I read for my area?",
+      question: "Does ventilation change from one area to another?",
       answer:
-        "Each city or area has a ventilation page: Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata. This page presents ventilation for all of those cities.",
+        "Yes. Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata do not share the same outdoor air.",
     },
     {
       question: "How is extraction different?",
@@ -905,9 +905,9 @@ const ventilationHubAr: LandingTranslation = {
   h1: "التهوية وجودة الهواء",
   lead: [
     "تجدّد التهوية الهواء الداخلي. لا تبرّد غرفة مكان التكييف، ولا تشفط دخان موقف سيارات.",
-    "تدرس AEROVENTIS إمداد الهواء الجديد والقنوات والفوهات، وعند حاجة المشروع شفط الغرف الرطبة. الدار البيضاء والمحمدية وبوسكورة وتماريس وزناتة والرباط ومراكش ليس لها الهواء الخارجي نفسه: توضّح كل صفحة محلية ذلك.",
+    "تدرس AEROVENTIS إمداد الهواء الجديد والقنوات والفوهات، وعند حاجة المشروع شفط الغرف الرطبة. الدار البيضاء والمحمدية وبوسكورة وتماريس وزناتة والرباط ومراكش ليس لها الهواء الخارجي نفسه: تتكيّف الدراسة مع كل مدينة.",
   ],
-  servicesIntro: "ثلاثة مواضيع تتكرر في كل زيارة. صفحة المدينة تضيف ما يغيّره الموقع.",
+  servicesIntro: "ثلاثة مواضيع تتكرر في كل زيارة. الموقع يغيّر التدفق ومآخذ الهواء.",
   services: [
     {
       title: "الهواء الجديد",
@@ -937,8 +937,8 @@ const ventilationHubAr: LandingTranslation = {
       body: "رطوبة الساحل أو غبار مراكش: التدفق نفسه لا يُحمى بالطريقة نفسها.",
     },
   ],
-  image: slideCopy("ar", "", "التهوية وجودة الهواء، بما في ذلك الشفط"),
-  processIntro: "تفصيل كل مدينة في الصفحات المحلية. هنا ترتيب الخطوات.",
+  image: { alt: "قنوات تهوية على السطح.", caption: "قنوات تهوية على السطح." },
+  processIntro: "التفصيل يعتمد على المدينة. هنا ترتيب الخطوات.",
   process: [
     "زيارة المبنى ومآخذ الهواء الممكنة والغرف المراد معالجتها.",
     "تحديد الهواء الجديد والشفط المفيد، من دون نسخ تدفق من مدينة أخرى.",
@@ -947,9 +947,9 @@ const ventilationHubAr: LandingTranslation = {
   ],
   faqs: [
     {
-      question: "أي صفحة أقرأ حسب القطاع؟",
+      question: "هل تتغير التهوية حسب القطاع؟",
       answer:
-        "لكل مدينة أو قطاع صفحة تهوية: الدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة. هذه الصفحة تعرض التهوية لمجموع هذه المدن.",
+        "نعم. الدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة ليس لها الهواء الخارجي نفسه.",
     },
     {
       question: "بماذا يختلف الشفط؟",
@@ -995,9 +995,9 @@ const plomberieHubEn: LandingTranslation = {
   h1: "Residential and commercial plumbing",
   lead: [
     "Plumbing covers supply, drainage and wet rooms, in a new build as in a renovation. It is not a fitting placed on an unknown waiting point.",
-    "The local pages describe Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata. Condensate from air conditioning is connected there when a real drain exists.",
+    "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata do not have the same risers. Condensate from air conditioning is connected when a real drain exists.",
   ],
-  servicesIntro: "Three families of work. The city page says what the building changes.",
+  servicesIntro: "Three families of work. The building changes the duct route.",
   services: [
     {
       title: "Supply",
@@ -1028,7 +1028,7 @@ const plomberieHubEn: LandingTranslation = {
     },
   ],
   image: slideCopy("en", "installation and site work", ""),
-  processIntro: "The order is stable. The content depends on the area, set out on each city page.",
+  processIntro: "The order is stable. The content depends on the area and the building.",
   process: [
     "See the supplies, the stacks and the wet rooms.",
     "Choose routes and diameters from that survey.",
@@ -1037,9 +1037,9 @@ const plomberieHubEn: LandingTranslation = {
   ],
   faqs: [
     {
-      question: "Where are the pages by area?",
+      question: "Does plumbing change from one area to another?",
       answer:
-        "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata each have a plumbing page. This page links them.",
+        "Yes. The stacks are not the same in Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata.",
     },
     {
       question: "Do you work with air conditioning?",
@@ -1086,9 +1086,9 @@ const plomberieHubAr: LandingTranslation = {
   h1: "سباكة سكنية ومهنية",
   lead: [
     "تغطي السباكة التغذية والتصريف وغرف الماء، في البناء الجديد كما في التجديد. لا تُختصر في جهاز يوضع على نقطة انتظار مجهولة.",
-    "تصف الصفحات المحلية الدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة. يُربط تكاثف التكييف هناك عندما يوجد مصرف حقيقي.",
+    "الدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة ليس لها الأعمدة نفسها. يُربط تكاثف التكييف عندما يوجد مصرف حقيقي.",
   ],
-  servicesIntro: "ثلاث عائلات من الأعمال. صفحة المدينة تقول ما يغيّره البناء.",
+  servicesIntro: "ثلاث عائلات من الأعمال. البناء يغيّر مسار القنوات.",
   services: [
     {
       title: "التغذية",
@@ -1119,7 +1119,7 @@ const plomberieHubAr: LandingTranslation = {
     },
   ],
   image: slideCopy("ar", "", "التركيب والتنفيذ"),
-  processIntro: "الترتيب ثابت. المحتوى يتبع القطاع، المفصَّل في كل صفحة مدينة.",
+  processIntro: "الترتيب ثابت. المحتوى يتبع القطاع والمبنى.",
   process: [
     "رؤية المداخل والمجاري وغرف الماء.",
     "اختيار المسارات والأقطار من هذه المعاينة.",
@@ -1128,9 +1128,9 @@ const plomberieHubAr: LandingTranslation = {
   ],
   faqs: [
     {
-      question: "أين صفحات القطاعات؟",
+      question: "هل تتغير السباكة حسب القطاع؟",
       answer:
-        "للدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة صفحة سباكة لكل منها. هذه الصفحة تربطها.",
+        "نعم. الأعمدة ليست نفسها في الدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة.",
     },
     {
       question: "هل تعملون مع التكييف؟",

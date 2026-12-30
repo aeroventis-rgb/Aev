@@ -48,6 +48,18 @@ export const BUSINESS_ADDRESS: PostalAddress | null = {
 /** Visible line. The city stays in addressLocality for JSON-LD, not repeated inside streetAddress. */
 export const BUSINESS_ADDRESS_LINE = "10 rue Liberté, 3e étage, appt 5, Casablanca";
 
+const ADDRESS_LINE: Record<"fr" | "en" | "ar", string> = {
+  fr: BUSINESS_ADDRESS_LINE,
+  en: "10 rue Liberté, 3rd floor, apt 5, Casablanca",
+  ar: "10 rue Liberté، الطابق الثالث، الشقة 5، الدار البيضاء",
+};
+
+/** Visible address. The street name stays; floor and apartment are localized. */
+export function businessAddressLine(locale: string): string {
+  if (locale === "en" || locale === "ar") return ADDRESS_LINE[locale];
+  return ADDRESS_LINE.fr;
+}
+
 /** ICE confirmed by the owner. */
 export const BUSINESS_ICE = "004022012000086";
 

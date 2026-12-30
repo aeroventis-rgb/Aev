@@ -18,6 +18,7 @@ export default async function QuiSommesNousPage() {
     <LegalPageShell
       pathname="/qui-sommes-nous"
       namespace="About"
+      showProof
       blocks={[
         { titleKey: "missionTitle", bodyKey: "missionBody" },
         { titleKey: "expertiseTitle", bodyKey: "expertiseBody" },

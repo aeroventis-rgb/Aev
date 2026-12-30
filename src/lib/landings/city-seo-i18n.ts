@@ -1190,9 +1190,9 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
       ],
       faqs: [
         {
-          question: "سباك أم سباكة: أي صفحة أقرأ؟",
+          question: "سباك أم سباكة: ما الفرق؟",
           answer:
-            "هذه. تجيب عن البحثين للدار البيضاء. صفحة السباكة تعرض الخدمة لمجموع المدن. للمدن الأخرى صفحتها، لأن الأعمدة ليست نفسها.",
+            "في الدار البيضاء تدل الكلمتان على المهنة نفسها. الأعمدة ليست نفسها من مدينة إلى أخرى.",
         },
         {
           question: "هل تعملون في عمارات أنفا؟",
@@ -1313,9 +1313,9 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
             "No. It answers cool nights, not the heat of the day. That heat is treated with air conditioning. The floor is decided only if the screed is not done.",
         },
         {
-          question: "Where can I read the hammam in detail?",
+          question: "What does a beldi hammam include?",
           answer:
-            "On the beldi hammam page, for heating, steam and water. Here, only the type of Marrakech villa where the room has a chance to exist is stated.",
+            "Heating, steam and water. In Marrakech, the room has a chance to exist mainly in certain villa types.",
         },
         {
           question: "Should air conditioning be planned at the same time?",
@@ -1418,9 +1418,9 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
             "لا. تجيب عن الليالي الباردة، لا عن حر النهار. يُعالَج هذا الحر بالتكييف. لا تُقرر الأرضية إلا إذا لم تُنجز المونة.",
         },
         {
-          question: "أين أقرأ الحمام بالتفصيل؟",
+          question: "ماذا يشمل الحمام البلدي؟",
           answer:
-            "في صفحة الحمام البلدي، للتدفئة والبخار والماء. هنا يُقال فقط في أي نوع من فيلات مراكش تكون للغرفة فرصة الوجود.",
+            "التدفئة والبخار والماء. في مراكش تكون للغرفة فرصة الوجود خاصة في بعض أنواع الفيلات.",
         },
         {
           question: "هل يجب توقع التكييف في الوقت نفسه؟",
@@ -1518,7 +1518,7 @@ export const citySeoTranslations: Record<string, { en: LandingTranslation; ar: L
         {
           question: "Is underfloor heating systematic in Rabat?",
           answer:
-            "No. The humid winter makes it useful when the screed is not done. In an apartment already tiled, height is often missing. The underfloor heating page says how the loops are laid.",
+            "No. The humid winter makes it useful when the screed is not done. In an apartment already tiled, height is often missing. The loops are laid in the screed, before the floor is finished.",
         },
         {
           question: "Who looks after the air of bathrooms?",

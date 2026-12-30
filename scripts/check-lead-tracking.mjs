@@ -69,4 +69,14 @@ const layout = readFileSync(new URL("../src/app/[locale]/layout.tsx", import.met
 assert.equal(layout.includes("LeadClickTracking"), true);
 assert.equal(layout.includes("google-consent-defaults"), true);
 
+const analytics = readFileSync(new URL("../src/lib/analytics.ts", import.meta.url), "utf8");
+assert.equal(analytics.includes('"form_start"'), true);
+assert.equal(analytics.includes('"form_submit"'), true);
+assert.equal(analytics.includes("params.page"), true);
+assert.equal(analytics.includes("params.service"), true);
+
+const quoteForm = readFileSync(new URL("../src/components/QuoteForm.tsx", import.meta.url), "utf8");
+assert.equal(quoteForm.includes("trackFormStart"), true);
+assert.equal(quoteForm.includes("trackFormSubmit"), true);
+
 console.log("lead tracking checks passed");

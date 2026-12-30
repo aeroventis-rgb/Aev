@@ -143,7 +143,12 @@ function callGtag(...args: unknown[]) {
   window.gtag(...args);
 }
 
-function leadEventParams(method: LeadMethod, href: string, linkText?: string) {
+export type LeadContext = {
+  page?: string;
+  service?: string;
+};
+
+function leadEventParams(method: LeadMethod, href: string, linkText?: string, context?: LeadContext) {
   const text = linkText?.replace(/\s+/g, " ").trim().slice(0, 120);
   const params: Record<string, string> = {
     method,
@@ -151,6 +156,15 @@ function leadEventParams(method: LeadMethod, href: string, linkText?: string) {
     transport_type: "beacon",
   };
   if (text) params.link_text = text;
+  if (context?.page) params.page = context.page;
+  if (context?.service) params.service = context.service;
+  return params;
+}
+
+function formEventParams(context: LeadContext) {
+  const params: Record<string, string> = { transport_type: "beacon" };
+  if (context.page) params.page = context.page;
+  if (context.service) params.service = context.service;
   return params;
 }
 
@@ -160,10 +174,10 @@ function leadEventParams(method: LeadMethod, href: string, linkText?: string) {
  * Sends a Google Ads conversion only when that action has its own label.
  * A quote form does not emit a purchase conversion. WhatsApp links it opens are ordinary wa.me anchors.
  */
-export function trackLeadClick(method: LeadMethod, href: string, linkText?: string) {
+export function trackLeadClick(method: LeadMethod, href: string, linkText?: string, context?: LeadContext) {
   if (typeof window === "undefined") return;
 
-  const params = leadEventParams(method, href, linkText);
+  const params = leadEventParams(method, href, linkText, context);
   callGtag("event", CLICK_EVENT[method], params);
   callGtag("event", "generate_lead", params);
 
@@ -180,4 +194,16 @@ export function trackLeadClick(method: LeadMethod, href: string, linkText?: stri
     transaction_id: transactionId,
     transport_type: "beacon",
   });
+}
+
+/** First focus or input in a request form. */
+export function trackFormStart(context: LeadContext) {
+  if (typeof window === "undefined") return;
+  callGtag("event", "form_start", formEventParams(context));
+}
+
+/** Successful request-form submission. */
+export function trackFormSubmit(context: LeadContext) {
+  if (typeof window === "undefined") return;
+  callGtag("event", "form_submit", formEventParams(context));
 }

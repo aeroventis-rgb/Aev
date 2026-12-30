@@ -220,7 +220,7 @@ const handwritten: LandingPage[] = [
     },
     lead: [
       "L'installation de climatisation à Casablanca part du logement, pas d'une puissance au mètre carré. Casablanca, Mohammedia, Tamaris et Rabat imposent l'humidité du littoral. Marrakech impose une chaleur sèche et des toitures très exposées. Bouskoura et Zenata ajoutent la poussière des lotissements et des chantiers. AEROVENTIS est une société de climatisation à Casablanca : elle étudie le site avant de proposer un split, un gainable ou un VRF.",
-      "La fourniture des appareils fait partie du chantier. Pour qui cherche un fournisseur de climatisation à Casablanca, AEROVENTIS installe les marques déjà affichées sur l'accueil. Ce n'est pas une activité de négoce. Le détail des quartiers est sur la page de chaque ville.",
+      "La fourniture des appareils fait partie du chantier. Pour qui cherche un fournisseur de climatisation à Casablanca, AEROVENTIS installe les marques déjà affichées sur l'accueil. Ce n'est pas une activité de négoce. Le détail des quartiers se précise pendant la visite.",
     ],
     servicesIntro:
       "Trois familles d'appareils couvrent l'installation, à Casablanca comme dans les autres villes : villas, appartements et petits ensembles tertiaires.",
@@ -251,13 +251,13 @@ const handwritten: LandingPage[] = [
       "Relevé du logement, de l'orientation et de l'emplacement possible des groupes extérieurs.",
       "Choix du système à partir du relevé, pièce par pièce, sans ratio unique.",
       "Liaisons, condensats, tirage au vide et contrôle des températures de soufflage.",
-      "Filtres et contrôle périodique, avec une page dédiée pour Casablanca.",
+      "Filtres et contrôle périodique, avec un suivi prévu pour Casablanca.",
     ],
     faqs: [
       {
-        question: "Quelle page lire selon la ville ?",
+        question: "Dans quelles villes intervenez-vous ?",
         answer:
-          "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata ont chacune une page. Le VRF, le gainable casablancais et l'entretien à Casablanca ont aussi les leurs.",
+          "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata. Le VRF, le gainable et l'entretien se précisent selon la ville et le logement.",
       },
       {
         question: "Le même appareil convient-il aux trois villes ?",
@@ -267,7 +267,7 @@ const handwritten: LandingPage[] = [
       {
         question: "Par où commence une installation de climatisation à Casablanca ?",
         answer:
-          "Par le nombre de pièces et la hauteur disponible au plafond. Le split équipe peu de pièces. Le gainable suppose un plénum. Le VRF vise un ensemble de locaux. Les quartiers de Casablanca sont détaillés sur la page de la ville.",
+          "Par le nombre de pièces et la hauteur disponible au plafond. Le split équipe peu de pièces. Le gainable suppose un plénum. Le VRF vise un ensemble de locaux. Les quartiers de Casablanca se précisent pendant la visite.",
       },
       {
         question: "Intervenez-vous en dehors de ces villes ?",
@@ -315,7 +315,7 @@ const handwritten: LandingPage[] = [
     areaServed: ["Casablanca", "Rabat", "Marrakech"],
     title: "Climatisation gainable Casablanca",
     description:
-      "Climatisation gainable à Casablanca : étude des gaines, des bouches et du faux plafond pour villas et immeubles. Quartiers détaillés sur la page de la ville.",
+      "Climatisation gainable à Casablanca : étude des gaines, des bouches et du faux plafond pour villas et immeubles. Les quartiers se précisent pendant la visite.",
     h1: "Climatisation gainable à Casablanca, Rabat et Marrakech",
     headings: {
       services: "Gaines, bouches et zoning",
@@ -325,7 +325,7 @@ const handwritten: LandingPage[] = [
     },
     lead: [
       "La climatisation gainable à Casablanca cache l'unité dans un faux plafond et distribue l'air par des gaines. Elle se justifie quand plusieurs pièces doivent être traitées sans multiplier les splits au mur. Elle ne se justifie pas si le plénum n'existe pas et ne peut pas être créé.",
-      "Le détail des quartiers de Casablanca — Anfa, Californie, Ain Diab et Bouskoura — est sur la page gainable de Casablanca. Pour Rabat et Marrakech, le choix du système se lit sur les pages climatisation de chaque ville.",
+      "À Casablanca, Anfa, Californie, Ain Diab et Bouskoura n'ont pas le même plafond. À Rabat et Marrakech, le choix du système dépend aussi du logement.",
     ],
     servicesIntro:
       "Une climatisation gainable à Casablanca n'est pas un split dissimulé. L'étude porte sur les gaines, les bouches, la reprise d'air et l'accès aux filtres.",
@@ -375,9 +375,9 @@ const handwritten: LandingPage[] = [
           "C'est l'intérêt habituel pour une villa. La puissance et l'emplacement dépendent du linéaire de gaines et de l'exposition, pas d'un modèle unique.",
       },
       {
-        question: "Où lire la climatisation gainable à Casablanca, quartier par quartier ?",
+        question: "Le gainable à Casablanca change-t-il selon le quartier ?",
         answer:
-          "La page climatisation gainable à Casablanca traite Anfa, Californie, Ain Diab et Bouskoura. Elle renvoie vers la climatisation toutes solutions de la ville.",
+          "À Casablanca, Anfa, Californie, Ain Diab et Bouskoura n'offrent pas le même plafond ni le même accès au groupe extérieur.",
       },
       {
         question: "Le gainable chauffe-t-il ?",
@@ -416,7 +416,7 @@ const handwritten: LandingPage[] = [
     h1: "Climatisation gainable à Casablanca",
     lead: [
       "Le gainable à Casablanca se décide plafond par plafond. À Bouskoura, le neuf laisse souvent réserver un plénum dans les couloirs avant la plâtrerie. À Anfa, certaines villas ont déjà un faux plafond technique ; d'autres non. À Californie, une grande partie des appartements n'a pas la hauteur : le promettre sans visite serait faux. Ain Diab ajoute la corrosion du groupe, même s'il n'y en a qu'un.",
-      "Cette page traite uniquement le réseau caché à Casablanca. Le principe des gaines, pour l'ensemble des villes, est sur la page climatisation gainable.",
+      "À Casablanca, le réseau caché se décide plafond par plafond. Le principe des gaines reste le même dans les autres villes.",
     ],
     servicesIntro:
       "L'installation porte sur l'unité intérieure, les gaines, les bouches, la reprise et le seul groupe extérieur.",
@@ -431,7 +431,7 @@ const handwritten: LandingPage[] = [
       },
       {
         title: "Californie et Ain Diab",
-        body: "Appartements : on mesure le plénum réel. S'il manque, on reste sur un split, décrit sur la page climatisation de la ville. Près de la mer, le groupe unique se protège du sel.",
+        body: "Appartements : on mesure le plénum réel. S'il manque, on reste sur un split. Près de la mer, le groupe unique se protège du sel.",
       },
     ],
     comparisonIntro:
@@ -447,13 +447,13 @@ const handwritten: LandingPage[] = [
       "Mesurer la hauteur libre à Anfa, Californie, Ain Diab ou Bouskoura, et le chemin des condensats vers une chute existante.",
       "Dessiner gaines, bouches et reprise. Prévoir le zoning seulement si les pièces ont des usages différents.",
       "Poser avant les finitions à Bouskoura, ou dans un plafond déposé à Anfa, puis équilibrer les débits.",
-      "Montrer la trappe au client : sans elle, l'entretien de la page dédiée ne pourra pas se faire.",
+      "Montrer la trappe au client : sans elle, le filtre ne pourra pas être entretenu.",
     ],
     faqs: [
       {
         question: "Tous les appartements de Californie peuvent-ils passer en gainable ?",
         answer:
-          "Non. Beaucoup n'ont pas le plénum. La visite mesure. Si la hauteur manque, la page climatisation à Casablanca oriente vers un split.",
+          "Non. Beaucoup n'ont pas le plénum. La visite mesure. Si la hauteur manque, on oriente vers un split.",
       },
       {
         question: "Que change Bouskoura ?",
@@ -476,9 +476,9 @@ const handwritten: LandingPage[] = [
           "L'unité doit être hors des chambres et les gaines isolées. Un réseau trop rapide s'entend. L'équilibrage à la mise en service sert à ça.",
       },
       {
-        question: "Où lire l'entretien et les autres villes ?",
+        question: "L'entretien et les autres villes se traitent-ils de la même façon ?",
         answer:
-          "L'entretien climatisation Casablanca a sa page. Rabat et Marrakech sont sur leurs pages climatisation. La page climatisation gainable rappelle le principe, sans le détail des quartiers de Casablanca.",
+          "L'entretien à Casablanca suit la visite sur le littoral. À Rabat et Marrakech, le climat change le contrôle. Le principe du gainable reste le même, le détail se juge quartier par quartier à Casablanca.",
       },
     ],
     links: [

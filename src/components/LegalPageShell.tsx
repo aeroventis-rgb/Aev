@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ProofBand } from "@/components/ProofBand";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { breadcrumbJsonLd } from "@/lib/seo/schema";
@@ -20,9 +21,10 @@ type Props = {
   namespace: string;
   blocks: Block[];
   pathname: `/${string}`;
+  showProof?: boolean;
 };
 
-export async function LegalPageShell({ namespace, blocks, pathname }: Props) {
+export async function LegalPageShell({ namespace, blocks, pathname, showProof = false }: Props) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations({ locale, namespace });
   const nav = await getTranslations({ locale, namespace: "nav" });
@@ -35,6 +37,7 @@ export async function LegalPageShell({ namespace, blocks, pathname }: Props) {
     <div className="min-h-screen bg-white text-brand-ink">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <SiteNav />
+      {showProof ? <ProofBand /> : null}
       <div className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl pb-16">
         <nav aria-label={nav("backHome")} className="pt-6">
