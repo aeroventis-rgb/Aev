@@ -15,8 +15,16 @@ export const BRAND_LOGO_SRC = "/aeroventis-logo.png";
  * The four trade icons stay on the square lockup; they are unreadable at header size.
  */
 export const BRAND_HEADER_LOGO_SRC = "/aeroventis-logo-horizontal.png";
+/** Same lockup with the French baseline cropped off, for the translated EN/AR header. */
+export const BRAND_HEADER_LOGO_NO_BASELINE_SRC = "/aeroventis-logo-horizontal-no-baseline.png";
 export const BRAND_HEADER_LOGO_WIDTH = 1736;
 export const BRAND_HEADER_LOGO_HEIGHT = 295;
+export const BRAND_HEADER_LOGO_NO_BASELINE_HEIGHT = 242;
+
+export const HEADER_BASELINE: Record<"en" | "ar", string> = {
+  en: "MASTER YOUR CLIMATE.",
+  ar: "تحكّم في مناخك.",
+};
 
 /** Same official file in the hero panel. The wider offer (extraction, désenfumage, plomberie) is in the page copy. */
 export const BRAND_HERO_POSTER_SRC = "/aeroventis-logo.png";

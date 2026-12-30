@@ -24,7 +24,7 @@ export function SiteFooter() {
   const footerNav = [
     { label: tn("home"), href: "/" as const },
     { label: tn("services"), href: serviceHref(locale, "/nos-services") ?? "/" },
-    { label: tn("projects"), href: { pathname: "/" as const, hash: "realisations" } },
+    { label: tn("projects"), href: "/realisations" as const },
     { label: tn("about"), href: serviceHref(locale, "/qui-sommes-nous") ?? "/" },
     { label: tn("coverage"), href: serviceHref(locale, "/zone-intervention") ?? "/" },
     { label: tn("contact"), href: "/contact" as const },
@@ -66,7 +66,7 @@ export function SiteFooter() {
     <footer className="bg-brand-ink text-white">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-5 lg:grid-cols-4 lg:px-8 lg:py-14">
         <div id="a-propos" className="col-span-2 scroll-mt-36 lg:col-span-1">
-          <Image src={BRAND_LOGO_SRC} alt="" width={1536} height={1536} className="h-16 w-auto rounded-md bg-white" />
+          <Image src={BRAND_LOGO_SRC} alt="" width={1536} height={1536} loading="eager" className="h-16 w-auto rounded-md bg-white" />
           <p className="mt-4 text-sm leading-relaxed text-white/75">{t("footerBlurb")}</p>
         </div>
         <div>

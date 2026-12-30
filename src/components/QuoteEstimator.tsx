@@ -504,11 +504,11 @@ export function QuoteEstimator({ headingLevel = "h1", anchorId, defaultSystem = 
                 {t("summaryTitle")}
               </Question>
               <dl className="mt-4 divide-y divide-brand-navy/10 rounded-2xl border border-brand-navy/15">
-                <SummaryRow label={t("summaryProperty")} value={project ? t(PROPERTY_KEY[project as keyof typeof PROPERTY_KEY] ?? "unspecified") : t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("bien")} />
-                <SummaryRow label={t("summaryCity")} value={city === "Autre" ? t("cityOther") : city} editLabel={t("edit")} onEdit={() => setScreen("ville")} />
-                <SummaryRow label={t("summarySystem")} value={system ? t(SYSTEM_LABEL_KEY[system.id]) : t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("systeme")} />
-                <SummaryRow label={t("summarySurface")} value={request.surface || t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("surface")} />
-                <SummaryRow label={t("summaryNeed")} value={request.besoin || t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("besoin")} />
+                <SummaryRow label={t("summaryProperty")} value={project ? t(PROPERTY_KEY[project as keyof typeof PROPERTY_KEY] ?? "unspecified") : ""} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("bien")} />
+                <SummaryRow label={t("summaryCity")} value={city === "Autre" ? t("cityOther") : city} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("ville")} />
+                <SummaryRow label={t("summarySystem")} value={system ? t(SYSTEM_LABEL_KEY[system.id]) : ""} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("systeme")} />
+                <SummaryRow label={t("summarySurface")} value={request.surface} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("surface")} />
+                <SummaryRow label={t("summaryNeed")} value={request.besoin} fallback={t("unspecified")} editLabel={t("edit")} onEdit={() => setScreen("besoin")} />
               </dl>
 
               <form className="mt-8" noValidate onSubmit={onEmail}>
@@ -603,11 +603,24 @@ function choiceClass(selected: boolean): string {
   }`;
 }
 
-function SummaryRow({ label, value, editLabel, onEdit }: { label: string; value: string; editLabel: string; onEdit: () => void }) {
+function SummaryRow({
+  label,
+  value,
+  fallback,
+  editLabel,
+  onEdit,
+}: {
+  label: string;
+  value: string;
+  fallback: string;
+  editLabel: string;
+  onEdit: () => void;
+}) {
+  const shown = value.trim() ? value : fallback;
   return (
     <div className="grid gap-2 px-4 py-3 sm:grid-cols-[11rem_1fr_auto] sm:items-center">
       <dt className="text-sm text-brand-navy/70">{label}</dt>
-      <dd className="text-sm font-semibold text-brand-navy">{value}</dd>
+      <dd className="text-sm font-semibold text-brand-navy">{shown}</dd>
       <dd>
         <button type="button" onClick={onEdit} className="min-h-11 text-sm font-semibold text-brand-blue">
           {editLabel}

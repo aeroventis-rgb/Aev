@@ -48,6 +48,14 @@ export const BUSINESS_ADDRESS: PostalAddress | null = {
 /** Visible line. The city stays in addressLocality for JSON-LD, not repeated inside streetAddress. */
 export const BUSINESS_ADDRESS_LINE = "10 rue Liberté, 3e étage, appt 5, Casablanca";
 
+/** Company identity slots. Left empty until the owner provides them; the legal page renders nothing for an empty slot. */
+export const LEGAL_IDENTITY = {
+  formeJuridique: "",
+  capital: "",
+  rc: "",
+  identifiantFiscal: "",
+} as const;
+
 const ADDRESS_LINE: Record<"fr" | "en" | "ar", string> = {
   fr: BUSINESS_ADDRESS_LINE,
   en: "10 rue Liberté, 3rd floor, apt 5, Casablanca",

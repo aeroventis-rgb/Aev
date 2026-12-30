@@ -21,7 +21,7 @@ export function GainablePromoVideo({ locale }: { locale: Locale }) {
             className="h-full w-full object-cover"
             controls
             playsInline
-            preload="none"
+            preload="metadata"
             poster={GAINABLE_VIDEO_POSTER}
             width={GAINABLE_VIDEO_WIDTH}
             height={GAINABLE_VIDEO_HEIGHT}

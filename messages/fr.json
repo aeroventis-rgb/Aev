@@ -202,6 +202,7 @@
     "message": "Message",
     "plan": "Joindre un plan",
     "planHint": "PDF ou image, facultatif.",
+    "addDetails": "Ajouter des détails (facultatif)",
     "choose": "Choisir",
     "requiredSr": " (obligatoire)",
     "submit": "Envoyer ma demande",
@@ -329,7 +330,7 @@
     "step2": "Étude",
     "step3": "Pose et mise en service",
     "step4": "Entretien",
-    "related": "Pages liées",
+    "related": "Voir aussi",
     "ctaTitle": "Parler du projet",
     "ctaBody": "Indiquez la ville, le quartier et le type de logement. Un technicien convient d'une visite pour voir les lieux.",
     "breadcrumb": "Fil d'Ariane",
@@ -361,7 +362,12 @@
     "intellectualTitle": "Propriété intellectuelle",
     "intellectualBody": "Les éléments du site (textes, visuels, logo, mise en page) sont protégés. Toute reproduction non autorisée est interdite.",
     "hostingTitle": "Hébergement",
-    "hostingBody": "Les informations relatives à l'hébergement du site sont communiquées sur demande ou figurant dans le contrat de prestation applicable.",
+    "hostingBody": "Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.",
+    "identityTitle": "Identification de la société",
+    "formeTitle": "Forme juridique",
+    "capitalTitle": "Capital",
+    "rcTitle": "RC",
+    "ifTitle": "IF",
     "lawTitle": "Droit applicable",
     "lawBody": "Les présentes mentions sont régies par le droit applicable au Royaume du Maroc."
   },
@@ -503,7 +509,9 @@
     "hoursBody": "Lundi au samedi, 8 h – 19 h (fermé le dimanche)",
     "scanTitle": "Scannez pour WhatsApp",
     "responseTitle": "Réponse rapide",
-    "responseBody": "Étude technique, planification chantier et suivi après mise en service."
+    "responseBody": "Étude technique, planification chantier et suivi après mise en service.",
+    "mapTitle": "Carte : 10 rue Liberté, Casablanca",
+    "directions": "Itinéraire"
   },
   "Blog": {
     "metaTitle": "Actualités climatisation et ventilation",
@@ -622,7 +630,7 @@
     "step6Title": "SAV",
     "step6Body": "Suivi, entretien et assistance après la mise en service.",
     "workGainable": "Systèmes gainables",
-    "relatedLabel": "Pages liées",
+    "relatedLabel": "Voir aussi",
     "linkClimatisation": "Installation à Casablanca",
     "linkMarrakech": "Climatisation à Marrakech",
     "linkGainable": "Climatisation gainable à Casablanca",
@@ -687,5 +695,12 @@
       "description": "Équipements et réseaux hydrauliques.",
       "alt": "Équipements hydrauliques et tuyauteries dans un local technique."
     }
+  },
+  "Realisations": {
+    "metaTitle": "Réalisations climatisation et ventilation",
+    "metaDescription": "Chantiers AEROVENTIS en climatisation, ventilation et plomberie : Bahia Golf Beach, ALFA 55, Ibn Sina, Ibn Rochd et Al Omrane.",
+    "heading": "Nos réalisations",
+    "intro": "Quelques chantiers et références en climatisation, ventilation et plomberie, à Casablanca, Rabat et dans la région.",
+    "breadcrumbLabel": "Fil d'Ariane"
   }
 }

@@ -8,8 +8,11 @@ import Image from "next/image";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
   BRAND_HEADER_LOGO_HEIGHT,
+  BRAND_HEADER_LOGO_NO_BASELINE_HEIGHT,
+  BRAND_HEADER_LOGO_NO_BASELINE_SRC,
   BRAND_HEADER_LOGO_SRC,
   BRAND_HEADER_LOGO_WIDTH,
+  HEADER_BASELINE,
   PHONE_DISPLAY,
   PHONE_E164,
 } from "@/lib/constants";
@@ -38,6 +41,7 @@ type NavHref =
   | "/traitement-air"
   | "/entretien-climatisation-casablanca"
   | "/contrat-entretien"
+  | "/realisations"
   | { pathname: "/"; hash: string };
 
 function pageOrHash(locale: Locale, path: Exclude<NavHref, { pathname: "/" }>, hash: string): NavHref {
@@ -119,7 +123,7 @@ export function SiteNav() {
     pathname.startsWith("/contrat-entretien");
 
   const items: { key: string; label: string; href: NavHref; active: boolean }[] = [
-    { key: "projects", label: tn("projects"), href: { pathname: "/", hash: "realisations" }, active: false },
+    { key: "projects", label: tn("projects"), href: "/realisations", active: pathname === "/realisations" },
     {
       key: "about",
       label: tn("about"),
@@ -178,15 +182,36 @@ export function SiteNav() {
             aria-label={`${tb("name")} — ${tb("tagline")}. ${tb("motto")}`}
             onClick={() => setOpen(false)}
           >
-            <Image
-              src={BRAND_HEADER_LOGO_SRC}
-              alt=""
-              width={BRAND_HEADER_LOGO_WIDTH}
-              height={BRAND_HEADER_LOGO_HEIGHT}
-              priority
-              sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
-              className="h-full w-full object-contain object-left rtl:object-right"
-            />
+            {locale === "fr" ? (
+              <Image
+                src={BRAND_HEADER_LOGO_SRC}
+                alt=""
+                width={BRAND_HEADER_LOGO_WIDTH}
+                height={BRAND_HEADER_LOGO_HEIGHT}
+                priority
+                sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
+                className="h-full w-full object-contain object-left rtl:object-right"
+              />
+            ) : (
+              <span className="flex h-full w-full flex-col justify-center">
+                <Image
+                  src={BRAND_HEADER_LOGO_NO_BASELINE_SRC}
+                  alt=""
+                  width={BRAND_HEADER_LOGO_WIDTH}
+                  height={BRAND_HEADER_LOGO_NO_BASELINE_HEIGHT}
+                  priority
+                  sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
+                  className={`${locale === "ar" ? "h-[70%]" : "h-[78%]"} w-full object-contain object-left rtl:object-right`}
+                />
+                <span
+                  className={`mt-0.5 block text-center font-semibold leading-none text-[#0A5BAA] ${
+                    locale === "ar" ? "text-[12px] tracking-normal sm:text-[13px]" : "text-[8px] tracking-[0.16em] sm:text-[9px]"
+                  }`}
+                >
+                  {HEADER_BASELINE[locale]}
+                </span>
+              </span>
+            )}
           </Link>
 
           <nav className="ms-auto hidden items-center gap-0.5 xl:flex" aria-label={tn("toolbar")}>

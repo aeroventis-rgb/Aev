@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { quoteServiceFor } from "@/lib/quote";
 import { comparisonRowsFor } from "@/lib/landings/shared";
+import { compactSeeAlso } from "@/lib/see-also";
 import type { LandingPage, LandingSection } from "@/lib/landings/types";
 
 type CompareRow = {
@@ -180,13 +181,14 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
               {page.gallery && page.gallery.length > 0 ? (
                 <ul className="mt-3 grid grid-cols-2 items-start gap-3">
                   {page.gallery.map((shot) => (
-                    <li key={shot.src} className="overflow-hidden rounded-md border border-brand-silver bg-white">
+                    <li key={shot.src} className="overflow-hidden rounded-md border border-brand-silver bg-[#e6eef6]">
                       <Image
                         src={shot.src}
                         alt={shot.alt}
                         width={shot.width}
                         height={shot.height}
-                        className="h-auto w-full"
+                        loading="lazy"
+                        className="h-auto w-full bg-[#e6eef6]"
                         sizes="(max-width: 768px) 45vw, 360px"
                       />
                     </li>
@@ -282,7 +284,7 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
           <nav className="mt-12" aria-label={t("related")}>
             <h2 className="text-xl font-semibold tracking-tight text-brand-ink">{t("related")}</h2>
             <ul className="mt-4 flex flex-col gap-2">
-              {page.links.map((link) => (
+              {compactSeeAlso(page.links, `/${page.slug}`).map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

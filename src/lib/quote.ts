@@ -199,17 +199,17 @@ export function isAllowedPlan(file: { name: string; type: string; size: number }
 }
 
 function quoteLines(input: QuoteInput): string[] {
-  return [
+  const lines = [
     `Nom et prénom : ${input.name}`,
     `Téléphone / WhatsApp : ${input.phone}`,
     `Ville : ${input.city}`,
-    `Type de projet : ${input.project || "—"}`,
-    `Service souhaité : ${input.service || "—"}`,
-    `Surface ou nombre de pièces : ${input.surface || "—"}`,
-    `Message : ${input.message || "—"}`,
-    `Page d'origine : ${input.page || "—"}`,
-    `Langue : ${input.locale || "—"}`,
   ];
+  if (input.project) lines.push(`Type de projet : ${input.project}`);
+  if (input.service) lines.push(`Service souhaité : ${input.service}`);
+  if (input.surface) lines.push(`Surface ou nombre de pièces : ${input.surface}`);
+  if (input.message) lines.push(`Message : ${input.message}`);
+  lines.push(`Page d'origine : ${input.page || "—"}`, `Langue : ${input.locale || "—"}`);
+  return lines;
 }
 
 export function quoteEmailSubject(input: QuoteInput): string {

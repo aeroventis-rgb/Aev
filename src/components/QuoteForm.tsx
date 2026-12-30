@@ -111,6 +111,7 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
   const [result, setResult] = useState<{ delivery: Delivery; url: string } | null>(null);
   const [emailReady, setEmailReady] = useState<boolean | null>(null);
   const [planName, setPlanName] = useState("");
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const planRef = useRef<HTMLInputElement>(null);
   const formStarted = useRef(false);
   const originPage = `/${locale}${pathname === "/" ? "" : pathname}`;
@@ -163,6 +164,9 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
 
     if (nextErrors.length > 0) {
       setErrors(nextErrors);
+      if (nextErrors.some((field) => field !== "name" && field !== "phone" && field !== "city")) {
+        setDetailsOpen(true);
+      }
       const first = document.getElementById(FIELD_ID[nextErrors[0]]);
       first?.focus();
       return;
@@ -198,6 +202,9 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
         popup?.close();
         if (payload.fields && payload.fields.length > 0) {
           setErrors(payload.fields);
+          if (payload.fields.some((field) => field !== "name" && field !== "phone" && field !== "city")) {
+            setDetailsOpen(true);
+          }
           document.getElementById(FIELD_ID[payload.fields[0]])?.focus();
           return;
         }
@@ -326,6 +333,13 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
               </select>
             </Field>
 
+            <details
+              className="sm:col-span-2 rounded-md border border-brand-silver bg-[#f7f9fc] px-4 py-3"
+              open={detailsOpen}
+              onToggle={(event) => setDetailsOpen(event.currentTarget.open)}
+            >
+              <summary className="cursor-pointer text-sm font-semibold text-brand-navy">{tQuote("addDetails")}</summary>
+              <div className="mt-4 grid gap-5 sm:grid-cols-2">
             <Field id={FIELD_ID.project} label={tQuote("project")} error={fieldError("project")}>
               <select
                 id={FIELD_ID.project}
@@ -416,6 +430,8 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
                 <span className="text-sm text-brand-navy/75">{planName || tQuote("planNone")}</span>
               </div>
             </Field>
+              </div>
+            </details>
 
             <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
               <button

@@ -21,14 +21,15 @@ export function BrandSlide({
   height = 900,
 }: Props) {
   return (
-    <figure className="overflow-hidden rounded-md border border-brand-silver bg-white">
+    <figure className="overflow-hidden rounded-md border border-brand-silver bg-[#e6eef6]">
       <Image
         src={src}
         alt={alt}
         width={width}
         height={height}
         priority={priority}
-        className="h-auto w-full"
+        loading={priority ? "eager" : "lazy"}
+        className="h-auto w-full bg-[#e6eef6]"
         sizes={sizes}
       />
       {caption ? (
