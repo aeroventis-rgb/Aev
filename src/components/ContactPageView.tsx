@@ -86,13 +86,13 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
           </h2>
           <iframe
             title={t("mapTitle")}
-            src="https://maps.google.com/maps?q=10%20rue%20Libert%C3%A9%2C%20Casablanca&z=16&output=embed"
+            src="https://maps.google.com/maps?q=10%20Rue%20de%20la%20Libert%C3%A9%2C%20Casablanca%2C%20Maroc&z=17&output=embed"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="mt-6 h-72 w-full rounded-2xl border border-brand-silver bg-[#e6eef6]"
           />
           <a
-            href="https://www.google.com/maps/dir/?api=1&destination=10+rue+Liberté+Casablanca"
+            href="https://www.google.com/maps/dir/?api=1&destination=10+Rue+de+la+Libert%C3%A9%2C+Casablanca%2C+Maroc"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-blue hover:underline"

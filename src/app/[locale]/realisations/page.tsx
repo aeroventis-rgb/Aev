@@ -66,7 +66,6 @@ export default async function RealisationsPage({ params }: Props) {
           <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {SHOTS.map((shot, index) => (
               <li key={shot.key} id={shot.key} className="scroll-mt-36">
-                {/* Card shell reserved for a later detailed project page. No extra facts are added here. */}
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-22px_rgba(2,47,112,0.45)] ring-1 ring-[#e6eef6]">
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#e6eef6]">
                     <Image

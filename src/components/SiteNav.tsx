@@ -201,11 +201,11 @@ export function SiteNav() {
                   height={BRAND_HEADER_LOGO_NO_BASELINE_HEIGHT}
                   priority
                   sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
-                  className="h-[78%] w-full object-contain object-left rtl:object-right"
+                  className={`${locale === "ar" ? "h-[70%]" : "h-[78%]"} w-full object-contain object-left rtl:object-right`}
                 />
                 <span
-                  className={`mt-0.5 block text-center text-[8px] font-semibold leading-none text-[#0A5BAA] sm:text-[9px] ${
-                    locale === "ar" ? "tracking-normal" : "tracking-[0.16em]"
+                  className={`mt-0.5 block text-center font-semibold leading-none text-[#0A5BAA] ${
+                    locale === "ar" ? "text-[12px] tracking-normal sm:text-[13px]" : "text-[8px] tracking-[0.16em] sm:text-[9px]"
                   }`}
                 >
                   {HEADER_BASELINE[locale]}
