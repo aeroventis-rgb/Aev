@@ -21,7 +21,11 @@ export default async function NosServicesPage({ params }: Props) {
       pathname="/nos-services"
       namespace="OurServices"
       blocks={[
-        { titleKey: "climTitle", bodyKey: "climBody", href: "/climatisation" },
+        {
+          titleKey: "climTitle",
+          bodyKey: "climBody",
+          links: [{ href: "/climatisation", label: t("climLink") }],
+        },
         { titleKey: "cassetteTitle", bodyKey: "cassetteBody", href: "/climatisation-cassette" },
         { titleKey: "vrfTitle", bodyKey: "vrfBody", href: "/climatisation-vrf" },
         { titleKey: "ventTitle", bodyKey: "ventBody", href: "/ventilation" },

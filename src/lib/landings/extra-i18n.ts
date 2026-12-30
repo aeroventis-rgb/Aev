@@ -815,7 +815,7 @@ const ventilationHubEn: LandingTranslation = {
   h1: "Ventilation and air quality",
   lead: [
     "Ventilation renews indoor air. It does not cool a room in place of air conditioning, and it does not extract smoke from a car park.",
-    "AEROVENTIS studies the fresh-air supply, the ducts, the grilles and, when the project needs it, extraction from wet rooms. Casablanca, Mohammedia, Bouskoura, Tamaris, Zenata, Rabat and Marrakech do not share the same outdoor air: the study adapts to each city.",
+    "AEROVENTIS studies the fresh-air supply, the ducts, the grilles and, when the project needs it, extraction from wet rooms. The airflow and the air intakes are decided on the building, during the visit.",
   ],
   servicesIntro: "Three subjects come up on every visit. The site changes the airflow and the air intakes.",
   services: [
@@ -905,7 +905,7 @@ const ventilationHubAr: LandingTranslation = {
   h1: "التهوية وجودة الهواء",
   lead: [
     "تجدّد التهوية الهواء الداخلي. لا تبرّد غرفة مكان التكييف، ولا تشفط دخان موقف سيارات.",
-    "تدرس AEROVENTIS إمداد الهواء الجديد والقنوات والفوهات، وعند حاجة المشروع شفط الغرف الرطبة. الدار البيضاء والمحمدية وبوسكورة وتماريس وزناتة والرباط ومراكش ليس لها الهواء الخارجي نفسه: تتكيّف الدراسة مع كل مدينة.",
+    "تدرس AEROVENTIS إمداد الهواء الجديد والقنوات والفوهات، وعند حاجة المشروع شفط الغرف الرطبة. يُحدَّد التدفق ومآخذ الهواء على المبنى أثناء الزيارة.",
   ],
   servicesIntro: "ثلاثة مواضيع تتكرر في كل زيارة. الموقع يغيّر التدفق ومآخذ الهواء.",
   services: [
@@ -995,7 +995,7 @@ const plomberieHubEn: LandingTranslation = {
   h1: "Residential and commercial plumbing",
   lead: [
     "Plumbing covers supply, drainage and wet rooms, in a new build as in a renovation. It is not a fitting placed on an unknown waiting point.",
-    "Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris and Zenata do not have the same risers. Condensate from air conditioning is connected when a real drain exists.",
+    "Risers and waiting points are checked on site. Condensate from air conditioning is connected when a real drain exists.",
   ],
   servicesIntro: "Three families of work. The building changes the duct route.",
   services: [
@@ -1086,7 +1086,7 @@ const plomberieHubAr: LandingTranslation = {
   h1: "سباكة سكنية ومهنية",
   lead: [
     "تغطي السباكة التغذية والتصريف وغرف الماء، في البناء الجديد كما في التجديد. لا تُختصر في جهاز يوضع على نقطة انتظار مجهولة.",
-    "الدار البيضاء والرباط ومراكش والمحمدية وبوسكورة وتماريس وزناتة ليس لها الأعمدة نفسها. يُربط تكاثف التكييف عندما يوجد مصرف حقيقي.",
+    "تُعاين الأعمدة ونقاط الانتظار في المكان. يُربط تكاثف التكييف عندما يوجد مصرف حقيقي.",
   ],
   servicesIntro: "ثلاث عائلات من الأعمال. البناء يغيّر مسار القنوات.",
   services: [

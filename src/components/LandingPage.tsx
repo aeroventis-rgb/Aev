@@ -34,7 +34,7 @@ import { ProofBand } from "@/components/ProofBand";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { PartnerLogos } from "@/components/PartnerLogos";
-import { HOME_ILLUSTRATIONS, IMAGES, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
+import { HOME_ILLUSTRATIONS, IMAGE_BLUR_DATA_URL, IMAGES, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
 import type { Locale } from "@/i18n/routing";
 import { localesForPath } from "@/lib/routes";
 
@@ -128,8 +128,8 @@ export function LandingPage(_props: Props) {
   const planUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(t("planMessage"))}`;
 
   const related = [
-    { href: "/climatisation", label: t("linkClimatisation") },
-    { href: "/climatisation-gainable", label: t("linkGainable") },
+    { href: "/climatisation-casablanca", label: t("linkClimatisation") },
+    { href: "/climatisation-gainable-casablanca", label: t("linkGainable") },
     { href: "/contact", label: t("linkContact") },
   ].flatMap((item) => {
     const href = serviceHref(locale, item.href);
@@ -268,7 +268,7 @@ export function LandingPage(_props: Props) {
               fill
               priority
               placeholder="blur"
-              blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcPHuA+bB744qZowpweoOKqIIEjTFwJCD0VgKsCUOOHZue7VSnJkuKQpjUjI9M0Upj3xAF2Htvoo52HIj/2Q=="
+              blurDataURL={IMAGE_BLUR_DATA_URL}
               className="object-cover object-center"
               sizes="(max-width: 1024px) 100vw, 60vw"
             />
@@ -276,7 +276,16 @@ export function LandingPage(_props: Props) {
             <ul className="absolute end-2 top-2 bottom-3 z-[1] flex w-14 flex-col gap-1.5 sm:end-3 sm:bottom-6 sm:w-[4.75rem] sm:gap-2 lg:bottom-24 lg:end-4 lg:w-[5.25rem]">
               {diffuserShots.map((shot) => (
                 <li key={shot.key} className="relative min-h-0 flex-1 overflow-hidden rounded-lg bg-[#e6eef6] shadow-md ring-1 ring-white/80">
-                  <Image src={shot.src} alt={ti(shot.key)} fill priority className="object-cover" sizes="88px" />
+                  <Image
+                    src={shot.src}
+                    alt={ti(shot.key)}
+                    fill
+                    priority
+                    placeholder="blur"
+                    blurDataURL={IMAGE_BLUR_DATA_URL}
+                    className="object-cover"
+                    sizes="88px"
+                  />
                 </li>
               ))}
             </ul>
@@ -300,12 +309,14 @@ export function LandingPage(_props: Props) {
                     href={href}
                     className="group relative block h-44 overflow-hidden rounded-2xl bg-[#01224f] shadow-[0_18px_40px_-22px_rgba(2,47,112,0.55)] ring-1 ring-black/5 transition hover:-translate-y-0.5 sm:h-[9.25rem]"
                   >
-                    <div className="absolute inset-x-0 top-0 h-[58%] sm:h-[68%] overflow-hidden">
+                    <div className="absolute inset-x-0 top-0 h-[58%] overflow-hidden bg-[#d5e3f0] sm:h-[68%]">
                       <Image
                         src={item.src}
                         alt={item.alt}
                         fill
-                        loading="lazy"
+                        priority
+                        placeholder="blur"
+                        blurDataURL={IMAGE_BLUR_DATA_URL}
                         className={`object-cover ${item.focus}`}
                         sizes="(max-width: 640px) 50vw, (max-width: 1280px) 50vw, 280px"
                       />
@@ -384,7 +395,7 @@ export function LandingPage(_props: Props) {
                     <p className="mt-1 text-[13px] leading-snug text-brand-navy/70">{t(`${key}Body`)}</p>
                     {page ? (
                       <Link href={page} className="mt-1 inline-flex min-h-11 items-center text-[13px] font-semibold text-brand-blue hover:underline">
-                        {key === "maintenance" && locale === "fr" ? t("maintenanceLink") : t("viewService")}
+                        {t(`${key}Anchor`)}
                       </Link>
                     ) : null}
                   </div>
@@ -478,6 +489,8 @@ export function LandingPage(_props: Props) {
                           alt={tp(`${shot.key}.alt`)}
                           fill
                           loading="lazy"
+                          placeholder="blur"
+                          blurDataURL={IMAGE_BLUR_DATA_URL}
                           className="object-cover"
                           sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
                         />

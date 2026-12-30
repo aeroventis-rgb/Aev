@@ -253,6 +253,7 @@ const climCasablanca = cityPage({
     },
   ],
   links: [
+    link("/climatisation", "Installation de climatisation"),
     link("/climatisation-gainable-casablanca", "Gainable à Casablanca"),
     link("/entretien-climatisation-casablanca", "Entretien climatisation Casablanca"),
     link("/climatisation-bouskoura", "Climatisation à Bouskoura"),

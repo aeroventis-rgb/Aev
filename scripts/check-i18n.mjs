@@ -77,11 +77,12 @@ function collectUsedKeys() {
       }
     }
 
-    if (source.includes("`${key}Title`") || source.includes("`${key}Body`")) {
+    if (source.includes("`${key}Title`") || source.includes("`${key}Body`") || source.includes("`${key}Anchor`")) {
       const block = source.match(/const solutions = \[([\s\S]*?)\] as const/);
       for (const match of block?.[1].matchAll(/key:\s*"([^"]+)"/g) ?? []) {
         add(used, "home", `${match[1]}Title`, file);
         add(used, "home", `${match[1]}Body`, file);
+        add(used, "home", `${match[1]}Anchor`, file);
       }
     }
 

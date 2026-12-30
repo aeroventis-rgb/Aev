@@ -15,11 +15,16 @@ export const BRAND_LOGO_SRC = "/aeroventis-logo.png";
  * The four trade icons stay on the square lockup; they are unreadable at header size.
  */
 export const BRAND_HEADER_LOGO_SRC = "/aeroventis-logo-horizontal.png";
-/** Same lockup with the French baseline cropped off, for the translated EN/AR header. */
-export const BRAND_HEADER_LOGO_NO_BASELINE_SRC = "/aeroventis-logo-horizontal-no-baseline.png";
 export const BRAND_HEADER_LOGO_WIDTH = 1736;
 export const BRAND_HEADER_LOGO_HEIGHT = 295;
-export const BRAND_HEADER_LOGO_NO_BASELINE_HEIGHT = 242;
+
+/** Mark and wordmark only. EN/AR render the translated lines as text under this file. */
+export const BRAND_HEADER_LOGO_CLEARED_SRC = "/aeroventis-logo-horizontal-cleared.png";
+
+export const HEADER_TAGLINE: Record<"en" | "ar", string> = {
+  en: "AIR CONDITIONING & VENTILATION",
+  ar: "التكييف والتهوية",
+};
 
 export const HEADER_BASELINE: Record<"en" | "ar", string> = {
   en: "MASTER YOUR CLIMATE.",
@@ -72,4 +77,8 @@ export const HOME_ILLUSTRATIONS = {
   workCare: "/home/illustration-realisation-soin.webp",
   workRoof: "/home/illustration-realisation-toiture.webp",
 } as const;
+
+/** Soft brand wash shown in reserved image boxes before the photo paints. */
+export const IMAGE_BLUR_DATA_URL =
+  "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcPHuA+bB744qZowpweoOKqIIEjTFwJCD0VgKsCUOOHZue7VSnJkuKQpjUjI9M0Upj3xAF2Htvoo52HIj/2Q==";
 

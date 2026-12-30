@@ -77,7 +77,7 @@ export async function LegalPageShell({ namespace, blocks, pathname, showProof = 
                 ) : href ? (
                   <p className="mt-3">
                     <Link href={href} className="inline-flex min-h-11 items-center font-bold text-brand-blue underline-offset-4 hover:underline">
-                      {nav("services")}
+                      {t(titleKey)}
                     </Link>
                   </p>
                 ) : null}
