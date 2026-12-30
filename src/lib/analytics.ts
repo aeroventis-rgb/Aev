@@ -19,8 +19,9 @@ export const GOOGLE_ADS_CONVERSION_SEND_TO =
  * Leave a string empty to send GA4 events only.
  * Do not paste GOOGLE_ADS_CONVERSION_SEND_TO — that label is the purchase / Achat action.
  */
-export const GOOGLE_ADS_PHONE_LEAD_SEND_TO = "";
-export const GOOGLE_ADS_WHATSAPP_LEAD_SEND_TO = "";
+export const GOOGLE_ADS_PHONE_LEAD_SEND_TO = "AW-18127900372/fuHXCMb8xtgdENSdh8RD";
+export const GOOGLE_ADS_WHATSAPP_LEAD_SEND_TO = "AW-18127900372/sBEwCK_3xtgdENSdh8RD";
+export const GOOGLE_ADS_FORM_LEAD_SEND_TO = "AW-18127900372/ijRwCKz3xtgdENSdh8RD";
 
 /**
  * Regions where Consent Mode stays denied until a CMP calls
@@ -183,17 +184,25 @@ export function trackLeadClick(method: LeadMethod, href: string, linkText?: stri
 
   const sendTo = leadConversionSendTo(method);
   if (!sendTo) return;
+  sendAdsConversion(sendTo);
+}
 
-  const transactionId =
-    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-      ? crypto.randomUUID()
-      : `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
-
-  callGtag("event", "conversion", {
-    send_to: sendTo,
-    transaction_id: transactionId,
+/** Google Ads conversion. No personal data. Skipped when gtag is missing. */
+export function sendAdsConversion(sendTo: string) {
+  if (typeof window === "undefined") return;
+  if (sendTo === GOOGLE_ADS_CONVERSION_SEND_TO) return;
+  const safe = sanitizeLeadSendTo(sendTo, GOOGLE_ADS_CONVERSION_SEND_TO);
+  if (!safe) return;
+  window.gtag?.("event", "conversion", {
+    send_to: safe,
+    transaction_id: crypto.randomUUID(),
     transport_type: "beacon",
   });
+}
+
+/** Form lead conversion. Call only after a successful email delivery. */
+export function trackFormLeadConversion() {
+  sendAdsConversion(GOOGLE_ADS_FORM_LEAD_SEND_TO);
 }
 
 /** First focus or input in a request form. */

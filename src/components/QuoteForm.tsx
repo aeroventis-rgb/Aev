@@ -15,7 +15,7 @@ import {
   type QuoteService,
 } from "@/lib/quote";
 import { WHATSAPP_URL } from "@/lib/constants";
-import { trackFormStart, trackFormSubmit } from "@/lib/analytics";
+import { trackFormLeadConversion, trackFormStart, trackFormSubmit } from "@/lib/analytics";
 
 type Delivery = "email" | "whatsapp";
 
@@ -226,6 +226,7 @@ export function QuoteForm({ heading, defaultService, id = "devis" }: QuoteFormPr
 
       popup?.close();
       trackFormSubmit(leadContext);
+      trackFormLeadConversion();
       setResult({ delivery: "email", url: "" });
     } catch {
       const url = quoteWhatsappUrl(quote);
