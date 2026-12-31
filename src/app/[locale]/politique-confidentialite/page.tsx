@@ -49,7 +49,7 @@ export default async function PolitiqueConfidentialitePage({ params }: Props) {
         ])}
       />
       <SiteNav />
-      <div className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
         <article className="mx-auto max-w-3xl pb-16 pt-6">
         <nav aria-label={nav("backHome")}>
           <Link
@@ -82,7 +82,7 @@ export default async function PolitiqueConfidentialitePage({ params }: Props) {
           </div>
         </div>
       </article>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

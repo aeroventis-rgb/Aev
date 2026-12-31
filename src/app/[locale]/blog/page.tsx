@@ -93,7 +93,7 @@ export default async function BlogIndexPage({ params, searchParams }: Props) {
         ])}
       />
       <SiteNav />
-      <div className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl pb-20">
           <Breadcrumbs items={crumbs} label={t("breadcrumbLabel")} />
           <header className="border-b border-brand-silver pb-8">
@@ -202,7 +202,7 @@ export default async function BlogIndexPage({ params, searchParams }: Props) {
             </nav>
           ) : null}
         </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

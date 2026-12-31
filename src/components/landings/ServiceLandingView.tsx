@@ -155,7 +155,7 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
   return (
     <div className="min-h-screen bg-white text-brand-ink">
       <SiteNav />
-      <div className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
         <article className="mx-auto max-w-4xl pb-20">
           <Breadcrumbs items={page.breadcrumbs} label={t("breadcrumb")} />
           <header className="border-b border-brand-silver pb-10">
@@ -316,7 +316,7 @@ export async function ServiceLandingView({ page }: { page: LandingPage }) {
             defaultService={quoteServiceFor(page.serviceId)}
           />
         </article>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

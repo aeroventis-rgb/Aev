@@ -39,7 +39,7 @@ export default async function EstimateurPage({ params, searchParams }: Props) {
         ])}
       />
       <SiteNav />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <div className="mx-auto max-w-3xl px-4 pt-4 sm:px-6">
           <Link
             href="/"

@@ -92,7 +92,7 @@ export default async function BlogArticlePage({ params }: Props) {
     <div className="min-h-screen bg-white text-brand-ink">
       <JsonLd data={schemas} />
       <SiteNav />
-      <div className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
         <article className="mx-auto max-w-3xl pb-20">
           <Breadcrumbs
             label={t("breadcrumbLabel")}
@@ -185,7 +185,7 @@ export default async function BlogArticlePage({ params }: Props) {
             </Link>
           </p>
         </article>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

@@ -37,7 +37,7 @@ export default async function PlanDuSitePage({ params }: Props) {
         ])}
       />
       <SiteNav />
-      <div className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl pb-16 pt-6">
         <nav aria-label={nav("backHome")}>
           <Link
@@ -80,7 +80,7 @@ export default async function PlanDuSitePage({ params }: Props) {
           </ul>
         </article>
         </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

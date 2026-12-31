@@ -50,7 +50,7 @@ export default async function RealisationsPage({ params }: Props) {
         ])}
       />
       <SiteNav />
-      <div className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-5xl pb-20">
           <Breadcrumbs
             label={t("breadcrumbLabel")}
@@ -90,7 +90,7 @@ export default async function RealisationsPage({ params }: Props) {
             ))}
           </ul>
         </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

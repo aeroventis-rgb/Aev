@@ -21,7 +21,7 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
   return (
     <div className="min-h-screen bg-white pb-16">
       <SiteNav />
-      <div className="mx-auto max-w-[1100px] px-5 sm:px-8 lg:px-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1100px] px-5 sm:px-8 lg:px-10">
 
         <header className="max-w-3xl py-8 md:py-20">
           <p className="text-sm font-medium text-brand-blue">AEROVENTIS</p>
@@ -145,7 +145,7 @@ export async function ContactPageView({ contactQrDataUrl }: Props) {
             <p className="mt-3 max-w-[10rem] text-sm leading-snug text-brand-navy/70">{tc("scanQr")}</p>
           </div>
         </section>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );
