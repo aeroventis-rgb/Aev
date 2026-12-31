@@ -8,7 +8,7 @@ type Props = {
 export function PartnerLogos({ title }: Props) {
   return (
     <section className="border-t border-[#e6eef6] bg-white py-12 md:py-20" aria-labelledby="partners-heading">
-      <div className="mx-auto max-w-6xl px-4 sm:px-5 lg:px-8">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-5 lg:px-8">
         <h2 id="partners-heading" className="text-center text-2xl font-semibold tracking-tight text-brand-navy md:text-3xl">
           {title}
         </h2>

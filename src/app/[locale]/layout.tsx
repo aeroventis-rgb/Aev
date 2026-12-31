@@ -106,7 +106,7 @@ export default async function LocaleLayout({
         <LeadClickTracking />
         <a
           href="#main-content"
-          className="fixed start-4 top-4 z-[100] -translate-y-[120%] rounded-md bg-brand-blue px-4 py-2 text-sm font-bold text-brand-white shadow-brand transition-transform focus:translate-y-0"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:start-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-md focus-visible:bg-brand-blue focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-bold focus-visible:text-brand-white focus-visible:shadow-brand"
         >
           {tNav("skipToContent")}
         </a>

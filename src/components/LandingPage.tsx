@@ -211,7 +211,8 @@ export function LandingPage(_props: Props) {
       <main id="main-content" tabIndex={-1}>
         <div>
         <section className="relative overflow-hidden bg-white">
-          <div className="relative z-10 mx-auto max-w-7xl px-4 pb-1 pt-4 sm:px-5 sm:pb-2 sm:pt-5 lg:px-8 lg:pb-16 lg:pt-6">
+          <div className="relative mx-auto max-w-[90rem]">
+          <div className="relative z-10 px-4 pb-1 pt-4 sm:px-5 sm:pb-2 sm:pt-5 lg:px-8 lg:pb-16 lg:pt-6">
             <div className="max-w-xl lg:max-w-[34rem] xl:max-w-[40rem]">
               <p className="text-[10px] font-semibold uppercase leading-snug tracking-[0.14em] text-brand-blue sm:text-[11px] sm:tracking-[0.18em] lg:text-xs">
                 {t("heroEyebrow")}
@@ -270,7 +271,7 @@ export function LandingPage(_props: Props) {
               placeholder="blur"
               blurDataURL={IMAGE_BLUR_DATA_URL}
               className="object-cover object-center"
-              sizes="(max-width: 1024px) 100vw, 60vw"
+              sizes="(max-width: 1024px) 100vw, 864px"
             />
             <div className="pointer-events-none absolute inset-0 hidden lg:block ltr:bg-gradient-to-r rtl:bg-gradient-to-l from-white from-0% via-white via-[26%] to-transparent to-[58%]" />
             <ul className="absolute end-2 top-2 bottom-3 z-[1] flex w-14 flex-col gap-1.5 sm:end-3 sm:bottom-6 sm:w-[4.75rem] sm:gap-2 lg:bottom-24 lg:end-4 lg:w-[5.25rem]">
@@ -290,13 +291,14 @@ export function LandingPage(_props: Props) {
               ))}
             </ul>
           </figure>
+          </div>
         </section>
         </div>
 
         <ProofBand />
 
         <div>
-        <section id="expertises" className="scroll-mt-36 relative z-20 mx-auto mt-6 max-w-7xl px-4 sm:mt-8 sm:px-5 lg:px-8">
+        <section id="expertises" className="scroll-mt-36 relative z-20 mx-auto mt-6 max-w-[90rem] px-4 sm:mt-8 sm:px-5 lg:px-8">
           <h2 className="sr-only">{tn("expertises")}</h2>
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-5">
             {featured.map((item) => {
@@ -340,7 +342,7 @@ export function LandingPage(_props: Props) {
         </section>
 
         <section className="relative mt-6 bg-brand-navy text-white sm:mt-8 lg:mt-10" aria-labelledby="home-promise">
-          <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-5 sm:py-7 lg:px-8 lg:pb-8 lg:pt-8">
+          <div className="relative mx-auto max-w-[90rem] px-4 py-6 sm:px-5 sm:py-7 lg:px-8 lg:pb-8 lg:pt-8">
             <ul className="grid gap-4 sm:grid-cols-3 sm:gap-5">
               {claims.map(({ key, label, Icon }) => (
                 <li key={key} className="flex min-w-0 items-start gap-3">
@@ -379,7 +381,7 @@ export function LandingPage(_props: Props) {
         </section>
         </div>
 
-        <section id="solutions" className="scroll-mt-36 mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-5 sm:pt-12 lg:px-8 lg:pb-14 lg:pt-16">
+        <section id="solutions" className="scroll-mt-36 mx-auto max-w-[90rem] px-4 pb-8 pt-8 sm:px-5 sm:pt-12 lg:px-8 lg:pb-14 lg:pt-16">
           <h2 className="text-center text-2xl font-semibold tracking-tight text-brand-navy md:text-3xl">{t("solutionsTitle")}</h2>
           <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-3">
             {solutions.map(({ key, href, Icon }) => {
@@ -418,7 +420,7 @@ export function LandingPage(_props: Props) {
           ) : null}
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-5 lg:px-8 lg:pb-14">
+        <section className="mx-auto max-w-[90rem] px-4 pb-8 sm:px-5 lg:px-8 lg:pb-14">
           <div className="grid items-center gap-6 rounded-3xl border border-[#e6eef6] bg-white p-4 shadow-[0_10px_30px_-22px_rgba(2,47,112,0.35)] sm:p-6 lg:grid-cols-2 lg:gap-10 lg:p-8">
             <PlanIllustration alt={ti("plan")} />
             <div className="min-w-0">
@@ -456,7 +458,7 @@ export function LandingPage(_props: Props) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-2 pb-10 sm:px-5 lg:px-8 lg:pb-14">
+        <section className="mx-auto max-w-[90rem] px-4 py-2 pb-10 sm:px-5 lg:px-8 lg:pb-14">
           <h2 className="text-center text-2xl font-semibold tracking-tight text-brand-navy md:text-3xl">{t("methodTitle")}</h2>
           <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-3 sm:gap-y-6 lg:mt-8 lg:grid-cols-6 lg:gap-4">
             {steps.map((step) => (
@@ -472,7 +474,7 @@ export function LandingPage(_props: Props) {
         </section>
 
         <section id="realisations" className="scroll-mt-36 border-t border-[#e6eef6] bg-[#f7f9fc] py-12 lg:py-20" aria-labelledby="portfolio-heading">
-          <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+          <div className="mx-auto max-w-[90rem] px-4 sm:px-5 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-widest text-brand-blue">{tp("eyebrow")}</p>
               <h2 id="portfolio-heading" className="mt-2 text-2xl font-semibold tracking-tight text-brand-navy md:text-3xl">{t("projectsTitle")}</h2>
@@ -509,7 +511,7 @@ export function LandingPage(_props: Props) {
 
         <PartnerLogos title={t("partnersTitle")} />
 
-        <div id="contact" className="mx-auto max-w-7xl scroll-mt-36 px-4 sm:px-5 lg:px-8">
+        <div id="contact" className="mx-auto max-w-[90rem] scroll-mt-36 px-4 sm:px-5 lg:px-8">
           <QuoteForm id="devis" heading={tn("quote")} />
         </div>
 
