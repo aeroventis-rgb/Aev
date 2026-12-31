@@ -68,7 +68,7 @@ export const climatisationVrfPage: LandingPage = {
     vrv: "Utile dès que de nombreux locaux partagent peu de groupes, avec des unités intérieures différentes. La récupération de chaleur s'ajoute seulement si des besoins opposés existent en même temps.",
   },
   image: {
-    src: "/brand/13-unites-exterieures.webp",
+    src: "/brand/13-unites-exterieures.webp?v=20261231b",
     alt: "Groupes extérieurs de climatisation alignés sur une toiture, dans un visuel AEROVENTIS sur l'implantation et l'accès pour l'entretien.",
     caption: "",
     width: 1600,

@@ -1,18 +1,18 @@
 ---
 draft: false
 title: "Maîtrisez votre climat."
-meta_description: "Climatisation, ventilation, froid et maintenance. AEROVENTIS accompagne villas, immeubles et constructions neuves à Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata."
+meta_description: "Climatisation, ventilation et plomberie. AEROVENTIS accompagne villas, immeubles et constructions neuves à Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata."
 slug: maitrisez-votre-climat
-keywords: [climatisation, ventilation, froid, maintenance, Casablanca, Rabat, Marrakech, AEROVENTIS]
+keywords: [climatisation, ventilation, plomberie, Casablanca, Rabat, Marrakech, AEROVENTIS]
 lang: fr
 date: "2026-11-07"
 image: /blog/maitrisez-votre-climat.jpg
-imageAlt: "Visuel AEROVENTIS, « Maîtrisez votre climat » : climatisation, ventilation, froid et maintenance."
+imageAlt: "Visuel AEROVENTIS, « Maîtrisez votre confort » : climatisation, ventilation et plomberie."
 ---
 
 # Maîtrisez votre climat.
 
-Climatisation, ventilation, froid et maintenance. AEROVENTIS accompagne les villas, les immeubles et les constructions neuves à Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata.
+Climatisation, ventilation et plomberie. AEROVENTIS accompagne les villas, les immeubles et les constructions neuves à Casablanca, Rabat, Marrakech, Mohammedia, Bouskoura, Tamaris et Zenata.
 
 ## Contact
 

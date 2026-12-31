@@ -7,32 +7,34 @@ export const WHATSAPP_DEVIS_URL = `${WHATSAPP_URL}?text=${encodeURIComponent("Bo
 export const QR_CONTACT_URL = WHATSAPP_URL;
 
 /** Official lockup: AV monogram, wordmark, motto, and the four highlighted trades. */
-export const BRAND_LOGO_SRC = "/aeroventis-logo.png";
+export const BRAND_LOGO_SRC = "/aeroventis-logo.png?v=20261231b";
 
 /**
- * Horizontal header lockup cropped from the official file above:
- * AV mark, AEROVENTIS wordmark, « CLIMATISATION & VENTILATION », and « MAÎTRISEZ VOTRE CLIMAT. ».
+ * Horizontal header lockup:
+ * AV mark, AEROVENTIS wordmark, « CLIMATISATION • VENTILATION • PLOMBERIE », and « MAÎTRISEZ VOTRE CONFORT. ».
  * The four trade icons stay on the square lockup; they are unreadable at header size.
  */
-export const BRAND_HEADER_LOGO_SRC = "/aeroventis-logo-horizontal.png";
-export const BRAND_HEADER_LOGO_WIDTH = 1736;
-export const BRAND_HEADER_LOGO_HEIGHT = 295;
+export const BRAND_HEADER_LOGO_SRC = "/aeroventis-logo-horizontal.png?v=20261231b";
+export const BRAND_HEADER_LOGO_WIDTH = 1265;
+export const BRAND_HEADER_LOGO_HEIGHT = 292;
 
 /** Mark and wordmark only. EN/AR render the translated lines as text under this file. */
 export const BRAND_HEADER_LOGO_CLEARED_SRC = "/aeroventis-logo-horizontal-cleared.png";
+export const BRAND_HEADER_LOGO_CLEARED_WIDTH = 1736;
+export const BRAND_HEADER_LOGO_CLEARED_HEIGHT = 295;
 
 export const HEADER_TAGLINE: Record<"en" | "ar", string> = {
-  en: "AIR CONDITIONING & VENTILATION",
-  ar: "التكييف والتهوية",
+  en: "AIR CONDITIONING • VENTILATION • PLUMBING",
+  ar: "التكييف • التهوية • السباكة",
 };
 
 export const HEADER_BASELINE: Record<"en" | "ar", string> = {
-  en: "MASTER YOUR CLIMATE.",
-  ar: "تحكّم في مناخك.",
+  en: "MASTER YOUR COMFORT.",
+  ar: "تحكّم في راحتك.",
 };
 
 /** Same official file in the hero panel. The wider offer (extraction, désenfumage, plomberie) is in the page copy. */
-export const BRAND_HERO_POSTER_SRC = "/aeroventis-logo.png";
+export const BRAND_HERO_POSTER_SRC = "/aeroventis-logo.png?v=20261231b";
 
 /**
  * Partner marks already used on the site, as sharp SVGs in `public/partners`.

@@ -7,7 +7,9 @@ import { ArrowRight, ChevronDown, FileText, MapPin, Menu, Phone, X } from "lucid
 import Image from "next/image";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
+  BRAND_HEADER_LOGO_CLEARED_HEIGHT,
   BRAND_HEADER_LOGO_CLEARED_SRC,
+  BRAND_HEADER_LOGO_CLEARED_WIDTH,
   BRAND_HEADER_LOGO_HEIGHT,
   BRAND_HEADER_LOGO_SRC,
   BRAND_HEADER_LOGO_WIDTH,
@@ -210,8 +212,8 @@ export function SiteNav() {
                 <Image
                   src={BRAND_HEADER_LOGO_CLEARED_SRC}
                   alt=""
-                  width={BRAND_HEADER_LOGO_WIDTH}
-                  height={BRAND_HEADER_LOGO_HEIGHT}
+                  width={BRAND_HEADER_LOGO_CLEARED_WIDTH}
+                  height={BRAND_HEADER_LOGO_CLEARED_HEIGHT}
                   priority
                   placeholder="blur"
                   blurDataURL={IMAGE_BLUR_DATA_URL}

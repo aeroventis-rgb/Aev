@@ -173,7 +173,10 @@ function readLocaleDir(locale: Locale): BlogPost[] {
           throw new Error(`Blog ${fullPath} image not found at ${imageRaw}`);
         }
         const size = imageSize(disk);
-        image = imageRaw;
+        image =
+          imageRaw === "/blog/maitrisez-votre-climat.jpg"
+            ? `${imageRaw}?v=20261231b`
+            : imageRaw;
         imageWidth = size.width;
         imageHeight = size.height;
         const caption = String(data.imageCaption ?? data.image_caption ?? "").trim();
