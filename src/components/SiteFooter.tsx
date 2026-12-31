@@ -71,7 +71,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-brand-ink text-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-5 lg:grid-cols-4 lg:px-8 lg:py-14">
+      <div className="mx-auto grid max-w-[90rem] grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-5 lg:grid-cols-4 lg:px-8 lg:py-14">
         <div id="a-propos" className="col-span-2 scroll-mt-36 lg:col-span-1">
           <Image
             src={BRAND_FOOTER_LOGO_SRC}
@@ -141,7 +141,7 @@ export function SiteFooter() {
       </div>
       {footerZones.length > 0 ? (
         <div className="border-t border-white/10">
-          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-5 lg:px-8">
+          <div className="mx-auto max-w-[90rem] px-4 py-8 sm:px-5 lg:px-8">
             <h2 className="text-sm font-semibold">{tf("zones")}</h2>
             <ul className="mt-4 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
               {footerZones.map((item) => (
@@ -156,7 +156,7 @@ export function SiteFooter() {
         </div>
       ) : null}
       <div className="border-t border-white/10">
-        <ul className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-5 py-5 text-xs text-white/60 lg:px-8">
+        <ul className="mx-auto flex max-w-[90rem] flex-wrap gap-x-6 gap-y-2 px-5 py-5 text-xs text-white/60 lg:px-8">
           <li>
             <Link href="/mentions-legales" className="inline-flex min-h-11 items-center hover:text-white">
               {tn("legal")}
