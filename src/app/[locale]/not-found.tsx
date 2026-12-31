@@ -9,7 +9,7 @@ export default async function NotFoundPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-brand-ink">
       <SiteNav />
-      <main id="main-content" className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center">
+      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center">
         <p className="text-5xl font-semibold text-brand-blue">404</p>
         <h1 className="mt-4 text-xl font-semibold text-brand-ink">{t("notFoundTitle")}</h1>
         <Link

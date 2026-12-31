@@ -208,7 +208,7 @@ export function LandingPage(_props: Props) {
     <div className="min-h-screen bg-white text-brand-ink">
       <SiteNav />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <div>
         <section className="relative overflow-hidden bg-white">
           <div className="relative z-10 mx-auto max-w-7xl px-4 pb-1 pt-4 sm:px-5 sm:pb-2 sm:pt-5 lg:px-8 lg:pb-16 lg:pt-6">

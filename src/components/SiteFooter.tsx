@@ -66,7 +66,7 @@ export function SiteFooter() {
     <footer className="bg-brand-ink text-white">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-5 lg:grid-cols-4 lg:px-8 lg:py-14">
         <div id="a-propos" className="col-span-2 scroll-mt-36 lg:col-span-1">
-          <Image src={BRAND_LOGO_SRC} alt="" width={1536} height={1536} loading="eager" className="h-16 w-auto rounded-md bg-white" />
+          <Image src={BRAND_LOGO_SRC} alt={tf("logoAlt")} width={1536} height={1536} loading="eager" className="h-16 w-auto rounded-md bg-white" />
           <p className="mt-4 text-sm leading-relaxed text-white/75">{t("footerBlurb")}</p>
         </div>
         <div>

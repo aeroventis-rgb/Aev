@@ -37,6 +37,7 @@ export async function LegalPageShell({ namespace, blocks, pathname, showProof = 
     <div className="min-h-screen bg-white text-brand-ink">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <SiteNav />
+      <main id="main-content" tabIndex={-1}>
       {showProof ? <ProofBand /> : null}
       <div className="mx-auto max-w-[1100px] px-5 pt-6 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl pb-16">
@@ -87,6 +88,7 @@ export async function LegalPageShell({ namespace, blocks, pathname, showProof = 
         </article>
         </div>
       </div>
+      </main>
       <SiteFooter />
     </div>
   );
