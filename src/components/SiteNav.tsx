@@ -179,10 +179,12 @@ export function SiteNav() {
       </div>
 
       <div className="border-b border-[#e6eef6] bg-white">
-        <div className="mx-auto flex max-w-[90rem] flex-nowrap items-center gap-2 px-3 py-1.5 sm:gap-3 sm:px-5 lg:px-8 lg:py-2">
+        <div className="mx-auto flex max-w-[90rem] flex-nowrap items-center gap-1.5 px-1.5 py-1.5 sm:gap-3 sm:px-5 lg:px-8 lg:py-2 xl:gap-2 xl:px-3">
           <Link
             href="/"
-            className="relative block h-[3.35rem] w-[min(19.75rem,calc(100%-3.75rem))] shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 sm:h-12 sm:w-[min(17.5rem,calc(100%-18.5rem))] md:h-12 md:w-[min(16.5rem,calc(100%-32rem))] lg:h-[3.35rem] lg:w-[min(19.5rem,calc(100%-34rem))] xl:h-11 xl:w-[13.75rem] min-[1440px]:h-[3.15rem] min-[1440px]:w-[18.5rem]"
+            className={`relative block h-[5.2rem] w-[min(22rem,calc(100%-2.85rem))] shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 sm:h-[4.75rem] sm:w-[min(20.5rem,calc(100%-17.25rem))] md:h-[3.8rem] md:w-[min(16.4rem,calc(100%-28rem))] lg:h-[5.15rem] lg:w-[min(22.3rem,calc(100%-30rem))] xl:h-[3.65rem] min-[1440px]:h-[4.95rem] min-[1440px]:w-[21.4rem] ${
+              locale === "fr" ? "xl:w-[15.8rem]" : "xl:h-[4.2rem] xl:w-[18.25rem]"
+            }`}
             aria-label={`${tb("name")} — ${tb("tagline")}. ${tb("motto")}`}
             onClick={() => setOpen(false)}
           >
@@ -200,8 +202,8 @@ export function SiteNav() {
                 priority
                 placeholder="blur"
                 blurDataURL={IMAGE_BLUR_DATA_URL}
-                sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
-                className={`relative h-full w-full object-contain object-left rtl:object-right ${logoReady ? "opacity-100" : "opacity-0"}`}
+                sizes="(max-width: 639px) 320px, (max-width: 767px) 250px, (max-width: 1279px) 340px, (max-width: 1439px) 250px, 330px"
+                className={`relative h-full w-full object-contain object-left ${logoReady ? "opacity-100" : "opacity-0"}`}
                 onLoad={() => setLogoReady(true)}
                 ref={(node) => {
                   if (node?.complete) setLogoReady(true);
@@ -217,24 +219,30 @@ export function SiteNav() {
                   priority
                   placeholder="blur"
                   blurDataURL={IMAGE_BLUR_DATA_URL}
-                  sizes="(max-width: 639px) 280px, (max-width: 767px) 220px, (max-width: 1439px) 300px, 328px"
-                  className={`relative h-full w-full object-contain object-left rtl:object-right ${logoReady ? "opacity-100" : "opacity-0"}`}
+                  sizes="(max-width: 639px) 320px, (max-width: 767px) 250px, (max-width: 1279px) 340px, (max-width: 1439px) 250px, 330px"
+                  className={`relative h-full w-full object-contain object-left ${logoReady ? "opacity-100" : "opacity-0"}`}
                   onLoad={() => setLogoReady(true)}
                   ref={(node) => {
                     if (node?.complete) setLogoReady(true);
                   }}
                 />
-                <span className="absolute inset-x-0 bottom-0 start-[22%] text-center">
+                <span
+                  className="absolute left-[23%] right-[1%] top-[54%] bottom-0 flex flex-col items-center justify-center text-center"
+                >
                   <span
-                    className={`block font-semibold leading-none text-[#0A5BAA] ${
-                      locale === "ar" ? "text-[11px] tracking-normal" : "text-[8px] tracking-[0.04em] sm:text-[9px]"
+                    className={`block max-w-full whitespace-nowrap font-semibold leading-none text-[#0A5BAA] ${
+                      locale === "ar"
+                        ? "text-[11px] tracking-normal sm:text-[13px]"
+                        : "text-[8px] tracking-[0.01em] lg:text-[10px] xl:text-[8px] min-[1440px]:text-[9px]"
                     }`}
                   >
                     {HEADER_TAGLINE[locale]}
                   </span>
                   <span
-                    className={`mt-0.5 block font-semibold leading-none text-[#0A5BAA] ${
-                      locale === "ar" ? "text-[12px] tracking-normal" : "text-[9px] tracking-[0.1em] sm:text-[10px]"
+                    className={`mt-0.5 block max-w-full whitespace-nowrap font-semibold leading-none text-[#0A5BAA] ${
+                      locale === "ar"
+                        ? "text-[12px] tracking-normal sm:text-[14px]"
+                        : "text-[10px] tracking-[0.06em] lg:text-[11px] xl:text-[10px] min-[1440px]:text-[11px]"
                     }`}
                   >
                     {HEADER_BASELINE[locale]}
@@ -328,7 +336,7 @@ export function SiteNav() {
         {open ? (
           <nav
             id="site-menu"
-            className="max-h-[calc(100dvh-8.5rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain border-t border-[#e6eef6] bg-white px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] xl:hidden"
+            className="max-h-[calc(100dvh-10.5rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain border-t border-[#e6eef6] bg-white px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] xl:hidden"
             aria-label={tn("toolbar")}
           >
             <ul className="flex flex-col">
