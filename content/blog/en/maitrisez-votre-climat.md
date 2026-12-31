@@ -7,7 +7,7 @@ keywords: [air conditioning, ventilation, plumbing, Casablanca, Rabat, Marrakech
 lang: en
 date: "2026-11-07"
 image: /blog/maitrisez-votre-climat.jpg
-imageAlt: "AEROVENTIS visual, “Master your climate”: air conditioning, ventilation and plumbing."
+imageAlt: "AEROVENTIS visual, “Master your comfort”: air conditioning, ventilation and plumbing."
 ---
 
 # Master your climate.

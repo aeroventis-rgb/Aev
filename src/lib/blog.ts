@@ -175,7 +175,7 @@ function readLocaleDir(locale: Locale): BlogPost[] {
         const size = imageSize(disk);
         image =
           imageRaw === "/blog/maitrisez-votre-climat.jpg"
-            ? `${imageRaw}?v=20261231`
+            ? `${imageRaw}?v=20261231b`
             : imageRaw;
         imageWidth = size.width;
         imageHeight = size.height;

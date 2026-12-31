@@ -7,7 +7,7 @@ keywords: [climatisation, ventilation, plomberie, Casablanca, Rabat, Marrakech, 
 lang: fr
 date: "2026-11-07"
 image: /blog/maitrisez-votre-climat.jpg
-imageAlt: "Visuel AEROVENTIS, « Maîtrisez votre climat » : climatisation, ventilation et plomberie."
+imageAlt: "Visuel AEROVENTIS, « Maîtrisez votre confort » : climatisation, ventilation et plomberie."
 ---
 
 # Maîtrisez votre climat.

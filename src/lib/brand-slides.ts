@@ -1,5 +1,5 @@
 /** Official AEROVENTIS presentation slides (05–19), stored as WebP. */
-const BRAND_SLIDE_VERSION = "20261231";
+const BRAND_SLIDE_VERSION = "20261231b";
 
 export const BRAND_SLIDES = {
   solutions: `/brand/05-solutions-residentielles-tertiaires.webp?v=${BRAND_SLIDE_VERSION}`,

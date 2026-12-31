@@ -7,7 +7,7 @@ keywords: [تكييف, تهوية, سباكة, الدار البيضاء, الر
 lang: ar
 date: "2026-11-07"
 image: /blog/maitrisez-votre-climat.jpg
-imageAlt: "علامة AEROVENTIS « تحكّموا في مناخكم »: التكييف والتهوية والسباكة."
+imageAlt: "علامة AEROVENTIS « تحكّموا في راحتكم »: التكييف والتهوية والسباكة."
 ---
 
 # تحكّموا في مناخكم.
