@@ -3,7 +3,14 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { BRAND_LOGO_SRC, CONTACT_EMAIL, PHONE_E164, WHATSAPP_URL } from "@/lib/constants";
+import {
+  BRAND_FOOTER_LOGO_HEIGHT,
+  BRAND_FOOTER_LOGO_SRC,
+  BRAND_FOOTER_LOGO_WIDTH,
+  CONTACT_EMAIL,
+  PHONE_E164,
+  WHATSAPP_URL,
+} from "@/lib/constants";
 import { businessAddressLine } from "@/lib/seo/profile";
 import type { Locale } from "@/i18n/routing";
 import { localesForPath } from "@/lib/routes";
@@ -66,7 +73,14 @@ export function SiteFooter() {
     <footer className="bg-brand-ink text-white">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-5 lg:grid-cols-4 lg:px-8 lg:py-14">
         <div id="a-propos" className="col-span-2 scroll-mt-36 lg:col-span-1">
-          <Image src={BRAND_LOGO_SRC} alt={tf("logoAlt")} width={1024} height={1024} loading="eager" className="h-16 w-auto rounded-md bg-white" />
+          <Image
+            src={BRAND_FOOTER_LOGO_SRC}
+            alt={tf("logoAlt")}
+            width={BRAND_FOOTER_LOGO_WIDTH}
+            height={BRAND_FOOTER_LOGO_HEIGHT}
+            loading="eager"
+            className="h-[7.25rem] w-auto rounded-md bg-white sm:h-32"
+          />
           <p className="mt-4 text-sm leading-relaxed text-white/75">{t("footerBlurb")}</p>
         </div>
         <div>

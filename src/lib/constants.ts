@@ -18,10 +18,15 @@ export const BRAND_HEADER_LOGO_SRC = "/aeroventis-logo-horizontal.png?v=20261231
 export const BRAND_HEADER_LOGO_WIDTH = 1265;
 export const BRAND_HEADER_LOGO_HEIGHT = 292;
 
-/** Mark and wordmark only. EN/AR render the translated lines as text under this file. */
-export const BRAND_HEADER_LOGO_CLEARED_SRC = "/aeroventis-logo-horizontal-cleared.png";
-export const BRAND_HEADER_LOGO_CLEARED_WIDTH = 1736;
-export const BRAND_HEADER_LOGO_CLEARED_HEIGHT = 295;
+/** Mark and wordmark from the current lockup. EN/AR render the translated lines as text under this file. */
+export const BRAND_HEADER_LOGO_CLEARED_SRC = "/aeroventis-logo-horizontal-wordmark.png?v=20261231c";
+export const BRAND_HEADER_LOGO_CLEARED_WIDTH = 1265;
+export const BRAND_HEADER_LOGO_CLEARED_HEIGHT = 292;
+
+/** Square lockup with the AV mark and AEROVENTIS, used where the full pictogram logo is too small to read. */
+export const BRAND_FOOTER_LOGO_SRC = "/aeroventis-logo-square.png?v=20261231c";
+export const BRAND_FOOTER_LOGO_WIDTH = 975;
+export const BRAND_FOOTER_LOGO_HEIGHT = 698;
 
 export const HEADER_TAGLINE: Record<"en" | "ar", string> = {
   en: "AIR CONDITIONING • VENTILATION • PLUMBING",

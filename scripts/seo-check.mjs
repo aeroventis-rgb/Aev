@@ -266,8 +266,16 @@ async function main() {
           fail(`logo optimizer returned ${optimized.status} ${type}`);
         }
       }
-      if (!images.some((src) => decodeURIComponent(src).includes("aeroventis-logo.png"))) {
-        fail("homepage does not render the official square logo through next/image");
+      const footerLogo = images.find((src) => decodeURIComponent(src).includes("aeroventis-logo-square.png"));
+      if (!footerLogo) fail("homepage does not render the square footer logo through next/image");
+      else {
+        const optimized = await request(`${origin}${footerLogo}`, {
+          headers: { accept: "image/avif,image/webp,image/apng,*/*;q=0.8" },
+        });
+        const type = optimized.headers.get("content-type") || "";
+        if (optimized.status !== 200 || !/image\/(avif|webp)/i.test(type)) {
+          fail(`footer logo optimizer returned ${optimized.status} ${type}`);
+        }
       }
       const logoPreload = [...home.body.matchAll(/<link\b[^>]*>/gi)].some((match) => {
         const tag = match[0];
