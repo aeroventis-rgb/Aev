@@ -29,8 +29,8 @@ export function BrandLogo({
       <Image
         src={BRAND_LOGO_SRC}
         alt={alt}
-        width={1254}
-        height={1254}
+        width={1024}
+        height={1024}
         priority={variant === "nav" || variant === "hero"}
         className={rasterClass ?? RASTER_BY_VARIANT[variant]}
         sizes={
